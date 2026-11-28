@@ -517,8 +517,8 @@
           because this page claims to enumerate everything it stores: the
           storage key it filed each card under and which identifier that key
           came from; a version marker on each card recording which release read
-          its page; the date of your last backup export, so it can remind you
-          when one is overdue; a one-time repair report noting when the startup
+          its page; the date of your last backup export and of your first file or
+          photo import, so it can remind you when a backup is due; a one-time repair report noting when the startup
           consistency pass last ran and which of your own card records it
           corrected; per-list target values written by versions before budgets
           existed, kept read-only; and, for the current browser session only,
@@ -909,6 +909,11 @@
           note; price lines older versions wrote into notes are moved there on this computer. A
           sideboard note names its list, and a total that includes an estimate counts it and is
           shown with &ldquo;&asymp;&rdquo;. Nothing new is sent or stored.
+        </p>
+        <p>
+          0.8.0, 28 November 2026 (backup reminder): the reminder now waits for 25 saved cards or your
+          first file or photo import, so the date of that first import is kept on this computer
+          beside the date of your last backup. Nothing new is sent.
         </p>
       </section>
 
