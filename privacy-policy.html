@@ -119,7 +119,7 @@
           <strong>Effective date:</strong> 25 November 2026 · Applies to TCGPartner
           (formerly TCGCompanion) version 0.2.1 and later (first published 19 August 2026 for 0.1.0; the cart
           helper described in earlier versions was removed in 0.2.1).
-          Last verified against the extension source on 28 November 2026 (UTC; version 0.8.0).
+          Last verified against the extension source on 30 November 2026 (UTC; version 0.8.0).
         </p>
       </header>
 
@@ -493,6 +493,9 @@
           <li>Prices: current market and low price, the condition, printing, and language
             the low price was measured at, when that low price was last seen on a listing, when the market price was last read from a page, plus a bounded history of samples, each with a
             timestamp, the activity that produced it, and that same condition/printing/language;
+            since 29 November 2026, the lowest listing and market price a TCGplayer page you opened
+            showed for each condition on it, with when it was read (<code>variantReads</code>: prices
+            and times only, at most 12 per card, no seller names);
             the condition, printing, and language the market price was read at; when a page you
             opened had no listing at the card's condition, printing, and language (which one, and
             when); and, for a card from an imported list, the price that list gave it and the
@@ -509,7 +512,7 @@
         <p>
           Also stored: your list names, whether each list is a deck or a collection,
           an optional per-list spend budget, and extension settings
-          (junk-term filter, seller preferences, the lowest-price seller guard, price-history retention, the backup reminder, your last export choice, each selling list's asking price as a percentage of market, a vendor list's offer as a percentage of the listed price or of market, theme, dashboard defaults, the Daily prices settings described above, whether Card lists are on, and whether card tiles show the 7-day or the 30-day price trend). On a selling list a card can also carry your own asking price for that list.
+          (junk-term filter, seller preferences and which of the two dim switches you set yourself (<code>dimTouched</code>, <code>dimDefaults</code>), the lowest-price seller guard, price-history retention, the backup reminder, your last export choice, each selling list's asking price as a percentage of market, a vendor list's offer as a percentage of the listed price or of market, theme, dashboard defaults, the Daily prices settings described above, whether Card lists are on, and whether card tiles show the 7-day or the 30-day price trend). On a selling list a card can also carry your own asking price for that list.
         </p>
         <p>
           <strong>Housekeeping records.</strong> Alongside the above the
@@ -555,9 +558,9 @@
         <p>Host access is limited to <code>https://www.tcgplayer.com/*</code>. It is used to:</p>
         <ul>
           <li>Read visible page content to save card identity and visible pricing.</li>
-          <li>Filter visible listings by condition, and - only if you enable the junk listing filter - dim listings matching your junk terms.</li>
+          <li>Filter visible listings by condition, and - while the junk listing filter is on (the default since 29 November 2026; Options, Dim unwanted listings) - dim listings matching your junk terms.</li>
           <li>Evaluate visible seller text to dim (never hide) listings from sellers below the
-            thresholds you set, only if you enable seller preferences. The extension never
+            thresholds you set, while seller dimming is on (the default since 29 November 2026; Options, Dim low-rated sellers). The extension never
             operates a control on the page.</li>
           <li>Capture price samples from TCGplayer tabs that are already open, and update
             local price history for saved cards on those pages.</li>
@@ -914,6 +917,14 @@
           0.8.0, 28 November 2026 (backup reminder): the reminder now waits for 25 saved cards or your
           first file or photo import, so the date of that first import is kept on this computer
           beside the date of your last backup. Nothing new is sent.
+        </p>
+        <p>
+          0.8.0, 29 November 2026: a card's price is now the lowest listing from a trusted seller on its
+          TCGplayer page, so each card keeps the lowest listing and market price a page you opened showed
+          for each condition, with when it was read (<code>variantReads</code>: prices and times only, no
+          seller names). Dim unwanted listings and Dim low-rated sellers are on by default; which of them
+          you set yourself is kept (<code>dimTouched</code>, <code>dimDefaults</code>) so an update never
+          turns back a choice you made. Nothing new is sent.
         </p>
       </section>
 
