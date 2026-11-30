@@ -106,8 +106,10 @@
           current prices, it asks TCGPartner's own price service once a day for the prices of the cards you saved, and of a card whose TCGPartner menu you open on TCGplayer. Apart from the card pictures it shows, which come from TCGplayer, that is the only thing it sends about your cards, it is on by default from version
           0.8.0, and you can turn it off in Options at any time. When you import a list, or a photo of cards, from a card
           game whose cards are not built in, it also downloads that game's card list from the same
-          service, sending the game's number (<em>Card names</em>, also on by default and turned off in
-          Options; nothing is sent before you import such a list, and the Import dialog says so). What it sends, to whom, and what is and is not logged is described in full below.
+          service, sending the game's number. A typed sealed product that no card matches (a booster
+          box, a bundle) downloads one more list the same way: the sealed products' list, number 0
+          (<em>Card names</em>, also on by default and turned off in
+          Options; nothing is sent before you import such a list). What it sends, to whom, and what is and is not logged is described in full below.
         </p>
         <p class="lede">
           TCGPartner is an independent extension and is not affiliated with, endorsed
@@ -116,7 +118,7 @@
           address, not how the extension handles your data.
         </p>
         <p class="stamp">
-          <strong>Effective date:</strong> 25 November 2026 · Applies to TCGPartner
+          <strong>Effective date:</strong> 30 November 2026 · Applies to TCGPartner
           (formerly TCGCompanion) version 0.2.1 and later (first published 19 August 2026 for 0.1.0; the cart
           helper described in earlier versions was removed in 0.2.1).
           Last verified against the extension source on 30 November 2026 (UTC; version 0.8.0).
@@ -426,16 +428,21 @@
           <em>Reading a photo or screenshot</em>), and only once: it is kept on this computer and downloaded again only when the service has a
           newer version of it. A list is the game's card names, set names and codes, card numbers,
           printings, and TCGplayer product numbers, compiled from TCGplayer's public catalog; no
-          prices.
+          prices. One more list, number 0, holds the sealed products of every game (booster boxes,
+          packs, bundles, Elite Trainer Boxes, and the like: their names, sets, and product numbers,
+          from the same catalog); it is downloaded the same way, only when a pasted or imported line
+          that no card matches names a kind of sealed product (a box, pack, bundle, deck,
+          collection, and the like; from 30 November 2026).
         </p>
         <ul>
           <li><strong>What is sent</strong>: <code>GET /v1/cards</code> (at most about every six
             hours, and only during such an import: which games have a list, each list's version, and
             each game's set names and codes) and <code>GET /v1/cards/&lt;game&gt;/&lt;version&gt;</code>
-            (a game's number, such as 79, and its list's version). Nothing about your cards, your
+            (a game's number, such as 79, or 0 for the sealed products' list, and the list's version;
+            the index is asked first for either). Nothing about your cards, your
             list, or the lines you pasted is sent: the matching happens on this computer, after the
             download. No cookies or credentials, no referrer; a redirected request is refused.</li>
-          <li><strong>What the service sees, and what is kept</strong>: the game number and version
+          <li><strong>What the service sees, and what is kept</strong>: the list's number and version
             in the address, your IP address, the time, and your browser's standard headers
             (including the extension's own ID). They are used only to answer that request and are
             not written to any log or database; to stop abuse each request is counted against a
@@ -448,12 +455,13 @@
             (or erasing everything in Options) deletes them. Whether you turned Card names off is
             stored with your other settings; a backup never changes it.</li>
           <li><strong>When</strong>: only during an import you start (a file, a pasted list, or a
-            photo), and only when it has cards the built-in lists do not match; the Import dialog says, above every import, that another
-            game's list is downloaded from TCGPartner when needed. Someone updating from an earlier
+            photo), and only when it has cards or sealed products the built-in lists do not match.
+            Someone updating from an earlier
             version sends nothing for Card names until they import such a list.</li>
           <li><strong>To turn it off</strong>: Options, Card names. Nothing is then asked for card
-            lists; cards from games without a shipped list stay unmatched (the import says so), and
-            can be matched later with Find cards.</li>
+            lists or the sealed products' list, and the stored ones are deleted; cards from games
+            without a shipped list, and typed sealed products, stay unmatched (the import says so),
+            and can be matched later with Find cards.</li>
         </ul>
       </section>
 
@@ -467,8 +475,8 @@
           TCGPartner menu you open) with your IP address,
           uses them only to answer each request, and keeps neither, apart from the daily lookup
           count under a one-way hash of the IP address described above, deleted the next day.
-          With <em>Card names</em> on (the default), when an import needs another game's list the
-          service receives that game's number and your IP address, only to send the list (see
+          With <em>Card names</em> on (the default), when an import needs another game's list (or the
+          sealed products' list) the service receives that list's number and your IP address, only to send the list (see
           <em>Card names</em> above); nothing about your cards is sent.
           Nothing is sold, rented, or shared, and no information is shared with
           <strong>third parties</strong>; Cloudflare runs the service as its host. The one way
@@ -542,7 +550,7 @@
         </p>
         <p>
           <strong>Card names.</strong> The card lists downloaded for imports from games whose cards
-          are not built in, and the index of games (see <em>Card names</em>), in the extension's own
+          are not built in, the sealed products' list (number 0) when an import needed it, and the index of games (see <em>Card names</em>), in the extension's own
           IndexedDB database (<code>tcgpartner-card-lists</code>). Public catalog data, not yours;
           not in backups; turning Card names off or erasing everything in Options deletes it.
         </p>
@@ -597,14 +605,14 @@
           cards (and of a card whose TCGPartner menu you open) with your IP address, only to answer with their prices, and keeps neither, apart from a daily lookup
           count under a one-way hash of the IP address, deleted the next day (described above; no account,
           list, card names, quantities, conditions, or prices are sent). With Card names on (the default),
-          when an import needs another game's list the service receives that game's number, the list's
+          when an import needs another game's list (or the sealed products' list) the service receives that list's number, the list's
           version, and your IP address, only to send the list. Beyond that and the card
           pictures and searches you open, described above, nothing of yours leaves your device. It never uses or transfers it for
           advertising of any kind, including personalised, re-targeted, or
           interest-based advertising, and never uses it to determine creditworthiness or
           for lending purposes. No human reads your data: with Daily prices and Card names off nothing reaches
           the developer, and with them on the price service only answers each request
-          automatically (a card-list request carries only a game's number and a list version): it keeps no product number, and keeps the IP address only as a daily
+          automatically (a card-list request carries only a list's number and version): it keeps no product number, and keeps the IP address only as a daily
           one-way hash next to that day's lookup count, deleted the next day.
         </p>
       </section>
@@ -706,7 +714,7 @@
           security of your computer and browser profile. With Daily prices and Card names off none of your data is
           transmitted, so there is no data of yours in transit to intercept. With
           <em>Daily prices</em> or <em>Card names</em> on (the defaults), the requests go over HTTPS, carry no cookie or credential, and
-          only product numbers (Daily prices) or a game's number and list version (Card names); the answers are read as data only (never run as code), and a
+          only product numbers (Daily prices) or a list's number and version (Card names); the answers are read as data only (never run as code), and a
           redirected request is refused. The price service keeps no account and no record of which
           products anyone asked for, so there is no such database to breach; what it keeps is the
           day's lookup counts under daily one-way hashes of IP addresses, deleted the next day, and
@@ -748,7 +756,8 @@
           one-way hash of the IP address (pseudonymous data, not anonymous) and deleted the
           next day, nothing of it is kept. Turning Daily prices off stops these requests.
           With <em>Card names</em> on (the default), the same service receives your IP address and
-          a game's number when an import needs that game's list; they are used only to send it,
+          a list's number (a game's, or 0 for the sealed products' list) when an import needs that
+          list; they are used only to send it,
           and nothing of it is kept beyond the minute-long rate limit described above. The
           purpose is matching the cards of the list you are importing, which you asked for; the
           basis is the same legitimate interest, the controller and processor are the same, and you
@@ -933,6 +942,14 @@
           default is 0, and one you set yourself is kept (<code>dimDefaults</code>). A page of listings
           that shows only part of them (a later page, another sort, a seller filter) may only lower a
           card's lowest listing, never raise it. Nothing new is stored or sent.
+        </p>
+        <p>
+          0.8.0, 30 November 2026 (UTC), later: a sealed product typed in an import ("151 Booster
+          Bundle", "2 Prismatic ETB") is matched by name against one more list on the same service,
+          list number 0 (the sealed products of every game), downloaded only when such a line needs it,
+          as the game lists are. The request carries the number 0 and the list's version; nothing
+          you typed is sent. The Import dialog no longer carries a note about these downloads (it
+          was taken out of the dialog on 29 November 2026); this page describes them.
         </p>
       </section>
 
