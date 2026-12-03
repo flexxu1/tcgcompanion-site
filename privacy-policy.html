@@ -132,7 +132,7 @@
           prices, and Card names (the last two to TCGPartner's own price service; Card names are
           described in their own section below). The first is stated
           plainly under <em>Card pictures</em> below: showing a card's picture (a saved card's,
-          or a printing offered after reading a photo or for a pasted or imported card name) loads that image from tcgplayer.com. (The <em>Try Google</em> link below is not a request by the
+          or a printing offered after reading a photo or for a pasted or imported card name) loads that image from TCGplayer's image host, <code>tcgplayer-cdn.tcgplayer.com</code>. The extension sends no request to TCGplayer's web pages or APIs (<code>www.tcgplayer.com</code>); only card pictures come from TCGplayer. (The <em>Try Google</em> link below is not a request by the
           extension: it is a search your browser opens only when you click it.) The second is the
           daily price update, <em>Daily prices</em> (below): on by default from version 0.8.0 unless
           you turn it off in Options (in version 0.7.0, off until you turned it on). It never
@@ -293,7 +293,7 @@
           number, printing, condition, language, price (marked when it is an estimate),
           TCGplayer product id and SKU id, and, only when a card has one, your asking price, a
           seller's price and an offer from an imported list, your note, whether you collected it
-          (not on a selling list), and, for all your cards or Likes, the lists it is in, the price's
+          (not on a selling list), and, for all your cards or Want (your starred cards), the lists it is in, the price's
           change in percent over 7 and 30 days (<em>7d %</em> and <em>30d %</em>, once the price
           history has one), then a
           link to the card's TCGplayer product page (blank for a card not matched to one). The text
@@ -312,7 +312,9 @@
         <p>
           <strong>Card pictures.</strong> When the dashboard shows a card's picture, your
           browser loads that image from the address stored with the card - TCGplayer's
-          own image servers - the same request the site itself makes when you browse. The
+          own image servers (<code>tcgplayer-cdn.tcgplayer.com</code>) - the same request the site itself makes when you browse.
+          The address holds the card's TCGplayer product number, so that server sees which pictures
+          were shown, with your IP address and your browser's standard headers. The
           printings offered after reading a photo, or for a pasted or imported card named without
           its set (a name with several printings is asked: &ldquo;Which printing is this?&rdquo;), load
           their pictures the same way, from the
@@ -453,7 +455,8 @@
             the extension's own IndexedDB database (<code>tcgpartner-card-lists</code>). They are
             public catalog data, not your data: they are not in backups, and turning Card names off
             (or erasing everything in Options) deletes them. Whether you turned Card names off is
-            stored with your other settings; a backup never changes it.</li>
+            stored with your other settings. A backup never turns Card names on; restoring a backup
+            made with Card names off into a new install (or with Replace everything) turns it off here too.</li>
           <li><strong>When</strong>: only during an import you start (a file, a pasted list, or a
             photo), and only when it has cards or sealed products the built-in lists do not match.
             Someone updating from an earlier
@@ -692,8 +695,13 @@
           Export writes a JSON backup to a location you choose; import reads a file you
           choose and merges it without deleting existing records. When you already have saved
           cards, import keeps your current settings; into a new install it restores the
-          backup's settings, and the status line says which. An exported backup
+          backup's settings, and the status line says which. A backup never turns Daily prices or
+          Card names on; one made with either of them off turns it off when its settings are
+          restored. An exported backup
           contains everything described above, including your notes and the stored URLs - treat the file the way you would treat the collection itself.
+          It does not hold the prices Daily prices downloaded, the downloaded card lists, or the
+          dashboard's display preferences (card size, the intro): those load again from the price
+          service when you are online (with Daily prices on), or are set again on the new computer.
         </p>
         <p>
           Version 0.7.0 and earlier could also export one collection or deck as a JSON file and
@@ -950,6 +958,13 @@
           as the game lists are. The request carries the number 0 and the list's version; nothing
           you typed is sent. The Import dialog no longer carries a note about these downloads (it
           was taken out of the dialog on 29 November 2026); this page describes them.
+        </p>
+        <p>
+          0.8.0, 3 December 2026 (UTC): restoring a backup made with Daily prices or Card names off
+          into a new install (or with Replace everything) now keeps that switch off; a backup still
+          never turns either on. The Options row for Card names now says it downloads a game's card
+          list. This page names the image host card pictures come from
+          (<code>tcgplayer-cdn.tcgplayer.com</code>). Nothing new is sent or stored.
         </p>
       </section>
 
