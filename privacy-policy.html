@@ -118,7 +118,7 @@
           address, not how the extension handles your data.
         </p>
         <p class="stamp">
-          <strong>Effective date:</strong> 30 November 2026 · Applies to TCGPartner
+          <strong>Effective date:</strong> 3 December 2026 · Applies to TCGPartner
           (formerly TCGCompanion) version 0.2.1 and later (first published 19 August 2026 for 0.1.0; the cart
           helper described in earlier versions was removed in 0.2.1).
           Last verified against the extension source on 3 December 2026 (UTC; version 0.8.0).
@@ -693,15 +693,19 @@
         </p>
         <p>
           Export writes a JSON backup to a location you choose; import reads a file you
-          choose and merges it without deleting existing records. When you already have saved
+          choose and merges it without deleting existing records. Into a profile that already has
+          cards it also offers Replace everything, behind its own confirmation: your saved data
+          becomes the backup's, and Undo puts back what was there. When you already have saved
           cards, import keeps your current settings; into a new install it restores the
           backup's settings, and the status line says which. A backup never turns Daily prices or
           Card names on; one made with either of them off turns it off when its settings are
           restored. An exported backup
           contains everything described above, including your notes and the stored URLs - treat the file the way you would treat the collection itself.
           It does not hold the prices Daily prices downloaded, the downloaded card lists, or the
-          dashboard's display preferences (card size, the intro): those load again from the price
-          service when you are online (with Daily prices on), or are set again on the new computer.
+          dashboard's display preferences (card size, the intro): prices load again from the price
+          service when you are online (with Daily prices on), a card list downloads again on the next
+          import that needs it (with Card names on), and display preferences are set again on the new
+          computer.
         </p>
         <p>
           Version 0.7.0 and earlier could also export one collection or deck as a JSON file and
@@ -998,7 +1002,7 @@
         </p>
       </section>
 
-      <section><h2>Dashboard display preferences and controls</h2><p>The dashboard keeps <code>tcgc-card-size</code> and <code>tcgc-quick-guide-seen-v1</code> in its extension-origin <code>localStorage</code>: card size and whether the quick guide was dismissed. These display preferences are not included in backups. Card housekeeping may include <code>autoParkedInLikes</code>, so Undo can distinguish automatic fallback membership from an explicit Like. Our own star, list picker, condition and printing choices, and Collected controls appear on TCGplayer search results and product pages (always from version 0.8.0; to leave TCGplayer pages untouched, turn TCGPartner off in Chrome's extensions page). Seller storefront pages are not supported.</p></section>
+      <section><h2>Dashboard display preferences and controls</h2><p>The dashboard keeps <code>tcgc-card-size</code> and <code>tcgc-quick-guide-seen-v1</code> in its extension-origin <code>localStorage</code>: card size and whether the quick guide was dismissed. These display preferences are not included in backups. Card housekeeping may include <code>autoParkedInLikes</code>, so Undo can distinguish automatic fallback membership from an explicit star (Want). Our own star, list picker, condition and printing choices, and Collected controls appear on TCGplayer search results and product pages (always from version 0.8.0; to leave TCGplayer pages untouched, turn TCGPartner off in Chrome's extensions page). Seller storefront pages are not supported.</p></section>
 
       <footer>TCGPartner - local-first, no account, no tracking.</footer>
 </main>
