@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>TCGPartner - Privacy Policy</title>
+    <title>TCGPartner privacy policy</title>
     <meta name="description" content="Privacy policy for the TCGPartner Chrome extension. Your cards stay on your computer: no account, no sync, no analytics; the daily price update asks TCGPartner's own price service.">
     <!--
       Self-contained on purpose: no external stylesheet, font or script. A privacy
@@ -98,16 +98,15 @@
   <body>
     <main>
       <header>
-        <h1>TCGPartner Privacy Policy</h1>
+        <h1>TCGPartner privacy policy</h1>
         <p class="lede">
           TCGPartner is a Chrome extension that keeps your data on your computer. It has no
           account and no sync. Everything it records stays on your machine until you delete it or
           export it yourself. TCGPartner keeps your cards and lists in your browser. To show
-          current prices, it asks TCGPartner's own price service once a day for the prices of the cards you saved, and of a card whose TCGPartner menu you open on TCGplayer. Apart from the card pictures it shows, which come from TCGplayer, that is the only thing it sends about your cards, it is on by default from version
-          0.8.0, and you can turn it off in Options at any time. When you import a list, or a photo of cards, from a card
+          current prices, it asks TCGPartner's own price service once a day for the prices of the cards you saved, and of a card whose TCGPartner menu you open on TCGplayer. Apart from card pictures, which load from TCGplayer, that is the only thing it sends about your cards. This is on by default from version 0.8.0, and you can turn it off in Options at any time. When you import a list, or a photo of cards, from a card
           game whose cards are not built in, it also downloads that game's card list from the same
           service, sending the game's number. A typed sealed product that no card matches (a booster
-          box, a bundle) downloads one more list the same way: the sealed products' list, number 0
+          box, a bundle) downloads one more list from the same service: the sealed products' list, number 0
           (<em>Card names</em>, also on by default and turned off in
           Options; nothing is sent before you import such a list). What it sends, to whom, and what is and is not logged is described in full below.
         </p>
@@ -118,7 +117,7 @@
           address, not how the extension handles your data.
         </p>
         <p class="stamp">
-          <strong>Effective date:</strong> 3 December 2026 · Applies to TCGPartner
+          <strong>Effective date:</strong> 3 December 2026. Applies to TCGPartner
           (formerly TCGCompanion) version 0.2.1 and later (first published 19 August 2026 for 0.1.0; the cart
           helper described in earlier versions was removed in 0.2.1).
           Last verified against the extension source on 3 December 2026 (UTC; version 0.8.0).
@@ -130,8 +129,7 @@
         <p>
           The extension makes three kinds of network request of its own: card pictures, Daily
           prices, and Card names (the last two to TCGPartner's own price service; Card names are
-          described in their own section below). The first is stated
-          plainly under <em>Card pictures</em> below: showing a card's picture (a saved card's,
+          described in their own section below). The first is described under <em>Card pictures</em> below: showing a card's picture (a saved card's,
           or a printing offered after reading a photo or for a pasted or imported card name) loads that image from TCGplayer's image host, <code>tcgplayer-cdn.tcgplayer.com</code>. The extension sends no request to TCGplayer's web pages or APIs (<code>www.tcgplayer.com</code>); only card pictures come from TCGplayer. (The <em>Try Google</em> link below is not a request by the
           extension: it is a search your browser opens only when you click it.) The second is the
           daily price update, <em>Daily prices</em> (below): on by default from version 0.8.0 unless
@@ -151,8 +149,7 @@
           service's one host, <code>https://tcgpartner-prices.tcgpartner.workers.dev</code>; in version
           0.6.0 and earlier, the extension's own files only)
           makes Chrome refuse any connection from the extension's pages and worker to anywhere else.
-          If that ever changes, this policy will be updated before the change ships -
-          see <em>Changes to this policy</em> below.
+          If that ever changes, this policy will be updated before the change ships (see <em>Changes to this policy</em> below).
         </p>
         <p>
           Deck import works from what you type. When you paste a card list into <em>Import</em>, the
@@ -165,8 +162,7 @@
           such as &ldquo;010/086&rdquo;), and the set code you typed
           (<code>importSetHint</code>), each only when present. A condition and a price typed after a
           card (&ldquo;LP $2.50&rdquo;) are kept as that card's condition and, for the price, as that
-          list's own price for the card (<code>listedPrices</code>), the way a list file's price is. These are identity only -
-          an imported card carries no price and no picture until you open its TCGplayer
+          list's own price for the card (<code>listedPrices</code>), the way a list file's price is. These are identity only: an imported card carries no price and no picture until you open its TCGplayer
           page yourself, exactly like any other unpriced card. To tell which imported card
           a product page is, the extension reads that page's own card number (its
           &ldquo;Card Number&rdquo; or &ldquo;#&rdquo; detail) and the game its breadcrumb names
@@ -188,8 +184,7 @@
           the way it receives any search you type yourself, under Google's own privacy
           policy. The extension sends nothing to Google itself, has no access to google.com,
           and runs nothing there. So that <em>Use this card</em> can appear on the TCGplayer
-          page you open from the results, the click - and a click on that card's
-          <em>Find on TCGplayer</em> link - also remembers which imported card you
+          page you open from the results, the click (and a click on that card's <em>Find on TCGplayer</em> link) also remembers which imported card you
           were choosing (its storage key, the name you typed, and the time) in
           <code>chrome.storage.session</code>, the browser's temporary extension storage. It
           is cleared when you use it, when you dismiss it, after 30 minutes, or when the
@@ -201,7 +196,7 @@
           <em>Check on TCGplayer</em>. <strong>Only if you click it</strong>, your browser opens
           the first of those cards' TCGplayer product pages in a new tab.
           On each of them a small TCGPartner bar shows the market price the page displays
-          (read the same way as on any visit) and a <em>Next card</em> link; each next page
+          (read as on any visit) and a <em>Next card</em> link; each next page
           loads only when you click it. To show that bar, the click remembers the check in
           <code>chrome.storage.session</code>: the list name, up to 30 product page
           addresses with the storage keys of the cards they price, and the start time. It is
@@ -238,7 +233,7 @@
           replaces a price read on TCGplayer; it only prices cards that have none. Importing such
           a file updates the prices of cards you already saved that it matches. A spreadsheet
           TCGPartner exported holds TCGplayer's price at the time of the export in its Price column;
-          imported again, that price is given only to a card that has no price at all, the same way.
+          imported again, that price, too, is given only to a card that has no price at all.
           Cost columns (what someone paid) are not read. Nothing is looked up anywhere.
         </p>
         <p>
@@ -261,7 +256,7 @@
           for an imported file; the photo and the text read from it are not sent. With Card names
           off, those cards are read by their text alone. How the card <strong>looks</strong> is compared too, on your computer: the
           extension ships small fingerprints of each printing's picture (about 16 bytes each, no
-          images), made in advance from public card databases' images &ndash; Scryfall (Magic),
+          images), made in advance from public card databases' images: Scryfall (Magic),
           Lorcast (Disney Lorcana), TCGdex (Pokemon, MIT licence), YGOPRODeck (Yu-Gi-Oh!),
           OPTCG API (One Piece), Legend Story Studios' own card images (Flesh and Blood, matched to
           TCGplayer products with the-fab-cube's card data), and hocg-fan-sim-assets (hololive
@@ -311,13 +306,12 @@
         </p>
         <p>
           <strong>Card pictures.</strong> When the dashboard shows a card's picture, your
-          browser loads that image from the address stored with the card - TCGplayer's
-          own image servers (<code>tcgplayer-cdn.tcgplayer.com</code>) - the same request the site itself makes when you browse.
+          browser loads that image from the address stored with the card, on TCGplayer's own image servers (<code>tcgplayer-cdn.tcgplayer.com</code>). It is the request the site itself makes when you browse.
           The address holds the card's TCGplayer product number, so that server sees which pictures
           were shown, with your IP address and your browser's standard headers. The
           printings offered after reading a photo, or for a pasted or imported card named without
           its set (a name with several printings is asked: &ldquo;Which printing is this?&rdquo;), load
-          their pictures the same way, from the
+          their pictures like this too, from the
           product id in the built-in catalog, as soon as the choices are shown, as on any TCGplayer page. Nothing but the image address is sent. That is
           the only host ever loaded from;
           a backup naming any other host renders &ldquo;No image&rdquo; instead.
@@ -367,7 +361,7 @@
         </p></blockquote>
         <ul>
           <li><strong>What is sent</strong>: two kinds of request, both to the price service and
-            nowhere else - <code>GET /v1/manifest</code> (at most about once a day: the date of the
+            nowhere else: <code>GET /v1/manifest</code> (at most about once a day: the date of the
             day's prices and the default estimate percentages) and <code>POST /v1/prices</code>,
             whose body is <code>{"ids":[...]}</code>: the TCGplayer product numbers of your saved
             cards, at most 250 per request, or the one product number of a card whose TCGPartner
@@ -432,7 +426,7 @@
           printings, and TCGplayer product numbers, compiled from TCGplayer's public catalog; no
           prices. One more list, number 0, holds the sealed products of every game (booster boxes,
           packs, bundles, Elite Trainer Boxes, and the like: their names, sets, and product numbers,
-          from the same catalog); it is downloaded the same way, only when a pasted or imported line
+          from the same catalog); it is downloaded like the game lists, only when a pasted or imported line
           that no card matches names a kind of sealed product (a box, pack, bundle, deck,
           collection, and the like; from 30 November 2026).
         </p>
@@ -461,8 +455,7 @@
             photo), and only when it has cards or sealed products the built-in lists do not match.
             Someone updating from an earlier
             version sends nothing for Card names until they import such a list.</li>
-          <li><strong>To turn it off</strong>: Options, Card names. Nothing is then asked for card
-            lists or the sealed products' list, and the stored ones are deleted; cards from games
+          <li><strong>To turn it off</strong>: Options, Card names. Then no card list is requested at all (not the index, not a game's list, not the sealed products' list), and the stored ones are deleted; cards from games
             without a shipped list, and typed sealed products, stay unmatched (the import says so),
             and can be matched later with Find cards.</li>
         </ul>
@@ -517,8 +510,8 @@
           <li><strong>Your own notes</strong>: free text you type on a card is kept as written.</li>
           <li>Organisation: list membership, whether you marked it as a card you
             <strong>collected</strong>, how many copies you own (overall, and per list where they differ), a price cap if an
-            older version stored one (no longer shown or used since 0.6.0, kept as it was), when it was saved, and where from - product page or listing page, which
-            list you chose, and the price at that moment.</li>
+            older version stored one (no longer shown or used since 0.6.0, kept as it was), when it was saved, and where from (product page or listing page, which
+            list you chose, and the price at that moment).</li>
         </ul>
         <p>
           Also stored: your list names, whether each list is a deck or a collection,
@@ -528,7 +521,7 @@
         <p>
           <strong>Housekeeping records.</strong> Alongside the above the
           extension keeps a small amount of internal bookkeeping, listed here
-          because this page claims to enumerate everything it stores: the
+          so that this page names everything it stores: the
           storage key it filed each card under and which identifier that key
           came from; a version marker on each card recording which release read
           its page; the date of your last backup export and of your first file or
@@ -538,16 +531,14 @@
           existed, kept read-only; and, for the current browser session only,
           the id of the dashboard tab so it can be brought to the front rather
           than opened twice, the id of the buy list's tab so <em>Open next</em> opens the next card in that same tab, the one pending imported-card choice
-          described above - that card's storage key, the name you typed, and the
-          time - a price check you started, described above, and which cards of a buy list you
-          have opened or skipped, kept in the dashboard tab's own session storage until that tab closes, and the dashboard's Undo steps - the cards and lists an Undo would put back - so Undo still works after a reload (emptied by erasing everything in Options; all live in session storage and are gone when the browser
+          described above (that card's storage key, the name you typed, and the time), a price check you started, described above, and which cards of a buy list you
+          have opened or skipped, kept in the dashboard tab's own session storage until that tab closes, and the dashboard's Undo steps (the cards and lists an Undo would put back), so Undo still works after a reload (emptied by erasing everything in Options; all live in session storage and are gone when the browser
           closes; the pending choice also clears after 30 minutes, the price check after 60). None of it describes you; it exists so the
           extension can find its own records and avoid repeating work.
         </p>
         <p>
           <strong>Sealed product outlines.</strong> For a sealed product drawn by the built-in
-          model (see <em>Sealed product pictures</em>), the outline it found - a few hundred bytes
-          of shape, no pixels - keyed by the picture's address, in the extension's own IndexedDB
+          model (see <em>Sealed product pictures</em>), the outline it found (a few hundred bytes of shape, no pixels), keyed by the picture's address, in the extension's own IndexedDB
           database (<code>tcgpartner-sealed-outlines</code>). Not in backups; erasing everything in
           Options deletes it.
         </p>
@@ -569,7 +560,7 @@
         <p>Host access is limited to <code>https://www.tcgplayer.com/*</code>. It is used to:</p>
         <ul>
           <li>Read visible page content to save card identity and visible pricing.</li>
-          <li>Filter visible listings by condition, and - while the junk listing filter is on (the default since 29 November 2026; Options, Dim unwanted listings) - dim listings matching your junk terms.</li>
+          <li>Filter visible listings by condition, and, while the junk listing filter is on (the default since 29 November 2026; Options, Dim unwanted listings), dim listings matching your junk terms.</li>
           <li>Evaluate visible seller text to dim (never hide) listings from sellers below the
             thresholds you set, while seller dimming is on (the default since 29 November 2026; Options, Dim low-rated sellers). The extension never
             operates a control on the page.</li>
@@ -596,8 +587,7 @@
           TCGPartner's use of information complies with the
           <strong>Chrome Web Store User Data Policy, including the Limited Use
           requirements</strong>. Data is used only to provide the extension's single
-          purpose: keeping your own lists of TCGplayer cards - cards to buy, to build a deck
-          with, already owned, or to sell or trade - with prices read from the TCGplayer pages
+          purpose: keeping your own lists of TCGplayer cards (cards to buy, to build a deck with, already owned, or to sell or trade), with prices read from the TCGplayer pages
           you view and from TCGPartner's daily price service, and exporting those
           lists to files on your computer.
         </p>
@@ -624,9 +614,7 @@
         <h2>The buy list, and what it replaced</h2>
         <p>
           The extension <strong>never adds anything to your cart</strong>. The buy list is a
-          list of ordinary links: each opens a saved card’s TCGplayer product page, filtered to
-          that card’s condition and printing with the site’s own address options, in one tab of
-          its own that the next card then opens in. You add it to your cart and check out yourself.
+          list of ordinary links. Each opens a saved card’s TCGplayer product page, filtered to that card’s condition and printing with the site’s own address options, in one tab that Open next reuses for the next card. You add it to your cart and check out yourself.
           Nothing is opened in a hidden tab, nothing is clicked for you, and no listing is
           chosen for you.
         </p>
@@ -645,7 +633,7 @@
           from a page you were looking at: nothing else runs on a schedule, nothing opens or
           reloads a page, and nothing is fetched from TCGplayer. With Daily prices off, a price in
           TCGPartner is only as fresh as your last visit to that card’s page. Every price says what
-          it is - <em>TCGplayer price</em>, <em>Lowest listing</em>, or <em>Estimate</em> - and how
+          it is (<em>TCGplayer price</em>, <em>Lowest listing</em>, or <em>Estimate</em>) and how
           old it is once it is more than 3 days old.
         </p>
         <p>
@@ -663,7 +651,7 @@
           they ask TCGPartner's price service for the prices of the product numbers you saved; the
           service compiles TCGplayer market prices once a day from public price data. They are on by
           default from version 0.8.0 (in 0.7.0 they ran only after you turned them on and read what
-          they do), and they stop - timer and stored prices - when you turn them off.
+          they do), and they stop (timer and stored prices) when you turn them off.
         </p>
       </section>
 
@@ -673,7 +661,7 @@
           Because the data is on your machine, you hold it directly. You can view and
           edit every saved card and list in the dashboard, remove cards individually or
           in bulk, and delete whole lists. To remove everything at once, uninstall the
-          extension - Chrome deletes its local storage, and any stored Daily prices, with it.
+          extension: Chrome deletes its local storage, and any stored Daily prices, with it.
           Turning Card names off deletes the downloaded card lists at once.
           Turning Daily prices off deletes them at once; the price service keeps only
           that day's lookup count under a one-way hash of the IP address, which deletes itself
@@ -688,7 +676,7 @@
           the minute-long rate limit (above); and with Daily prices on the price service
           keeps only the daily lookup count under a one-way hash of the IP address, deleted the
           next day (described above). There is no account to
-          close and no deletion request to submit - and equally, no way for the developer
+          close and no deletion request to submit. There is also no way for the developer
           to recover data you delete.
         </p>
         <p>
@@ -700,7 +688,7 @@
           backup's settings, and the status line says which. A backup never turns Daily prices or
           Card names on; one made with either of them off turns it off when its settings are
           restored. An exported backup
-          contains everything described above, including your notes and the stored URLs - treat the file the way you would treat the collection itself.
+          contains everything described above, including your notes and the stored URLs, so treat the file the way you would treat the collection itself.
           It does not hold the prices Daily prices downloaded, the downloaded card lists, or the
           dashboard's display preferences (card size, the intro): prices load again from the price
           service when you are online (with Daily prices on), a card list downloads again on the next
@@ -728,13 +716,13 @@
           <em>Daily prices</em> or <em>Card names</em> on (the defaults), the requests go over HTTPS, carry no cookie or credential, and
           only product numbers (Daily prices) or a list's number and version (Card names); the answers are read as data only (never run as code), and a
           redirected request is refused. The price service keeps no account and no record of which
-          products anyone asked for, so there is no such database to breach; what it keeps is the
+          products anyone asked for. What it keeps is the
           day's lookup counts under daily one-way hashes of IP addresses, deleted the next day, and
           a daily snapshot of market prices for the price trends (prices only, nothing about any
           person), kept for up to 400 days.
         </p>
         <p>
-          Two honest limits: anyone with access to your unlocked computer and browser
+          Two limits: anyone who can use your computer and browser
           profile can read the extension's data, and an exported backup file is a plain
           JSON file with no encryption. Store backups accordingly.
         </p>
@@ -788,8 +776,7 @@
           UK Extension, and the Swiss-U.S. Data Privacy Framework and, where those do not
           apply, the EU standard contractual clauses with the UK International Data Transfer
           Addendum. The
-          rights those laws give you over the data on your computer - to access, correct,
-          export, and erase it - are exercised directly, in the dashboard and through the
+          rights those laws give you over the data on your computer (to access, correct, export, and erase it) are exercised directly, in the dashboard and through the
           export and uninstall steps above. For the price service, what is stored is not
           your name or account but pseudonymous: the daily count sits under a one-way hash of the IP address taken
           together with that day's date (and a secret), and it is gone the next day.
@@ -844,7 +831,7 @@
         <p>
           0.8.0, 21 November 2026: <em>Add photos</em> reads every card in a photo (a binder
           page, cards on a table), and the Import dialog says that photos are read on this
-          computer and never uploaded. Photos still never leave your computer.
+          computer and never uploaded.
         </p>
         <p>
           0.8.0, 21 November 2026: the Daily prices line shown after an update stays until it is
@@ -856,9 +843,7 @@
           from. Photos still never leave your computer.
         </p>
         <p>
-          0.8.0, 22 November 2026: a pasted or imported card named without its set, when it has
-          several printings, is asked (&ldquo;Which printing is this?&rdquo;) instead of saved as a
-          guessed printing.
+          0.8.0, 22 November 2026: when a pasted or imported card has several printings and no set, the import asks which printing it is (&ldquo;Which printing is this?&rdquo;) instead of saving a guess.
         </p>
         <p>
           0.8.0, 22 November 2026: the Import dialog's choices (&ldquo;Which card is this?&rdquo;,
@@ -890,7 +875,7 @@
           condition as the card's, the price in its note), a graded slab's grade from a list file
           goes in the note, and a Pok&eacute;mon name written in Japanese is matched with a list
           of Pok&eacute;mon names built into the extension (from PokeAPI); nothing is looked up
-          online. Upload and paste read a list the same way, and anything that can't be read or
+          online. Upload and paste read a list alike, and anything that can't be read or
           matched is shown before saving.
         </p>
         <p>
@@ -1004,7 +989,7 @@
 
       <section><h2>Dashboard display preferences and controls</h2><p>The dashboard keeps <code>tcgc-card-size</code> and <code>tcgc-quick-guide-seen-v1</code> in its extension-origin <code>localStorage</code>: card size and whether the quick guide was dismissed. These display preferences are not included in backups. Card housekeeping may include <code>autoParkedInLikes</code>, so Undo can distinguish automatic fallback membership from an explicit star (Want). Our own star, list picker, condition and printing choices, and Collected controls appear on TCGplayer search results and product pages (always from version 0.8.0; to leave TCGplayer pages untouched, turn TCGPartner off in Chrome's extensions page). Seller storefront pages are not supported.</p></section>
 
-      <footer>TCGPartner - local-first, no account, no tracking.</footer>
+      <footer>TCGPartner keeps your cards on your computer. It has no account and does no tracking.</footer>
 </main>
   </body>
 </html>
