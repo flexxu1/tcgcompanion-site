@@ -117,10 +117,10 @@
           address, not how the extension handles your data.
         </p>
         <p class="stamp">
-          <strong>Effective date:</strong> 3 December 2026. Applies to TCGPartner
+          <strong>Effective date:</strong> 4 December 2026. Applies to TCGPartner
           (formerly TCGCompanion) version 0.2.1 and later (first published 19 August 2026 for 0.1.0; the cart
           helper described in earlier versions was removed in 0.2.1).
-          Last verified against the extension source on 3 December 2026 (UTC; version 0.8.0).
+          Last verified against the extension source on 4 December 2026 (UTC; version 0.8.0).
         </p>
       </header>
 
@@ -162,8 +162,7 @@
           such as &ldquo;010/086&rdquo;), and the set code you typed
           (<code>importSetHint</code>), each only when present. A condition and a price typed after a
           card (&ldquo;LP $2.50&rdquo;) are kept as that card's condition and, for the price, as that
-          list's own price for the card (<code>listedPrices</code>), the way a list file's price is. These are identity only: an imported card carries no price and no picture until you open its TCGplayer
-          page yourself, exactly like any other unpriced card. To tell which imported card
+          list's own price for the card (<code>listedPrices</code>), the way a list file's price is. These are identity only: an imported card carries no price until Daily prices or a visit to its TCGplayer page gives it one, like any other unpriced card. Its picture, and the pictures of the printings offered for it, load from TCGplayer's image server (see Card pictures). To tell which imported card
           a product page is, the extension reads that page's own card number (its
           &ldquo;Card Number&rdquo; or &ldquo;#&rdquo; detail) and the game its breadcrumb names
           (such as &ldquo;Magic: The Gathering Cards&rdquo;) while you view or save the card;
@@ -464,9 +463,7 @@
       <section>
         <h2>What the developer collects</h2>
         <p>
-          With Daily prices and Card names off, nothing: the developer does not collect, receive, transmit, sell,
-          rent, or share any user data, and the extension never sends your information off your
-          device. With <em>Daily prices</em> on (the default from version 0.8.0), TCGPartner's price
+          With Daily prices and Card names off, the developer collects nothing: it does not receive, transmit, sell, rent, or share any user data, apart from a Contact us message you choose to send. Card pictures still load from TCGplayer's image server (see <em>Card pictures</em>). With <em>Daily prices</em> on (the default from version 0.8.0), TCGPartner's price
           service receives the TCGplayer product numbers of your saved cards (and of a card whose
           TCGPartner menu you open) with your IP address,
           uses them only to answer each request, and keeps neither, apart from the daily lookup
@@ -475,10 +472,7 @@
           sealed products' list) the service receives that list's number and your IP address, only to send the list (see
           <em>Card names</em> above); nothing about your cards is sent.
           Nothing is sold, rented, or shared, and no information is shared with
-          <strong>third parties</strong>; Cloudflare runs the service as its host. The one way
-          typed text can reach an outside site is a <em>Try Google</em> search that you choose to
-          open (described above), which your browser sends to Google like any search you type
-          yourself.
+          <strong>third parties</strong>; Cloudflare runs the service as its host. Typed text reaches an outside site in two ways, each only when you choose it: a <em>Try Google</em> search (described above), which your browser sends to Google like any search you type yourself, and <em>Use Gmail</em> in Contact us, which opens Gmail's compose page with your message (see Contact).
         </p>
         <p>
           Everything described in the next section is stored by the extension
@@ -549,9 +543,7 @@
           not in backups; turning Card names off or erasing everything in Options deletes it.
         </p>
         <p>
-          The extension does not ask for and does not store your name, email address,
-          postal address, phone number, payment details, or TCGplayer account
-          credentials.
+          The extension does not store your name, email address, postal address, phone number, payment details, or TCGplayer account credentials. It asks for none of them, except the email address in Contact us, which goes into the message you send.
         </p>
       </section>
 
@@ -599,14 +591,13 @@
           count under a one-way hash of the IP address, deleted the next day (described above; no account,
           list, card names, quantities, conditions, or prices are sent). With Card names on (the default),
           when an import needs another game's list (or the sealed products' list) the service receives that list's number, the list's
-          version, and your IP address, only to send the list. Beyond that and the card
-          pictures and searches you open, described above, nothing of yours leaves your device. It never uses or transfers it for
+          version, and your IP address, only to send the list. Beyond that, the card pictures, the searches you open, and a Contact us message you hand to your email (each described in this policy), nothing of yours leaves your device. It never uses or transfers it for
           advertising of any kind, including personalised, re-targeted, or
           interest-based advertising, and never uses it to determine creditworthiness or
           for lending purposes. No human reads your data: with Daily prices and Card names off nothing reaches
           the developer, and with them on the price service only answers each request
           automatically (a card-list request carries only a list's number and version): it keeps no product number, and keeps the IP address only as a daily
-          one-way hash next to that day's lookup count, deleted the next day.
+          one-way hash next to that day's lookup count, deleted the next day. The one exception is a Contact us message you choose to send, which the developer reads only to answer it.
         </p>
       </section>
 
@@ -672,7 +663,7 @@
         <p>
           Retention is yours to set: price-history samples are bounded and pruned
           according to the retention setting on the options page. The developer retains nothing
-          that names you: with Daily prices and Card names off nothing is sent; Card names keep nothing beyond
+          that names you: with Daily prices and Card names off nothing is sent to the developer but a Contact us message you choose to send; Card names keep nothing beyond
           the minute-long rate limit (above); and with Daily prices on the price service
           keeps only the daily lookup count under a one-way hash of the IP address, deleted the
           next day (described above). There is no account to
@@ -711,8 +702,7 @@
         <h2>Security</h2>
         <p>
           Your data is protected by Chrome's own extension storage isolation and by the
-          security of your computer and browser profile. With Daily prices and Card names off none of your data is
-          transmitted, so there is no data of yours in transit to intercept. With
+          security of your computer and browser profile. With Daily prices and Card names off nothing of yours is sent to the developer; card pictures still load from TCGplayer's image server over HTTPS. With
           <em>Daily prices</em> or <em>Card names</em> on (the defaults), the requests go over HTTPS, carry no cookie or credential, and
           only product numbers (Daily prices) or a list's number and version (Card names); the answers are read as data only (never run as code), and a
           redirected request is refused. The price service keeps no account and no record of which
@@ -746,8 +736,7 @@
           <h2>International users</h2>
           <p>
           The extension is available wherever the Chrome Web Store is. Wherever
-          you are, the position is the same: with Daily prices and Card names off, the developer receives no
-          personal data from you, and nothing personal leaves your device. With
+          you are, the position is the same: with Daily prices and Card names off, the developer receives no personal data from you. Card pictures still load from TCGplayer's image server, which sees your IP address (see Card pictures). With
           <em>Daily prices</em> on (the default), TCGPartner's price service (hosted by Cloudflare, Inc.)
           receives with each request your IP address, which the GDPR and the UK GDPR treat
           as personal data, and the TCGplayer product numbers of your saved cards (or of the one
@@ -955,6 +944,9 @@
           list. This page names the image host card pictures come from
           (<code>tcgplayer-cdn.tcgplayer.com</code>). Nothing new is sent or stored.
         </p>
+        <p>
+          0.8.0, 4 December 2026 (UTC): this page says that with Daily prices and Card names off, card pictures still load from TCGplayer's image server, and that an imported card's picture loads like any other. It says that Use Gmail gives Google the message when Gmail's compose page opens, and that a Contact us message you send is the one thing the developer reads. The Import dialog no longer says that photos are read on this computer (it was taken out on 29 November 2026); they still are, and they are never uploaded. In the dashboard, the filter for cards not yet collected is named Not collected. Nothing new is sent or stored.
+        </p>
       </section>
 
       <section>
@@ -967,13 +959,7 @@
           or with the Contact us form on the dashboard.
         </p>
         <p>
-          The Contact us form sends nothing itself. It builds a message addressed to
-          help.tcgpartner@gmail.com from what you type (your email address, the request
-          type, and your message), plus the extension version and your browser's user-agent
-          string, and hands it to your own email: your mail app, or Gmail's compose page in
-          a new tab. Nothing leaves your device until you press send there, the extension
-          does not save what you typed, and the developer receives the message only if you
-          send it, from your own address.
+          The Contact us form builds a message addressed to help.tcgpartner@gmail.com from what you type (your email address, the request type, and your message), plus the extension version and your browser's user-agent string, and hands it to your own email. Open email draft opens your mail app, and nothing leaves your device until you press send there. Use Gmail opens Gmail's compose page in a new tab with the message filled in, so Google receives all of it when that page opens, as with any draft you write in Gmail. The extension does not save what you typed, and the developer receives the message only if you send it, from your own address.
         </p>
         <p>
           TCGPartner is published by an individual developer based in New York State,
