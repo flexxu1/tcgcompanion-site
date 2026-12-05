@@ -117,10 +117,10 @@
           address, not how the extension handles your data.
         </p>
         <p class="stamp">
-          <strong>Effective date:</strong> 4 December 2026. Applies to TCGPartner
+          <strong>Effective date:</strong> 5 December 2026. Applies to TCGPartner
           (formerly TCGCompanion) version 0.2.1 and later (first published 19 August 2026 for 0.1.0; the cart
           helper described in earlier versions was removed in 0.2.1).
-          Last verified against the extension source on 4 December 2026 (UTC; version 0.8.0).
+          Last verified against the extension source on 5 December 2026 (UTC; version 0.8.0).
         </p>
       </header>
 
@@ -677,7 +677,7 @@
           backup's settings, and the status line says which. A backup never turns Daily prices or
           Card names on; one made with either of them off turns it off when its settings are
           restored. An exported backup
-          contains everything described above, including your notes and the stored URLs, so treat the file the way you would treat the collection itself.
+          contains everything described above, including your notes and the stored URLs, so treat the file the way you would treat the collection itself. A backup that would be over 25 MB keeps each card's newest saved prices instead of all of them, so Import can restore it, and its status line says so.
           It does not hold the prices Daily prices downloaded, the downloaded card lists, or the
           dashboard's display preferences (card size, the intro): prices load again from the price
           service when you are online (with Daily prices on), a card list downloads again on the next
@@ -941,6 +941,9 @@
         </p>
         <p>
           0.8.0, 4 December 2026 (UTC): this page says that with Daily prices and Card names off, card pictures still load from TCGplayer's image server, and that an imported card's picture loads like any other. It says that Use Gmail gives Google the message when Gmail's compose page opens, and that a Contact us message you send is the one thing the developer reads: only to answer you, kept only as long as the conversation needs, and deleted when you ask. The Import dialog no longer says that photos are read on this computer (it was taken out on 29 November 2026); they still are, and they are never uploaded. In the dashboard, the filter for cards not yet collected is named Not collected. Nothing new is sent or stored.
+        </p>
+        <p>
+          0.8.0, 5 December 2026 (UTC): a backup that would be over 25 MB, which Import cannot restore, keeps each card's newest saved prices instead of all of them, and its status line says so. The Storage figure in Options now counts the saved prices and card lists too. Nothing new is sent or stored.
         </p>
       </section>
 
