@@ -943,7 +943,7 @@
           0.8.0, 4 December 2026 (UTC): this page says that with Daily prices and Card names off, card pictures still load from TCGplayer's image server, and that an imported card's picture loads like any other. It says that Use Gmail gives Google the message when Gmail's compose page opens, and that a Contact us message you send is the one thing the developer reads: only to answer you, kept only as long as the conversation needs, and deleted when you ask. The Import dialog no longer says that photos are read on this computer (it was taken out on 29 November 2026); they still are, and they are never uploaded. In the dashboard, the filter for cards not yet collected is named Not collected. Nothing new is sent or stored.
         </p>
         <p>
-          0.8.0, 5 December 2026 (UTC): a backup that would be over 25 MB, which Import cannot restore, keeps each card's newest saved prices instead of all of them, and its status line says so. The Storage figure in Options now counts the saved prices and card lists too. Nothing new is sent or stored.
+          0.8.0, 5 December 2026 (UTC): a backup that would be over 25 MB, which Import cannot restore, keeps each card's newest saved prices instead of all of them, and its status line says so. The Storage figure in Options now counts the saved prices and card lists too. Erase everything in Options now also deletes the dashboard's display preferences (card size, and whether the quick guide was dismissed). Nothing new is sent or stored.
         </p>
       </section>
 
@@ -971,7 +971,7 @@
         </p>
       </section>
 
-      <section><h2>Dashboard display preferences and controls</h2><p>The dashboard keeps <code>tcgc-card-size</code> and <code>tcgc-quick-guide-seen-v1</code> in its extension-origin <code>localStorage</code>: card size and whether the quick guide was dismissed. These display preferences are not included in backups. Card housekeeping may include <code>autoParkedInLikes</code>, so Undo can distinguish automatic fallback membership from an explicit star (Want). Our own star, list picker, condition and printing choices, and Collected controls appear on TCGplayer search results and product pages (always from version 0.8.0; to leave TCGplayer pages untouched, turn TCGPartner off in Chrome's extensions page). Seller storefront pages are not supported.</p></section>
+      <section><h2>Dashboard display preferences and controls</h2><p>The dashboard keeps <code>tcgc-card-size</code> and <code>tcgc-quick-guide-seen-v1</code> in its extension-origin <code>localStorage</code>: card size and whether the quick guide was dismissed. These display preferences are not included in backups, and Erase everything in Options deletes them. Card housekeeping may include <code>autoParkedInLikes</code>, so Undo can distinguish automatic fallback membership from an explicit star (Want). Our own star, list picker, condition and printing choices, and Collected controls appear on TCGplayer search results and product pages (always from version 0.8.0; to leave TCGplayer pages untouched, turn TCGPartner off in Chrome's extensions page). Seller storefront pages are not supported.</p></section>
 
       <footer>TCGPartner keeps your cards on your computer. It has no account and does no tracking.</footer>
 </main>
