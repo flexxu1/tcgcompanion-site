@@ -288,12 +288,10 @@
           number, printing, condition, language, price (marked when it is an estimate),
           TCGplayer product id and SKU id, and, only when a card has one, your asking price, a
           seller's price and an offer from an imported list, your note, whether you collected it
-          (not on a selling list), and, for all your cards or Want (your starred cards), the lists it is in, the price's
-          change in percent over 7 and 30 days (<em>7d %</em> and <em>30d %</em>, once the price
-          history has one), then a
+          (not on a selling list), and, for all your cards or Want (your starred cards), the lists it is in, then a
           link to the card's TCGplayer product page (blank for a card not matched to one). The text
           file has one line per card (quantity, name, set and number, condition and printing,
-          price, your asking price, and the 7- and 30-day change when there is one), each followed by the same link on its own line (or a line
+          price, and your asking price), each followed by the same link on its own line (or a line
           saying the card has none), under one line naming the list, and a last line saying the
           product uses TCGplayer data but is not endorsed by TCGplayer (it names TCGplayer as the
           source of the prices only when every price in the file was read on a TCGplayer page). It
@@ -427,10 +425,10 @@
             Cloudflare, Inc.; the copy is kept in Cloudflare's D1 database).</li>
           <li><strong>What is sent</strong>: only what the list shows. For each card: its TCGplayer
             product number, name, set, condition, printing, language (when it is not English), number of
-            copies, and whether it is a sealed product. Also the list's kind, the page title you type
-            (empty unless you type one), the expiry you picked, and a format number. Update page and
-            Stop sharing also send the delete key. Your notes, prices, price history, dates, the list's own name,
-            your other lists, and everything else stay on your computer. The extension checks the
+            copies, and whether it is a sealed product. Also the list's kind, the page title (it starts
+            as the list's name, and you can change or clear it before you publish), the expiry you
+            picked, and a format number. Update page and Stop sharing also send the delete key. Your
+            notes, prices, price history, dates, your other lists, and everything else stay on your computer. The extension checks the
             request against exactly these fields before it is sent
             (<code>background/share-transport.js</code>), and the service refuses any other field.</li>
           <li><strong>The requests</strong>: <code>POST /v1/shares</code> (Publish),
@@ -449,9 +447,9 @@
             logs of the requests or of the lists. Your IP address reaches the service with each
             request; it is used only for a rate limit: a count under a one-way hash that includes a
             secret and changes every day lasts about a minute, and the address itself is not stored.</li>
-          <li><strong>How long</strong>: until you press Stop sharing, or until the link expires if you
-            picked an expiry (1 day, 7 days, 30 days, or 1 year); an expired page is deleted within a
-            day. Deleting a shared list stops sharing it first; when the service cannot be reached the
+          <li><strong>How long</strong>: until you press Stop sharing or the link expires, whichever
+            comes first. Every link expires: you pick 1 day, 7 days, or 30 days, and the share service
+            refuses anything longer. An expired page is deleted within a day. Deleting a shared list stops sharing it first; when the service cannot be reached the
             list is not deleted, and the dashboard says why. <em>Erase everything</em> in Options stops
             sharing every list it can reach first. A page whose key is gone (erased while offline, or
             the extension uninstalled) stays up until it expires, so stop sharing before you
@@ -628,7 +626,7 @@
         </p>
         <p>
           <strong>Share links.</strong> For each list you shared (see <em>Share links</em>), its link,
-          the secret delete key, the page title you typed, and when it was published, last updated, and
+          the secret delete key, the page title, and when it was published, last updated, and
           set to expire (<code>meta_shared_lists</code>). Not in backups; erasing everything in Options
           deletes it, after stopping sharing where the service can be reached.
         </p>
@@ -762,8 +760,8 @@
           according to the retention setting on the options page. The developer retains nothing that names you, apart from a Contact us message you send (see Contact): with Daily prices and Card names off, no list shared, and not signed in to Friends, nothing is sent to the developer but a Contact us message you choose to send; Card names keep nothing beyond
           the minute-long rate limit (above); with Daily prices on the price service
           keeps only the daily lookup count under a one-way hash of the IP address, deleted the
-          next day (described above); and the share service keeps a list you publish, with the page title
-          you typed, until you stop sharing it or its link expires (see <em>Share links</em>); and, if you sign in to Friends, your account until you delete it, or 12 months after its last sign-in (see <em>Friends</em>). There is no account to close unless you signed in to Friends, and no deletion request to submit apart from one for a Contact us message you sent (see Contact) or for the Friends account of a child under 13 (see Children). There is also no way for the developer
+          next day (described above); and the share service keeps a list you publish, with its page
+          title, until you stop sharing it or its link expires (see <em>Share links</em>); and, if you sign in to Friends, your account until you delete it, or 12 months after its last sign-in (see <em>Friends</em>). There is no account to close unless you signed in to Friends, and no deletion request to submit apart from one for a Contact us message you sent (see Contact) or for the Friends account of a child under 13 (see Children). There is also no way for the developer
           to recover data you delete.
         </p>
         <p>
@@ -873,7 +871,7 @@
           <p>
           <em>Share links</em>: when you publish a list, the share service (same controller, same processor,
           Cloudflare's D1 database) receives your IP address with each request, used only for a rate-limit count that lasts about a
-          minute, kept under a one-way hash that changes daily, and stores the list you sent and any page title you typed.
+          minute, kept under a one-way hash that changes daily, and stores the list you sent and its page title.
           The purpose is showing that list's page to the people you give its link to; the basis is your request
           (you press Publish). You can withdraw it at any time with Stop sharing, which deletes the stored list, or
           by deleting the list; an expired page is deleted within a day. When someone reports a page, the developer reads that page and the report only to decide whether to remove it; the basis is the developer's legitimate interest in keeping shared pages free of abuse and within the law, and the reporter's email is kept only as long as answering it needs, as for a Contact us message.
@@ -1100,6 +1098,9 @@
         </p>
         <p>
           0.8.0, 6 December 2026 (UTC), friends activity: <em>Friends</em> shows what your friends changed in the lists you can see, one line per friend per hour, which opens to each list and card. Share my activity, on by default and on the sign-in screen, records what changed in the lists you show (a list made, renamed, or deleted, and each card added, removed, or changed) for 30 days. Turning it off deletes your activity at once, hiding a list deletes that list's activity, and Delete my account deletes all of it. The extension also keeps your Share my activity choice and the keys of your lists at the last sync in <code>meta_social</code>, so a new or deleted list is told apart from a hidden one.
+        </p>
+        <p>
+          0.8.0, 6 December 2026 (UTC), test feedback: exported price lists and emailed lists no longer include the 7-day and 30-day price change (the dashboard still shows it). A shared list's page title starts as the list's name, which you can change or clear before you publish, so the list's name is sent as the title unless you change it. Every share link now expires: you pick 1 day, 7 days, or 30 days, and the share service refuses a longer one or none. Nothing else new is sent or stored.
         </p>
       </section>
 
