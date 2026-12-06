@@ -103,12 +103,12 @@
           TCGPartner is a Chrome extension that keeps your data on your computer. It has no
           account and no sync. Everything it records stays on your machine until you delete it or
           export it yourself. TCGPartner keeps your cards and lists in your browser. To show
-          current prices, it asks TCGPartner's own price service once a day for the prices of the cards you saved, and of a card whose TCGPartner menu you open on TCGplayer. Apart from card pictures, which load from TCGplayer, that is the only thing it sends about your cards. This is on by default from version 0.8.0, and you can turn it off in Options at any time. When you import a list, or a photo of cards, from a card
+          current prices, it asks TCGPartner's own price service once a day for the prices of the cards you saved, and of a card whose TCGPartner menu you open on TCGplayer. Apart from card pictures, which load from TCGplayer, that is the only thing it sends about your cards, unless you share a list (see <em>Share links</em>). This is on by default from version 0.8.0, and you can turn it off in Options at any time. When you import a list, or a photo of cards, from a card
           game whose cards are not built in, it also downloads that game's card list from the same
           service, sending the game's number. A typed sealed product that no card matches (a booster
           box, a bundle) downloads one more list from the same service: the sealed products' list, number 0
           (<em>Card names</em>, also on by default and turned off in
-          Options; nothing is sent before you import such a list). What it sends, to whom, and what is and is not logged is described in full below.
+          Options; nothing is sent before you import such a list). You can also share one list as a web page behind a private link (<em>Share links</em>): nothing is sent until you press Publish on that list, and Stop sharing deletes the page. What it sends, to whom, and what is and is not logged is described in full below.
         </p>
         <p class="lede">
           TCGPartner is an independent extension and is not affiliated with, endorsed
@@ -117,36 +117,38 @@
           address, not how the extension handles your data.
         </p>
         <p class="stamp">
-          <strong>Effective date:</strong> 5 December 2026. Applies to TCGPartner
+          <strong>Effective date:</strong> 6 December 2026. Applies to TCGPartner
           (formerly TCGCompanion) version 0.2.1 and later (first published 19 August 2026 for 0.1.0; the cart
           helper described in earlier versions was removed in 0.2.1).
-          Last verified against the extension source on 5 December 2026 (UTC; version 0.8.0).
+          Last verified against the extension source on 6 December 2026 (UTC; version 0.8.0).
         </p>
       </header>
 
       <section class="callout">
         <h2>Network activity</h2>
         <p>
-          The extension makes three kinds of network request of its own: card pictures, Daily
-          prices, and Card names (the last two to TCGPartner's own price service; Card names are
-          described in their own section below). The first is described under <em>Card pictures</em> below: showing a card's picture (a saved card's,
+          The extension makes four kinds of network request of its own: card pictures, Daily
+          prices, Card names (the last two to TCGPartner's own price service; Card names are
+          described in their own section below), and Share links, sent to TCGPartner's own share service only when you publish, update, or stop sharing a list (see <em>Share links</em> below). The first is described under <em>Card pictures</em> below: showing a card's picture (a saved card's,
           or a printing offered after reading a photo or for a pasted or imported card name) loads that image from TCGplayer's image host, <code>tcgplayer-cdn.tcgplayer.com</code>. The extension sends no request to TCGplayer's web pages or APIs (<code>www.tcgplayer.com</code>); only card pictures come from TCGplayer. (The <em>Try Google</em> link below is not a request by the
           extension: it is a search your browser opens only when you click it.) The second is the
           daily price update, <em>Daily prices</em> (below): on by default from version 0.8.0 unless
           you turn it off in Options (in version 0.7.0, off until you turned it on). It never
-          contacts TCGplayer: it asks TCGPartner's own price service for the prices of the products you saved (and of a card whose TCGPartner menu you open on TCGplayer). That service is the only server TCGPartner runs;
+          contacts TCGplayer: it asks TCGPartner's own price service for the prices of the products you saved (and of a card whose TCGPartner menu you open on TCGplayer). That service and the share service are the only servers TCGPartner runs;
           nothing else of yours is sent to the developer, and there is no cloud sync, analytics, advertising, telemetry, or
-          crash reporting. The extension's own code holds exactly one network call
-          (<code>fetch</code>), in <code>background/price-db-transport.js</code>, used only by Daily
+          crash reporting. The extension's own code holds exactly two network calls
+          (<code>fetch</code>): one in <code>background/price-db-transport.js</code>, used only by Daily
           prices and Card names and able to make only the requests described below (two for
-          Daily prices, two for Card names, all to TCGPartner's price service); there is no
+          Daily prices, two for Card names, all to TCGPartner's price service), and one in
+          <code>background/share-transport.js</code>, used only by Share links and able to make only
+          the three requests described under <em>Share links</em>; there is no
           <code>XMLHttpRequest</code>, <code>WebSocket</code>,
           <code>EventSource</code>, or <code>sendBeacon</code> call anywhere in the extension's own code.
           The one other piece of code that has a file loader is the photo reader's built-in ONNX Runtime
           (see <em>Reading a photo or screenshot</em>), which uses it only to read its own files
           from the extension. The extension's content security policy
           (<code>connect-src</code>: the extension's own files and, from version 0.7.0, the price
-          service's one host, <code>https://tcgpartner-prices.tcgpartner.workers.dev</code>; in version
+          service's one host, <code>https://tcgpartner-prices.tcgpartner.workers.dev</code>; from 6 December 2026, also the share service's one host, <code>https://tcgpartner-share.tcgpartner.workers.dev</code>; in version
           0.6.0 and earlier, the extension's own files only)
           makes Chrome refuse any connection from the extension's pages and worker to anywhere else.
           If that ever changes, this policy will be updated before the change ships (see <em>Changes to this policy</em> below).
@@ -412,6 +414,54 @@
       </section>
 
       <section>
+        <h2>Share links (off until you publish a list)</h2>
+        <p>
+          You can share one list (a collection, deck, selling list, or Want) as a web page that
+          anyone with its link can open. Sharing is off for every list until you choose it: in the
+          dashboard, open Export, pick the list, choose Link, and press Publish. Nothing about the list
+          is sent before that press, and nothing is sent on its own afterwards: the page changes only
+          when you press Update page.
+        </p>
+        <ul>
+          <li><strong>Where it goes</strong>: TCGPartner's own share service
+            (<code>https://tcgpartner-share.tcgpartner.workers.dev</code>, on Cloudflare Workers, run by
+            Cloudflare, Inc.; the copy is kept in Cloudflare's D1 database).</li>
+          <li><strong>What is sent</strong>: only what the list shows. For each card: its TCGplayer
+            product number, name, set, condition, printing, language (when it is not English), number of
+            copies, and whether it is a sealed product. Also the list's kind, the page title you type
+            (empty unless you type one), the expiry you picked, and a format number. Update page and
+            Stop sharing also send the delete key. Your notes, prices, price history, dates, the list's own name,
+            your other lists, and everything else stay on your computer. The extension checks the
+            request against exactly these fields before it is sent
+            (<code>background/share-transport.js</code>), and the service refuses any other field.</li>
+          <li><strong>The requests</strong>: <code>POST /v1/shares</code> (Publish),
+            <code>POST /v1/shares/&lt;id&gt;</code> (Update page), and
+            <code>POST /v1/shares/&lt;id&gt;/delete</code> (Stop sharing). No cookies are sent.</li>
+          <li><strong>The link</strong>: its address holds 128 random bits, so it cannot be guessed. The
+            service also returns a secret delete key, which stays in this browser
+            (<code>meta_shared_lists</code>, below), is never shown, and is the only way to update or
+            delete the page. The page asks search engines not to index it, sends no referrer, runs no
+            script, and loads card pictures from TCGplayer's image server
+            (<code>tcgplayer-cdn.tcgplayer.com</code>), as the extension does. Anyone you give the
+            link to, and anyone they pass it on to, can open the page.</li>
+          <li><strong>What the service keeps</strong>: the shared list as sent, a one-way hash of the
+            delete key, and when the page was published, last updated, and set to expire. It keeps
+            nothing about you or your browser: no account or device, and no IP address apart from the minute-long rate-limit count below, and it writes no
+            logs of the requests or of the lists. Your IP address reaches the service with each
+            request; it is used only for a rate limit: a count under a one-way hash that includes a
+            secret and changes every day lasts about a minute, and the address itself is not stored.</li>
+          <li><strong>How long</strong>: until you press Stop sharing, or until the link expires if you
+            picked an expiry (1 day, 7 days, 30 days, or 1 year); an expired page is deleted within a
+            day. Deleting a shared list stops sharing it first; when the service cannot be reached the
+            list is not deleted, and the dashboard says why. <em>Erase everything</em> in Options stops
+            sharing every list it can reach first. A page whose key is gone (erased while offline, or
+            the extension uninstalled) stays up until it expires, so stop sharing before you
+            uninstall.</li>
+          <li>Share links are part of the free extension and are not behind any paid tier.</li>
+        </ul>
+      </section>
+
+      <section>
         <h2>Card names (on by default, from 25 November 2026; called Card lists until 30 November 2026)</h2>
         <p>
           The extension ships the card lists of six games (Magic: The Gathering, Pok&eacute;mon in
@@ -463,7 +513,7 @@
       <section>
         <h2>What the developer collects</h2>
         <p>
-          With Daily prices and Card names off, the developer collects nothing: it does not receive, transmit, sell, rent, or share any user data, apart from a Contact us message you choose to send. Card pictures still load from TCGplayer's image server (see <em>Card pictures</em>). With <em>Daily prices</em> on (the default from version 0.8.0), TCGPartner's price
+          With Daily prices and Card names off, and no list shared, the developer collects nothing: it does not receive, transmit, sell, rent, or share any user data, apart from a Contact us message you choose to send. Card pictures still load from TCGplayer's image server (see <em>Card pictures</em>). With <em>Daily prices</em> on (the default from version 0.8.0), TCGPartner's price
           service receives the TCGplayer product numbers of your saved cards (and of a card whose
           TCGPartner menu you open) with your IP address,
           uses them only to answer each request, and keeps neither, apart from the daily lookup
@@ -471,6 +521,8 @@
           With <em>Card names</em> on (the default), when an import needs another game's list (or the
           sealed products' list) the service receives that list's number and your IP address, only to send the list (see
           <em>Card names</em> above); nothing about your cards is sent.
+          When you publish a list (<em>Share links</em>), the share service receives and keeps the
+          cards that list shows, as described above, until you stop sharing it or its link expires.
           Nothing is sold, rented, or shared, and no information is shared with
           <strong>third parties</strong>; Cloudflare runs the service as its host. Typed text reaches an outside site in two ways, each only when you choose it: a <em>Try Google</em> search (described above), which your browser sends to Google like any search you type yourself, and <em>Use Gmail</em> in Contact us, which opens Gmail's compose page with your message (see Contact).
         </p>
@@ -543,6 +595,12 @@
           not in backups; turning Card names off or erasing everything in Options deletes it.
         </p>
         <p>
+          <strong>Share links.</strong> For each list you shared (see <em>Share links</em>), its link,
+          the secret delete key, the page title you typed, and when it was published, last updated, and
+          set to expire (<code>meta_shared_lists</code>). Not in backups; erasing everything in Options
+          deletes it, after stopping sharing where the service can be reached.
+        </p>
+        <p>
           The extension does not store your name, email address, postal address, phone number, payment details, or TCGplayer account credentials. It asks for none of them, except the email address in Contact us, which goes into the message you send.
         </p>
       </section>
@@ -580,24 +638,24 @@
           <strong>Chrome Web Store User Data Policy, including the Limited Use
           requirements</strong>. Data is used only to provide the extension's single
           purpose: keeping your own lists of TCGplayer cards (cards to buy, to build a deck with, already owned, or to sell or trade), with prices read from the TCGplayer pages
-          you view and from TCGPartner's daily price service, and exporting those
-          lists to files on your computer.
+          you view and from TCGPartner's daily price service, exporting those
+          lists to files on your computer, and sharing a list you choose as a page you publish.
         </p>
         <p>
           The extension never transfers it to third parties, other than to Cloudflare, Inc. acting only
-          as the developer's service provider that hosts the price service. With Daily prices on (the
+          as the developer's service provider that hosts the price service and the share service. With Daily prices on (the
           default), TCGPartner's own price service receives the TCGplayer product numbers of your saved
           cards (and of a card whose TCGPartner menu you open) with your IP address, only to answer with their prices, and keeps neither, apart from a daily lookup
           count under a one-way hash of the IP address, deleted the next day (described above; no account,
           list, card names, quantities, conditions, or prices are sent). With Card names on (the default),
           when an import needs another game's list (or the sealed products' list) the service receives that list's number, the list's
-          version, and your IP address, only to send the list. Beyond that, the card pictures, the searches you open, and a Contact us message you hand to your email (each described in this policy), nothing of yours leaves your device. It never uses or transfers it for
+          version, and your IP address, only to send the list. When you publish a list, the share service receives and keeps what that list shows until you stop sharing it or its link expires, and anyone with the link can see it (see <em>Share links</em>). Beyond that, the card pictures, the searches you open, and a Contact us message you hand to your email (each described in this policy), nothing of yours leaves your device. It never uses or transfers it for
           advertising of any kind, including personalised, re-targeted, or
           interest-based advertising, and never uses it to determine creditworthiness or
-          for lending purposes. No human reads your data: with Daily prices and Card names off nothing reaches
+          for lending purposes. No human reads your data, apart from a list you publish, which the people you give its link to can see: with Daily prices and Card names off, and no list shared, nothing reaches
           the developer, and with them on the price service only answers each request
           automatically (a card-list request carries only a list's number and version): it keeps no product number, and keeps the IP address only as a daily
-          one-way hash next to that day's lookup count, deleted the next day. The one exception is a Contact us message you choose to send, which the developer reads only to answer it.
+          one-way hash next to that day's lookup count, deleted the next day. The share service stores a list you publish only to show its page to the people you give its link to, and the developer does not read it. The one exception is a Contact us message you choose to send, which the developer reads only to answer it.
         </p>
       </section>
 
@@ -622,7 +680,7 @@
           The daily price update is the one thing that runs on its own; it asks TCGPartner's price
           service, never a TCGplayer page. Apart from it, every price the extension holds was read
           from a page you were looking at: nothing else runs on a schedule, nothing opens or
-          reloads a page, and nothing is fetched from TCGplayer. With Daily prices off, a price in
+          reloads a page, and nothing is fetched from TCGplayer. A shared list's page changes only when you press Update page. With Daily prices off, a price in
           TCGPartner is only as fresh as your last visit to that card’s page. Every price says what
           it is (<em>TCGplayer price</em>, <em>Lowest listing</em>, or <em>Estimate</em>) and how
           old it is once it is more than 3 days old.
@@ -658,14 +716,17 @@
           that day's lookup count under a one-way hash of the IP address, which deletes itself
           the next day (it cannot be looked up by name or account, so there is nothing to request). Options also has
           <em>Erase everything</em>, which deletes every saved card, list, and setting on this
-          computer after asking you to confirm.
+          computer after asking you to confirm. A shared list's page is deleted from the share
+          service when you press Stop sharing or delete the list, and Erase everything stops sharing
+          every list it can reach first (see <em>Share links</em>).
         </p>
         <p>
           Retention is yours to set: price-history samples are bounded and pruned
-          according to the retention setting on the options page. The developer retains nothing that names you, apart from a Contact us message you send (see Contact): with Daily prices and Card names off nothing is sent to the developer but a Contact us message you choose to send; Card names keep nothing beyond
-          the minute-long rate limit (above); and with Daily prices on the price service
+          according to the retention setting on the options page. The developer retains nothing that names you, apart from a Contact us message you send (see Contact): with Daily prices and Card names off, and no list shared, nothing is sent to the developer but a Contact us message you choose to send; Card names keep nothing beyond
+          the minute-long rate limit (above); with Daily prices on the price service
           keeps only the daily lookup count under a one-way hash of the IP address, deleted the
-          next day (described above). There is no account to close, and no deletion request to submit apart from one for a Contact us message you sent (see Contact). There is also no way for the developer
+          next day (described above); and the share service keeps a list you publish, with the page title
+          you typed, until you stop sharing it or its link expires (see <em>Share links</em>). There is no account to close, and no deletion request to submit apart from one for a Contact us message you sent (see Contact). There is also no way for the developer
           to recover data you delete.
         </p>
         <p>
@@ -700,7 +761,7 @@
         <h2>Security</h2>
         <p>
           Your data is protected by Chrome's own extension storage isolation and by the
-          security of your computer and browser profile. With Daily prices and Card names off nothing of yours is sent to the developer but a Contact us message you choose to send; card pictures still load from TCGplayer's image server over HTTPS. With
+          security of your computer and browser profile. With Daily prices and Card names off, and no list shared, nothing of yours is sent to the developer but a Contact us message you choose to send; card pictures still load from TCGplayer's image server over HTTPS. With
           <em>Daily prices</em> or <em>Card names</em> on (the defaults), the requests go over HTTPS, carry no cookie or credential, and
           only product numbers (Daily prices) or a list's number and version (Card names); the answers are read as data only (never run as code), and a
           redirected request is refused. The price service keeps no account and no record of which
@@ -708,6 +769,9 @@
           day's lookup counts under daily one-way hashes of IP addresses, deleted the next day, and
           a daily snapshot of market prices for the price trends (prices only, nothing about any
           person), kept for up to 400 days.
+          A list you publish (<em>Share links</em>) goes over HTTPS with no cookie, the extension checks it against
+          a fixed set of fields before sending it, and the share service keeps it with only a one-way hash of
+          its delete key; anyone with the link can read the page, so share the link only with people you choose.
         </p>
         <p>
           Two limits: anyone who can use your computer and browser
@@ -734,7 +798,7 @@
           <h2>International users</h2>
           <p>
           The extension is available wherever the Chrome Web Store is. Wherever
-          you are, the position is the same: with Daily prices and Card names off, the developer receives no personal data from you unless you send a Contact us message. Card pictures still load from TCGplayer's image server, which sees your IP address (see Card pictures). With
+          you are, the position is the same: with Daily prices and Card names off, and no list shared, the developer receives no personal data from you unless you send a Contact us message. A list you publish reaches the share service with your IP address, which is not stored (see <em>Share links</em>). Card pictures still load from TCGplayer's image server, which sees your IP address (see Card pictures). With
           <em>Daily prices</em> on (the default), TCGPartner's price service (hosted by Cloudflare, Inc.)
           receives with each request your IP address, which the GDPR and the UK GDPR treat
           as personal data, and the TCGplayer product numbers of your saved cards (or of the one
@@ -768,11 +832,20 @@
           You can complain to the data protection authority where you live.
           </p>
           <p>
+          <em>Share links</em>: when you publish a list, the share service (same controller, same processor,
+          Cloudflare's D1 database) receives your IP address with each request, used only for a rate-limit count that lasts about a
+          minute, kept under a one-way hash that changes daily, and stores the list you sent and any page title you typed.
+          The purpose is showing that list's page to the people you give its link to; the basis is your request
+          (you press Publish). You can withdraw it at any time with Stop sharing, which deletes the stored list, or
+          by deleting the list; an expired page is deleted within a day.
+          </p>
+          <p>
           For readers in California and other US states with consumer privacy
           laws: the developer does not sell or share personal information, does
           not use it for targeted advertising or profiling, and holds no personal information about you beyond a Contact us message you send and, with Daily prices on, the day's lookup count under
           a one-way hash of the IP address, which is deleted the next day, and, for any request to the
-          price service, a rate-limit count under such a hash that lasts about a minute. Nothing is sold or shared, so there
+          price service, a rate-limit count under such a hash that lasts about a minute, and, for a list you publish, that list and
+          its page title until you stop sharing it or its link expires. Nothing is sold or shared, so there
           is nothing to opt out of; turning Daily prices off stops the price requests, and turning
           Card names off stops the card-list requests.
           </p>
@@ -786,7 +859,8 @@
           children under 13. What the price service sees (for Daily prices and Card names) is used only to
           answer each request, and all it keeps is the daily lookup count under a one-way
           hash of the IP address, deleted the next day, and the minute-long rate-limit count
-          under the same kind of hash, as described above.
+          under the same kind of hash, as described above. The share service keeps a list someone chose to
+          publish, until they stop sharing it or its link expires, and the same minute-long rate-limit count.
         </p>
       </section>
 
@@ -944,6 +1018,12 @@
         </p>
         <p>
           0.8.0, 5 December 2026 (UTC): a backup that would be over 25 MB, which Import cannot restore, keeps each card's newest saved prices instead of all of them, and its status line says so. The Storage figure in Options now counts the saved prices and card lists too. Erase everything in Options now also deletes the dashboard's display preferences (card size, and whether the quick guide was dismissed). Nothing new is sent or stored.
+        </p>
+        <p>
+          0.8.0, 6 December 2026 (UTC): <em>Share links</em>. You can publish one list as a web page
+          behind a private link. It is off for every list until you press Publish on it, sends only
+          what the list shows to TCGPartner's own share service, and Stop sharing deletes the page.
+          The extension stores each shared list's link and delete key (<code>meta_shared_lists</code>).
         </p>
       </section>
 
