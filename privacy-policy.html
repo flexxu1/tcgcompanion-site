@@ -100,15 +100,14 @@
       <header>
         <h1>TCGPartner privacy policy</h1>
         <p class="lede">
-          TCGPartner is a Chrome extension that keeps your data on your computer. It has no
-          sync, and no account unless you sign in to Friends. Everything it records stays on your machine until you delete it or
+          TCGPartner is a Chrome extension that keeps your data on your computer. It has no sync or backup of your collection, and no account unless you sign in to Friends, which copies the lists you don't hide to TCGPartner's share service so your friends can see them. Everything it records stays on your machine until you delete it or
           export it yourself. TCGPartner keeps your cards and lists in your browser. To show
           current prices, it asks TCGPartner's own price service once a day for the prices of the cards you saved, and of a card whose TCGPartner menu you open on TCGplayer. Apart from card pictures, which load from TCGplayer, that is the only thing it sends about your cards, unless you share a list (see <em>Share links</em>) or sign in to Friends (see <em>Friends</em>). This is on by default from version 0.8.0, and you can turn it off in Options at any time. When you import a list, or a photo of cards, from a card
           game whose cards are not built in, it also downloads that game's card list from the same
           service, sending the game's number. A typed sealed product that no card matches (a booster
           box, a bundle) downloads one more list from the same service: the sealed products' list, number 0
           (<em>Card names</em>, also on by default and turned off in
-          Options; nothing is sent before you import such a list). You can also share one list as a web page behind a private link (<em>Share links</em>): nothing is sent until you press Publish on that list, and Stop sharing deletes the page. With <em>Friends</em> you can sign in with Google and see which cards match between your lists and your friends' lists: nothing is sent before you sign in, and signing out deletes the account. What it sends, to whom, and what is and is not logged is described in full below.
+          Options; nothing is sent before you import such a list). You can also share one list as a web page behind a private link (<em>Share links</em>): nothing is sent until you press Publish on that list, and Stop sharing deletes the page. With <em>Friends</em> you can sign in with Google, see your friends' lists, and see which cards match between your lists and theirs: nothing is sent before you sign in, your friends can see every list you don't hide, and signing out keeps the account until you delete it. What it sends, to whom, and what is and is not logged is described in full below.
         </p>
         <p class="lede">
           TCGPartner is an independent extension and is not affiliated with, endorsed
@@ -129,13 +128,13 @@
         <p>
           The extension makes four kinds of network request of its own: card pictures, Daily
           prices, Card names (the last two to TCGPartner's own price service; Card names are
-          described in their own section below), and Share links and Friends, sent to TCGPartner's own share service only when you publish, update, or stop sharing a list (see <em>Share links</em> below), or, once you sign in to Friends, while the Friends dialog is open (see <em>Friends</em> below). The first is described under <em>Card pictures</em> below: showing a card's picture (a saved card's,
+          described in their own section below), and Share links and Friends, sent to TCGPartner's own share service only when you publish, update, or stop sharing a list (see <em>Share links</em> below), or, once you sign in to Friends, when you use Friends and half a minute after one of your lists changes (each request is listed under <em>Friends</em> below). The first is described under <em>Card pictures</em> below: showing a card's picture (a saved card's,
           or a printing offered after reading a photo or for a pasted or imported card name) loads that image from TCGplayer's image host, <code>tcgplayer-cdn.tcgplayer.com</code>. The extension sends no request to TCGplayer's web pages or APIs (<code>www.tcgplayer.com</code>); only card pictures come from TCGplayer. (The <em>Try Google</em> link below is not a request by the
           extension: it is a search your browser opens only when you click it.) The second is the
           daily price update, <em>Daily prices</em> (below): on by default from version 0.8.0 unless
           you turn it off in Options (in version 0.7.0, off until you turned it on). It never
           contacts TCGplayer: it asks TCGPartner's own price service for the prices of the products you saved (and of a card whose TCGPartner menu you open on TCGplayer). That service and the share service are the only servers TCGPartner runs;
-          nothing else of yours is sent to the developer, and there is no cloud sync, analytics, advertising, telemetry, or
+          nothing else of yours is sent to the developer (with Friends, the lists you don't hide are copied to the share service for your friends to see; that copy is not a backup, and the extension never reads your own lists back from it), and there is no cloud sync, analytics, advertising, telemetry, or
           crash reporting. The extension's own code holds exactly two network calls
           (<code>fetch</code>): one in <code>background/price-db-transport.js</code>, used only by Daily
           prices and Card names and able to make only the requests described below (two for
@@ -472,72 +471,22 @@
       <section>
         <h2>Friends (off until you sign in)</h2>
         <p>
-          Friends shows which cards your friends have from your Want list, and which of your cards
-          they want. It is off until you sign in: in the dashboard, open Friends, type the name your
-          friends will see, choose the year you were born, and press Sign in with Google. Nothing about
-          Friends is sent before that press, and until then the extension does not hold the permission
-          that opens Google's sign-in.
+          Friends lets the friends you add see your lists, and shows which cards your friends have from your Want list, and which of your cards they want. It is off until you sign in: in the dashboard, open Friends, type the name your friends will see, choose the year you were born, and press Sign in with Google. Nothing about Friends is sent before that press, and until then the extension does not hold the permission that opens Google's sign-in.
         </p>
         <ul>
-          <li><strong>Who can use it</strong>: people 13 and older. The dashboard asks for the year you
-            were born. If that year means you may be under 13, Friends stays off in this browser. The
-            year is never sent or kept; only the fact that the answer was under 13 is kept
-            (<code>meta_social_age_block</code>), so the question isn't asked again.</li>
-          <li><strong>Signing in</strong>: Chrome opens Google's sign-in page
-            (<code>accounts.google.com</code>). This uses the optional <code>identity</code> permission,
-            which the dashboard asks for when you press Sign in with Google and gives back when you sign
-            out. TCGPartner asks Google only for a sign-in token that holds your Google account number
-            (scope <code>openid</code>): not your email address, name, or picture. The share service
-            checks the token with Google's public keys and keeps only a one-way hash of the account
-            number made with a secret, so the same Google account finds the same TCGPartner account.
-            Google runs the sign-in page under its own privacy policy, so Google knows that your Google
-            account signed in to TCGPartner, as with any app that offers Sign in with Google, and may list
-            TCGPartner among the apps connected to your Google account.</li>
-          <li><strong>Where it goes</strong>: TCGPartner's own share service
-            (<code>https://tcgpartner-share.tcgpartner.workers.dev</code>, the same service and Cloudflare
-            D1 database as Share links).</li>
-          <li><strong>What is sent</strong>: the display name you choose (3 to 24 letters or numbers; your
-            friends see it) and, for the lists you tick under Shared with friends (Want, and any of your
-            own lists), each card's TCGplayer product number, condition, and number of copies. Card
-            names, notes, prices, dates, list names, and everything else stay on your computer. Two codes
-            go with them. When you sign in, the extension sends the sign-in token from Google, which the
-            service checks and doesn't keep. The service then gives this browser a random session code for
-            1 hour, and every Friends request carries it so the service knows the request is yours. The
-            extension checks every request against these fields before it is sent
-            (<code>background/share-transport.js</code>), and the service refuses any other field.</li>
-          <li><strong>What your friends see</strong>: your display name, and the cards that match: a card
-            you share as Have that is on a friend's shared Want list, and a card on your shared Want list
-            that a friend shares as Have, with its condition and number of copies. A friend who puts many
-            cards on their Want list can learn that many of your shared cards, so treat a shared list as
-            visible to your friends. No one sees your email address. There are no messages, no search,
-            and no list of users: a friend is added only with an invite, a code you send yourself that
-            works once and expires after 7 days.</li>
-          <li><strong>When it sends</strong>: only while the Friends dialog is open, when you sign in,
-            change what you share, open the dialog, make or use an invite, remove, block, or unblock a
-            friend, or sign out. Nothing runs on a timer. A sign-in lasts 1 hour; when it ends while the
-            dialog is open, Chrome renews it with Google without opening a window, if you are still
-            signed in to Google in Chrome.</li>
-          <li><strong>The requests</strong>: <code>POST /v1/social/&lt;action&gt;</code>, where the action
-            is signin, state, lists, name, invite, invite-cancel, redeem, remove, block, unblock, or
-            delete. No cookies are sent.</li>
-          <li><strong>What the service keeps</strong>: for each account, a random id, the hash of the
-            Google account number, the display name, and when it was made; your friends and the people
-            you blocked; the cards you share; your open invites (a one-way hash of each code); and your
-            sign-ins (a one-way hash of each, deleted within a day after it ends). It keeps no email
-            address and no IP address apart from the minute-long rate-limit count described under Share
-            links, and it writes no logs.</li>
-          <li><strong>Sign out and Delete my account</strong>: both delete your account and everything
-            that names it from the share service: your friends, blocks, shared cards, invites, and
-            sign-ins. Your friends no longer see you. Delete my account also forgets your display name
-            and choices in this browser. When the service can't be reached, nothing is deleted, and the
-            dashboard says so. Erase everything in Options deletes the account first when it can reach
-            the service; when it can't, the account stays on the server until you sign in again with the
-            same Google account and press Delete my account. When your sign-in has ended and can't be
-            renewed, the dialog asks you to sign in again and still shows Sign out and Delete my account.
-            Pressing one opens Google's sign-in first, and only the Google account you signed in with can
-            delete the account.</li>
-          <li><strong>Blocking</strong> removes the friend and stops either of you from using the
-            other's invites. The other person is not told.</li>
+          <li><strong>Who can use it</strong>: people 13 and older. The dashboard asks for the year you were born. If that year means you may be under 13, Friends stays off in this browser. The year is never sent or kept; only the fact that the answer was under 13 is kept (<code>meta_social_age_block</code>), so the question isn't asked again.</li>
+          <li><strong>Signing in</strong>: Chrome opens Google's sign-in page (<code>accounts.google.com</code>). This uses the optional <code>identity</code> permission, which the dashboard asks for when you press Sign in with Google and gives back when you sign out. TCGPartner asks Google only for a sign-in token that holds your Google account number (scope <code>openid</code>): not your email address, name, or picture. The share service checks the token with Google's public keys and keeps only a one-way hash of the account number made with a secret, so the same Google account finds the same TCGPartner account. Google runs the sign-in page under its own privacy policy, so Google knows that your Google account signed in to TCGPartner, as with any app that offers Sign in with Google, and may list TCGPartner among the apps connected to your Google account.</li>
+          <li><strong>Where it goes</strong>: TCGPartner's own share service (<code>https://tcgpartner-share.tcgpartner.workers.dev</code>, the same service and Cloudflare D1 database as Share links).</li>
+          <li><strong>Your friends see all your lists unless you hide them</strong>: every list you have (Want and your own lists) is visible to all your friends by default. The Friends dialog says so before you sign in, and each list has a Hide from friends box there, and in the list's menu while you are signed in. A hidden list never leaves your computer, and hiding a list you showed before deletes the server's copy at the next sync. An empty list, or one with more than 5000 cards, is not shown.</li>
+          <li><strong>What is sent</strong>: the display name you choose (3 to 24 letters or numbers; your friends see it) and, for each list you don't hide, the list's name and type, and each card's name, set, TCGplayer product number, condition, printing, language (when it isn't English), and number of copies: the same fields as a shared page (see <em>Share links</em>). For trade matching, the same lists' product numbers, conditions, and copies are also sent on their own. Notes, prices, dates, and everything else stay on your computer. Two codes go with them. When you sign in, the extension sends the sign-in token from Google, which the service checks and doesn't keep. The service then gives this browser a random session code for 1 hour, and every Friends request carries it so the service knows the request is yours. The extension checks every request against these fields before it is sent (<code>background/share-transport.js</code>), and the service refuses any other field.</li>
+          <li><strong>What your friends see</strong>: your display name, the lists you don't hide (read-only, with the fields above, and when each was last updated), and the cards that match: a card on one of your lists that is on a friend's Want list, and a card on your Want list that a friend has, with its product number, condition, and number of copies. No one sees your email address. There are no messages, no search, and no list of users: a friend is added only with an invite, a code you send yourself that works once and expires after 7 days.</li>
+          <li><strong>When it sends</strong>: while you are signed in, when you sign in, open the Friends dialog, hide or show a list, make or use an invite, remove, block, or unblock a friend, open a friend's list, sign out, or delete your account, and half a minute after a list changes (a card saved, edited, or removed, or a list made, renamed, or deleted). Only the lists that changed are sent again. A sign-in lasts 1 hour; when it ends, Chrome renews it with Google without opening a window, if you are still signed in to Google in Chrome. When that fails, nothing more is sent until you open Friends and sign in again.</li>
+          <li><strong>The requests</strong>: <code>POST /v1/social/&lt;action&gt;</code>, where the action is signin, state, lists, shown, friend-list, name, invite, invite-cancel, redeem, remove, block, unblock, signout, or delete. No cookies are sent.</li>
+          <li><strong>What the service keeps</strong>: for each account, a random id, the hash of the Google account number, the display name, when it was made, and when it last signed in; your friends and the people you blocked; the lists you show (up to 100 lists and 8 MiB in all) and the cards used for matching; your open invites (a one-way hash of each code); and your sign-ins (a one-way hash of each, deleted within a day after it ends). It keeps no email address and no IP address apart from the minute-long rate-limit count described under Share links, and it writes no logs.</li>
+          <li><strong>Sign out</strong>: ends the sign-in in this browser only. Your account, friends, blocks, and the lists your friends see stay on the share service, and signing in again with the same Google account finds them. While you are signed out, nothing is sent, and your friends keep seeing your lists as they were when you signed out. To remove them, sign in and hide them, or press Delete my account. The extension keeps your display name and which lists you hide, so the next sign-in uses them.</li>
+          <li><strong>Delete my account</strong>: deletes your account and everything that names it from the share service: your friends, blocks, lists, matching cards, invites, sign-ins, and when you last signed in. Your friends no longer see you. It also forgets your display name and choices in this browser. When the service can't be reached, nothing is deleted, and the dashboard says so. Erase everything in Options deletes the account first when it can reach the service; when it can't, the account stays on the server until you sign in again with the same Google account and press Delete my account, or until it is deleted for not being used. When your sign-in has ended and can't be renewed, the dialog asks you to sign in again and still shows Sign out and Delete my account. Pressing Delete my account opens Google's sign-in first, and only the Google account you signed in with can delete the account.</li>
+          <li><strong>Accounts no one uses</strong>: an account with no sign-in for 12 months is deleted, with everything that names it, by a daily job on the share service. A quiet renewal counts as a sign-in.</li>
+          <li><em>Blocking</em> removes the friend and stops either of you from using the other's invites or seeing the other's lists. The other person is not told.</li>
           <li>Friends is part of the free extension and is not behind any paid tier.</li>
         </ul>
       </section>
@@ -604,7 +553,7 @@
           <em>Card names</em> above); nothing about your cards is sent.
           When you publish a list (<em>Share links</em>), the share service receives and keeps the
           cards that list shows, as described above, until you stop sharing it or its link expires.
-          When you sign in to Friends, the share service keeps your account (a one-way hash of your Google account number, your display name, your friends and blocks, and the product numbers, conditions, and copies of the cards you share) until you sign out, as described under <em>Friends</em>.
+          When you sign in to Friends, the share service keeps your account (a one-way hash of your Google account number, your display name, your friends and blocks, and the lists you don't hide) until you delete it or don't sign in for 12 months, as described under <em>Friends</em>.
           Nothing is sold, rented, or shared, and no information is shared with
           <strong>third parties</strong>; Cloudflare runs the service as its host. Typed text reaches an outside site in two ways, each only when you choose it: a <em>Try Google</em> search (described above), which your browser sends to Google like any search you type yourself, and <em>Use Gmail</em> in Contact us, which opens Gmail's compose page with your message (see Contact). Signing in to Friends uses Google's sign-in page, so Google knows that your Google account signed in to TCGPartner (see <em>Friends</em>).
         </p>
@@ -684,11 +633,10 @@
         </p>
         <p>
           <strong>Friends.</strong> Your sign-in state, your account's random id, your display name,
-          which lists you share with friends (<code>meta_social</code>), and whether the age question was
+          which lists you hide from friends, a random key for each list, and a hash of what was last sent (<code>meta_social</code>), and whether the age question was
           answered under 13 (<code>meta_social_age_block</code>); the current sign-in, for this browser
           session only (<code>social_session</code>, in session storage, gone when Chrome closes). Not in
-          backups; erasing everything in Options deletes all of it. Signing out deletes the sign-in and
-          keeps your name and choices so you can sign in again; Delete my account forgets them too.
+          backups; erasing everything in Options deletes all of it. Signing out ends the sign-in and keeps your name and choices so you can sign in again; Delete my account forgets them too.
         </p>
         <p>
           The extension does not store your name, email address, postal address, phone number, payment details, or TCGplayer account credentials. It asks for none of them, except the email address in Contact us, which goes into the message you send, and, if you sign in to Friends, the display name you choose for your friends to see.
@@ -739,10 +687,10 @@
           count under a one-way hash of the IP address, deleted the next day (described above; no account,
           list, card names, quantities, conditions, or prices are sent). With Card names on (the default),
           when an import needs another game's list (or the sealed products' list) the service receives that list's number, the list's
-          version, and your IP address, only to send the list. When you publish a list, the share service receives and keeps what that list shows until you stop sharing it or its link expires, and anyone with the link can see it (see <em>Share links</em>). When you sign in to Friends, the share service keeps your account, display name, friends, and the product numbers, conditions, and copies of the cards you share until you sign out, and your friends see your display name and the cards that match (see <em>Friends</em>). Beyond that, the card pictures, the searches you open, and a Contact us message you hand to your email (each described in this policy), nothing of yours leaves your device. It never uses or transfers it for
+          version, and your IP address, only to send the list. When you publish a list, the share service receives and keeps what that list shows until you stop sharing it or its link expires, and anyone with the link can see it (see <em>Share links</em>). When you sign in to Friends, the share service keeps your account, display name, friends, and the lists you don't hide (each card's name, set, product number, condition, printing, language, and copies) until you delete your account or don't sign in for 12 months, and your friends see your display name, those lists, and the cards that match (see <em>Friends</em>). Beyond that, the card pictures, the searches you open, and a Contact us message you hand to your email (each described in this policy), nothing of yours leaves your device. It never uses or transfers it for
           advertising of any kind, including personalised, re-targeted, or
           interest-based advertising, and never uses it to determine creditworthiness or
-          for lending purposes. No human reads your data, apart from a list you publish, which the people you give its link to can see and the developer reads only to check a report about it, and, with Friends, your display name and the cards that match, which your friends can see: with Daily prices and Card names off, no list shared, and not signed in to Friends, nothing reaches
+          for lending purposes. No human reads your data, apart from a list you publish, which the people you give its link to can see and the developer reads only to check a report about it, and, with Friends, your display name and the lists you don't hide, which your friends can see: with Daily prices and Card names off, no list shared, and not signed in to Friends, nothing reaches
           the developer, and with them on the price service only answers each request
           automatically (a card-list request carries only a list's number and version): it keeps no product number, and keeps the IP address only as a daily
           one-way hash next to that day's lookup count, deleted the next day. The share service stores a list you publish only to show its page to the people you give its link to, and a Friends account only to show you and your friends which cards match, and the developer reads neither, apart from a shared page someone reports. The one exception is a Contact us message you choose to send, which the developer reads only to answer it.
@@ -767,8 +715,7 @@
         </p>
         <h2>What runs on its own</h2>
         <p>
-          The daily price update is the one thing that runs on its own; it asks TCGPartner's price
-          service, never a TCGplayer page. Apart from it, every price the extension holds was read
+          The daily price update is the one thing that runs on a timer; it asks TCGPartner's price service, never a TCGplayer page. While you are signed in to Friends, a change to one of your lists is also sent to TCGPartner's share service half a minute later, so your friends see it (see Friends); signed out, nothing is. Apart from it, every price the extension holds was read
           from a page you were looking at: nothing else runs on a schedule, nothing opens or
           reloads a page, and nothing is fetched from TCGplayer. A shared list's page changes only when you press Update page. With Daily prices off, a price in
           TCGPartner is only as fresh as your last visit to that card’s page. Every price says what
@@ -799,8 +746,7 @@
         <p>
           Because the data is on your machine, you hold it directly. You can view and
           edit every saved card and list in the dashboard, remove cards individually or
-          in bulk, and delete whole lists. To remove everything at once, uninstall the
-          extension: Chrome deletes its local storage, and any stored Daily prices, with it.
+          in bulk, and delete whole lists. To remove everything at once, uninstall the extension: Chrome deletes its local storage, and any stored Daily prices, with it. A Friends account is not on your computer: press Delete my account before you uninstall, or it stays, with the lists your friends see, until it is deleted 12 months after its last sign-in.
           Turning Card names off deletes the downloaded card lists at once.
           Turning Daily prices off deletes them at once; the price service keeps only
           that day's lookup count under a one-way hash of the IP address, which deletes itself
@@ -808,9 +754,7 @@
           <em>Erase everything</em>, which deletes every saved card, list, and setting on this
           computer after asking you to confirm. A shared list's page is deleted from the share
           service when you press Stop sharing or delete the list, and Erase everything stops sharing
-          every list it can reach first (see <em>Share links</em>). Sign out and Delete my account in the Friends dialog
-          delete your Friends account and everything that names it from the share service; Erase everything does the
-          same first when it can reach the service (see <em>Friends</em>).
+          every list it can reach first (see <em>Share links</em>). Delete my account in the Friends dialog deletes your Friends account and everything that names it from the share service (Sign out keeps it, so you can sign in again); Erase everything does the same first when it can reach the service, and an account with no sign-in for 12 months is deleted (see <em>Friends</em>).
         </p>
         <p>
           Retention is yours to set: price-history samples are bounded and pruned
@@ -818,7 +762,7 @@
           the minute-long rate limit (above); with Daily prices on the price service
           keeps only the daily lookup count under a one-way hash of the IP address, deleted the
           next day (described above); and the share service keeps a list you publish, with the page title
-          you typed, until you stop sharing it or its link expires (see <em>Share links</em>); and, if you sign in to Friends, your account until you sign out (see <em>Friends</em>). There is no account to close unless you signed in to Friends, and no deletion request to submit apart from one for a Contact us message you sent (see Contact) or for the Friends account of a child under 13 (see Children). There is also no way for the developer
+          you typed, until you stop sharing it or its link expires (see <em>Share links</em>); and, if you sign in to Friends, your account until you delete it, or 12 months after its last sign-in (see <em>Friends</em>). There is no account to close unless you signed in to Friends, and no deletion request to submit apart from one for a Contact us message you sent (see Contact) or for the Friends account of a child under 13 (see Children). There is also no way for the developer
           to recover data you delete.
         </p>
         <p>
@@ -935,11 +879,9 @@
           </p>
           <p>
           <em>Friends</em>: when you sign in, the share service (same controller, same processor) keeps a one-way hash of your
-          Google account number, the display name you chose, your friends and blocks, and the product numbers, conditions, and
-          copies of the cards you share, to show you and the friends you invite which cards match. The basis is your request
-          (you sign in and choose what to share). Each Friends request also carries your IP address, used only for the same
+          Google account number, the display name you chose, your friends and blocks, the lists you don't hide, the cards used for matching, and when you last signed in, to show the friends you invite your lists and which cards match. The basis is your request: you sign in after the dialog shows every list with its Hide from friends box and says that friends see each list you don't hide. Lists are shown by default because showing your lists to the friends you invite is what Friends is for; nothing is sent before you sign in, and you can hide any list at any time. Each Friends request also carries your IP address, used only for the same
           minute-long rate-limit count under a daily one-way hash, and each sign-in is kept as a one-way hash, deleted within a
-          day after its hour ends. You can withdraw it at any time with Sign out or Delete my account, which delete all of it.
+          day after its hour ends. You can withdraw it at any time: hide a list, which deletes it from the service at the next sync, or press Delete my account, which deletes all of it. Sign out only ends the sign-in in that browser. An account with no sign-in for 12 months is deleted.
           </p>
           <p>
           For readers in California and other US states with consumer privacy
@@ -947,8 +889,7 @@
           not use it for targeted advertising or profiling, and holds no personal information about you beyond a Contact us message you send and, with Daily prices on, the day's lookup count under
           a one-way hash of the IP address, which is deleted the next day, and, for any request to the
           price service, a rate-limit count under such a hash that lasts about a minute, and, for a list you publish, that list and
-          its page title until you stop sharing it or its link expires, and, if you sign in to Friends, your account (display name,
-          friends, and shared cards) until you sign out. Nothing is sold or shared, so there
+          its page title until you stop sharing it or its link expires, and, if you sign in to Friends, your account (display name, friends, and the lists you don't hide) until you delete it, or 12 months after its last sign-in. Nothing is sold or shared, so there
           is nothing to opt out of; turning Daily prices off stops the price requests, and turning
           Card names off stops the card-list requests.
           </p>
@@ -1145,13 +1086,16 @@
           <code>social_session</code>.
         </p>
         <p>
-          0.8.0, 6 December 2026 (UTC), last change that day: <em>Share links</em> says how to report a
+          0.8.0, 6 December 2026 (UTC), a later change that day: <em>Share links</em> says how to report a
           shared page (write to help.tcgpartner@gmail.com with its link, or use Contact us) and what the
           developer removes, and each shared page says so at the bottom. <em>International users</em> gives the basis for reading a reported
           page (legitimate interest) and says a report's email is kept only as long as answering it needs. <em>Friends</em> says that requests
           carry the sign-in token from Google once and a 1-hour session code after that, that Google knows
           your Google account signed in to TCGPartner, and that Sign out and Delete my account stay in reach
           when you have to sign in again. Nothing new is sent or stored.
+        </p>
+        <p>
+          0.8.0, 6 December 2026 (UTC), last change that day: <em>Friends</em> shows your lists to your friends. Every list you have (Want and your own lists) is visible to all your friends unless you hide it, with each card's name, set, product number, condition, printing, language, and copies; the dialog says so before you sign in, with a Hide from friends box per list. A friend's list opens read-only. While you are signed in, a changed list is sent half a minute later. Sign out now ends the sign-in in that browser only and keeps your account, friends, and lists; Delete my account deletes them. An account with no sign-in for 12 months is deleted. The extension also keeps which lists you hide in <code>meta_social</code>. The policy also says plainly that the Friends copy of your lists is not a sync or backup, that a list change is sent on its own while you are signed in, and that a Friends account stays after uninstalling until you delete it or it is deleted after 12 months.
         </p>
       </section>
 
