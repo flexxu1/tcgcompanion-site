@@ -457,6 +457,14 @@
             sharing every list it can reach first. A page whose key is gone (erased while offline, or
             the extension uninstalled) stays up until it expires, so stop sharing before you
             uninstall.</li>
+          <li><strong>Reporting a page</strong>: to report a shared page, write to help.tcgpartner@gmail.com
+            with its link, or use Contact us in the dashboard, and say what is wrong. Each page also says
+            this at the bottom. The developer opens a reported page only to check the report, and deletes
+            it from the share service when it shows someone else's list without their permission, when its
+            title harasses or threatens someone, gives out personal details such as a phone number or
+            address, or is sexual, or when the law requires it. The developer answers you, and a deleted
+            page's link stops working. A report is a Contact us message, whichever way you send it, and is kept
+            and deleted as <em>Contact</em> says.</li>
           <li>Share links are part of the free extension and are not behind any paid tier.</li>
         </ul>
       </section>
@@ -481,14 +489,20 @@
             out. TCGPartner asks Google only for a sign-in token that holds your Google account number
             (scope <code>openid</code>): not your email address, name, or picture. The share service
             checks the token with Google's public keys and keeps only a one-way hash of the account
-            number made with a secret, so the same Google account finds the same TCGPartner account.</li>
+            number made with a secret, so the same Google account finds the same TCGPartner account.
+            Google runs the sign-in page under its own privacy policy, so Google knows that your Google
+            account signed in to TCGPartner, as with any app that offers Sign in with Google, and may list
+            TCGPartner among the apps connected to your Google account.</li>
           <li><strong>Where it goes</strong>: TCGPartner's own share service
             (<code>https://tcgpartner-share.tcgpartner.workers.dev</code>, the same service and Cloudflare
             D1 database as Share links).</li>
           <li><strong>What is sent</strong>: the display name you choose (3 to 24 letters or numbers; your
             friends see it) and, for the lists you tick under Shared with friends (Want, and any of your
             own lists), each card's TCGplayer product number, condition, and number of copies. Card
-            names, notes, prices, dates, list names, and everything else stay on your computer. The
+            names, notes, prices, dates, list names, and everything else stay on your computer. Two codes
+            go with them. When you sign in, the extension sends the sign-in token from Google, which the
+            service checks and doesn't keep. The service then gives this browser a random session code for
+            1 hour, and every Friends request carries it so the service knows the request is yours. The
             extension checks every request against these fields before it is sent
             (<code>background/share-transport.js</code>), and the service refuses any other field.</li>
           <li><strong>What your friends see</strong>: your display name, and the cards that match: a card
@@ -518,7 +532,10 @@
             and choices in this browser. When the service can't be reached, nothing is deleted, and the
             dashboard says so. Erase everything in Options deletes the account first when it can reach
             the service; when it can't, the account stays on the server until you sign in again with the
-            same Google account and press Delete my account.</li>
+            same Google account and press Delete my account. When your sign-in has ended and can't be
+            renewed, the dialog asks you to sign in again and still shows Sign out and Delete my account.
+            Pressing one opens Google's sign-in first, and only the Google account you signed in with can
+            delete the account.</li>
           <li><strong>Blocking</strong> removes the friend and stops either of you from using the
             other's invites. The other person is not told.</li>
           <li>Friends is part of the free extension and is not behind any paid tier.</li>
@@ -589,7 +606,7 @@
           cards that list shows, as described above, until you stop sharing it or its link expires.
           When you sign in to Friends, the share service keeps your account (a one-way hash of your Google account number, your display name, your friends and blocks, and the product numbers, conditions, and copies of the cards you share) until you sign out, as described under <em>Friends</em>.
           Nothing is sold, rented, or shared, and no information is shared with
-          <strong>third parties</strong>; Cloudflare runs the service as its host. Typed text reaches an outside site in two ways, each only when you choose it: a <em>Try Google</em> search (described above), which your browser sends to Google like any search you type yourself, and <em>Use Gmail</em> in Contact us, which opens Gmail's compose page with your message (see Contact).
+          <strong>third parties</strong>; Cloudflare runs the service as its host. Typed text reaches an outside site in two ways, each only when you choose it: a <em>Try Google</em> search (described above), which your browser sends to Google like any search you type yourself, and <em>Use Gmail</em> in Contact us, which opens Gmail's compose page with your message (see Contact). Signing in to Friends uses Google's sign-in page, so Google knows that your Google account signed in to TCGPartner (see <em>Friends</em>).
         </p>
         <p>
           Everything described in the next section is stored by the extension
@@ -725,10 +742,10 @@
           version, and your IP address, only to send the list. When you publish a list, the share service receives and keeps what that list shows until you stop sharing it or its link expires, and anyone with the link can see it (see <em>Share links</em>). When you sign in to Friends, the share service keeps your account, display name, friends, and the product numbers, conditions, and copies of the cards you share until you sign out, and your friends see your display name and the cards that match (see <em>Friends</em>). Beyond that, the card pictures, the searches you open, and a Contact us message you hand to your email (each described in this policy), nothing of yours leaves your device. It never uses or transfers it for
           advertising of any kind, including personalised, re-targeted, or
           interest-based advertising, and never uses it to determine creditworthiness or
-          for lending purposes. No human reads your data, apart from a list you publish, which the people you give its link to can see, and, with Friends, your display name and the cards that match, which your friends can see: with Daily prices and Card names off, no list shared, and not signed in to Friends, nothing reaches
+          for lending purposes. No human reads your data, apart from a list you publish, which the people you give its link to can see and the developer reads only to check a report about it, and, with Friends, your display name and the cards that match, which your friends can see: with Daily prices and Card names off, no list shared, and not signed in to Friends, nothing reaches
           the developer, and with them on the price service only answers each request
           automatically (a card-list request carries only a list's number and version): it keeps no product number, and keeps the IP address only as a daily
-          one-way hash next to that day's lookup count, deleted the next day. The share service stores a list you publish only to show its page to the people you give its link to, and a Friends account only to show you and your friends which cards match, and the developer does not read either. The one exception is a Contact us message you choose to send, which the developer reads only to answer it.
+          one-way hash next to that day's lookup count, deleted the next day. The share service stores a list you publish only to show its page to the people you give its link to, and a Friends account only to show you and your friends which cards match, and the developer reads neither, apart from a shared page someone reports. The one exception is a Contact us message you choose to send, which the developer reads only to answer it.
         </p>
       </section>
 
@@ -914,7 +931,7 @@
           minute, kept under a one-way hash that changes daily, and stores the list you sent and any page title you typed.
           The purpose is showing that list's page to the people you give its link to; the basis is your request
           (you press Publish). You can withdraw it at any time with Stop sharing, which deletes the stored list, or
-          by deleting the list; an expired page is deleted within a day.
+          by deleting the list; an expired page is deleted within a day. When someone reports a page, the developer reads that page and the report only to decide whether to remove it; the basis is the developer's legitimate interest in keeping shared pages free of abuse and within the law, and the reporter's email is kept only as long as answering it needs, as for a Contact us message.
           </p>
           <p>
           <em>Friends</em>: when you sign in, the share service (same controller, same processor) keeps a one-way hash of your
@@ -951,7 +968,8 @@
           that year may mean under 13, Friends stays off in that browser and nothing is sent. If you learn
           that a child under 13 signed in, open Friends in that browser and press Delete my account, which
           deletes everything at once. If that isn't possible, write to Support with the display name and the
-          developer will delete that account.
+          developer will delete that account. To have a shared page removed, report it as described under
+          <em>Share links</em>.
         </p>
       </section>
 
@@ -1126,6 +1144,15 @@
           <code>meta_social</code>, <code>meta_social_age_block</code>, and, for the session,
           <code>social_session</code>.
         </p>
+        <p>
+          0.8.0, 6 December 2026 (UTC), last change that day: <em>Share links</em> says how to report a
+          shared page (write to help.tcgpartner@gmail.com with its link, or use Contact us) and what the
+          developer removes, and each shared page says so at the bottom. <em>International users</em> gives the basis for reading a reported
+          page (legitimate interest) and says a report's email is kept only as long as answering it needs. <em>Friends</em> says that requests
+          carry the sign-in token from Google once and a 1-hour session code after that, that Google knows
+          your Google account signed in to TCGPartner, and that Sign out and Delete my account stay in reach
+          when you have to sign in again. Nothing new is sent or stored.
+        </p>
       </section>
 
       <section>
@@ -1135,7 +1162,7 @@
           channel on the TCGPartner Chrome Web Store listing, on public GitHub Issues at
           <a href="https://github.com/flexxu1/tcgcompanion-site/issues">github.com/flexxu1/tcgcompanion-site/issues</a>
           (<code>tcgcompanion-site</code> is the project's original repository name),
-          or with the Contact us form on the dashboard.
+          or with the Contact us form on the dashboard. To report a shared page, see <em>Share links</em>.
         </p>
         <p>
           The Contact us form builds a message addressed to help.tcgpartner@gmail.com from what you type (your email address, the request type, and your message), plus the extension version and your browser's user-agent string, and hands it to your own email. Open email draft opens your mail app, and nothing leaves your device until you press send there. Use Gmail opens Gmail's compose page in a new tab with the message filled in, so Google receives all of it when that page opens, as with any draft you write in Gmail. The extension does not save what you typed, and the developer receives the message only if you send it, from your own address. The developer uses your email address and message only to answer you, at your request, keeps them in the developer's email only as long as the conversation needs, and deletes them when you ask at help.tcgpartner@gmail.com.
