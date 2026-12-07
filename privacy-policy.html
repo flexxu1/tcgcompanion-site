@@ -116,10 +116,10 @@
           address, not how the extension handles your data.
         </p>
         <p class="stamp">
-          <strong>Effective date:</strong> 6 December 2026. Applies to TCGPartner
+          <strong>Effective date:</strong> 7 December 2026. Applies to TCGPartner
           (formerly TCGCompanion) version 0.2.1 and later (first published 19 August 2026 for 0.1.0; the cart
           helper described in earlier versions was removed in 0.2.1).
-          Last verified against the extension source on 6 December 2026 (UTC; version 0.8.0).
+          Last verified against the extension source on 7 December 2026 (UTC; version 0.8.0).
         </p>
       </header>
 
@@ -625,6 +625,13 @@
           not in backups; turning Card names off or erasing everything in Options deletes it.
         </p>
         <p>
+          <strong>Import columns.</strong> When you set which column is which for a spreadsheet you
+          import, the extension keeps that choice so it can use it for the next file like it.
+          It is kept by the file's column names, or by how many columns a file with no column names
+          has (<code>meta_import_columns</code>, the last 50). It stays on this computer. It is not in
+          backups, and erasing everything in Options deletes it.
+        </p>
+        <p>
           <strong>Share links.</strong> For each list you shared (see <em>Share links</em>), its link,
           the secret delete key, the page title, and when it was published, last updated, and
           set to expire (<code>meta_shared_lists</code>). Not in backups; erasing everything in Options
@@ -782,8 +789,9 @@
         </p>
         <p>
           Version 0.7.0 and earlier could also export one collection or deck as a JSON file and
-          let you pick the spreadsheet's columns (kept in your settings; 0.8.0 ignores and drops
-          that choice). Such files still import: a single-list file is added as a new list or
+          let you pick the columns of an exported spreadsheet (kept in your settings; 0.8.0 ignores
+          and drops that export setting. The import's column choice, under <strong>Import
+          columns</strong>, is a different one). Such files still import: a single-list file is added as a new list or
           merged into one you choose. Nothing is sent anywhere.
         </p>
         <p>
@@ -1101,6 +1109,11 @@
         </p>
         <p>
           0.8.0, 6 December 2026 (UTC), test feedback: exported price lists and emailed lists no longer include the 7-day and 30-day price change (the dashboard still shows it). A shared list's page title starts as the list's name, which you can change or clear before you publish, so the list's name is sent as the title unless you change it. Every share link now expires: you pick 1 day, 7 days, or 30 days, and the share service refuses a longer one or none. Nothing else new is sent or stored.
+        </p>
+        <p>
+          0.8.0, 7 December 2026 (UTC): when a spreadsheet's columns can't all be read from its column
+          names, the import asks which column is which, and keeps your answer on this computer for the
+          next file like it (<code>meta_import_columns</code>). Nothing new is sent.
         </p>
       </section>
 
