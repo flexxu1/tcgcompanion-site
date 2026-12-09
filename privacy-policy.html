@@ -116,7 +116,7 @@
           address, not how the extension handles your data.
         </p>
         <p class="stamp">
-          <strong>Effective date:</strong> 7 December 2026. Applies to TCGPartner
+          <strong>Effective date:</strong> 9 December 2026. Applies to TCGPartner
           (formerly TCGCompanion) version 0.2.1 and later (first published 19 August 2026 for 0.1.0; the cart
           helper described in earlier versions was removed in 0.2.1).
           Last verified against the extension source on 9 December 2026 (UTC; version 0.8.0).
@@ -437,16 +437,21 @@
           <li><strong>The link</strong>: its address holds 128 random bits, so it cannot be guessed. The
             service also returns a secret delete key, which stays in this browser
             (<code>meta_shared_lists</code>, below), is never shown, and is the only way to update or
-            delete the page. The page asks search engines not to index it, sends no referrer, runs no
-            script, and loads card pictures from TCGplayer's image server
-            (<code>tcgplayer-cdn.tcgplayer.com</code>), as the extension does. Anyone you give the
-            link to, and anyone they pass it on to, can open the page.</li>
+            delete the page. The page asks search engines not to index it, sends no referrer, runs only
+            one short script, which shows the page's date in the viewer's own time zone and contacts no
+            server, and loads card pictures from TCGplayer's image server
+            (<code>tcgplayer-cdn.tcgplayer.com</code>), as the extension does. Before that script
+            runs, the service writes the date in the time zone Cloudflare estimates from the viewer's
+            network address; the estimate is used for that one page and is not stored. Anyone you
+            give the link to, and anyone they pass it on to, can open the page.</li>
           <li><strong>What the service keeps</strong>: the shared list as sent, a one-way hash of the
             delete key, and when the page was published, last updated, and set to expire. It keeps
             nothing about you or your browser: no account or device, and no IP address apart from the minute-long rate-limit count below, and it writes no
             logs of the requests or of the lists. Your IP address reaches the service with each
-            request; it is used only for a rate limit: a count under a one-way hash that includes a
-            secret and changes every day lasts about a minute, and the address itself is not stored.</li>
+            request; it is used for a rate limit: a count under a one-way hash that includes a
+            secret and changes every day lasts about a minute, and the address itself is not stored.
+            Its only other use: when someone opens a page, Cloudflare estimates a time zone from the address, and the
+            page's date is written in it; the zone is not stored either.</li>
           <li><strong>How long</strong>: until you press Stop sharing or the link expires, whichever
             comes first. Every link expires: you pick 1 day, 7 days, or 30 days, and the share service
             refuses anything longer. An expired page is deleted within a day. Deleting a shared list stops sharing it first; when the service cannot be reached the
@@ -882,7 +887,7 @@
           minute, kept under a one-way hash that changes daily, and stores the list you sent and its page title.
           The purpose is showing that list's page to the people you give its link to; the basis is your request
           (you press Publish). You can withdraw it at any time with Stop sharing, which deletes the stored list, or
-          by deleting the list; an expired page is deleted within a day. When someone reports a page, the developer reads that page and the report only to decide whether to remove it; the basis is the developer's legitimate interest in keeping shared pages free of abuse and within the law, and the reporter's email is kept only as long as answering it needs, as for a Contact us message.
+          by deleting the list; an expired page is deleted within a day. Someone who opens a shared page sends their IP address with that request; the service uses it only for the same minute-long rate-limit count and to write the page's date in the time zone Cloudflare estimates from it, and keeps neither the address nor the zone. The basis is the developer's legitimate interest in showing the page correctly and limiting abuse. When someone reports a page, the developer reads that page and the report only to decide whether to remove it; the basis is the developer's legitimate interest in keeping shared pages free of abuse and within the law, and the reporter's email is kept only as long as answering it needs, as for a Contact us message.
           </p>
           <p>
           <em>Friends</em>: when you sign in, the share service (same controller, same processor) keeps a one-way hash of your
@@ -1114,6 +1119,13 @@
           0.8.0, 7 December 2026 (UTC): when a spreadsheet's columns can't all be read from its column
           names, the import asks which column is which, and keeps your answer on this computer for the
           next file like it (<code>meta_import_columns</code>). Nothing new is sent.
+        </p>
+        <p>
+          0.8.0, 9 December 2026 (UTC): a shared list's page shows its last-updated date in the viewer's own
+          time zone. To do that, the page runs one short script, so it no longer says it runs none, and the
+          service first writes the date in the time zone Cloudflare estimates for the viewer's network.
+          The script contacts no server. International users gives the basis for using a viewer's IP
+          address this way. Nothing new is sent or stored.
         </p>
       </section>
 
