@@ -116,10 +116,10 @@
           address, not how the extension handles your data.
         </p>
         <p class="stamp">
-          <strong>Effective date:</strong> 9 December 2026. Applies to TCGPartner
+          <strong>Effective date:</strong> 11 December 2026. Applies to TCGPartner
           (formerly TCGCompanion) version 0.2.1 and later (first published 19 August 2026 for 0.1.0; the cart
           helper described in earlier versions was removed in 0.2.1).
-          Last verified against the extension source on 9 December 2026 (UTC; version 0.8.0).
+          Last verified against the extension source on 12 December 2026 (UTC; version 0.8.0).
         </p>
       </header>
 
@@ -424,10 +424,12 @@
             Cloudflare, Inc.; the copy is kept in Cloudflare's D1 database).</li>
           <li><strong>What is sent</strong>: only what the list shows. For each card: its TCGplayer
             product number, name, set, condition, printing, language (when it is not English), number of
-            copies, and whether it is a sealed product. Also the list's kind, the page title (it starts
+            copies, and whether it is a sealed product. For a selling list, each card's price goes too:
+            the price, which price it is (the lowest listing, TCGplayer's market price, or an estimate),
+            the day it is from, and the asking price, with the list's asking percentage. Also the list's kind, the page title (it starts
             as the list's name, and you can change or clear it before you publish), the expiry you
             picked, and a format number. Update page and Stop sharing also send the delete key. Your
-            notes, prices, price history, dates, your other lists, and everything else stay on your computer. The extension checks the
+            notes, price history, the dates you saved cards, the prices on any other kind of list, your other lists, and everything else stay on your computer. The extension checks the
             request against exactly these fields before it is sent
             (<code>background/share-transport.js</code>), and the service refuses any other field.</li>
           <li><strong>The requests</strong>: <code>POST /v1/shares</code> (Publish),
@@ -1131,6 +1133,9 @@
         </p>
         <p>
           0.8.0, 9 December 2026 (UTC), Friends dialog: each list now has a switch (on means friends can see it) in place of the Hide from friends box, and signed in, the lists, Share my activity, Blocked, and the account are under the dialog's Settings tab. What is sent and kept is unchanged.
+        </p>
+        <p>
+          0.8.0, 11 December 2026 (UTC), share links: a selling list's page shows each card's price, which price it is (the lowest listing, TCGplayer's market price, or an estimate), the day it is from, and the asking price, with the totals. So when you publish a selling list or update its page, those figures are sent with it. Other kinds of list and Friends send no prices.
         </p>
       </section>
 
