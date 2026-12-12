@@ -3,6 +3,10 @@ set -e
 root="$(git rev-parse --show-toplevel)"
 hook="$(git rev-parse --git-path hooks/pre-commit)"
 case "$hook" in /*) ;; *) hook="$root/$hook" ;; esac
+if [ -f "$hook" ] && grep -q 'review_commit_gate.py' "$hook"; then
+  echo "the review gate in $hook runs scripts/pre-commit-policy.sh on every commit; nothing to add"
+  exit 0
+fi
 if [ ! -f "$hook" ]; then
   printf '#!/bin/sh\nsh "$(git rev-parse --show-toplevel)/scripts/pre-commit-policy.sh" || exit 1\n' > "$hook"
   chmod +x "$hook"

@@ -37,7 +37,7 @@ Notes moved here from a comment in the page (originally written 2026-08-19).
 
 ## Policy checks
 
-`sh scripts/check.sh` runs everything below; `sh scripts/install-hooks.sh` adds the first two to `.git/hooks/pre-commit` (run it again after the review gate reinstalls that hook), and `.github/workflows/policy-lint.yml` runs the lint and the tests on every push and pull request.
+`sh scripts/check.sh` runs everything below; the first two run on every commit through `scripts/pre-commit-policy.sh`: the OpenFlexx review gate's pre-commit hook runs it in this repo and refuses the commit when it is red or missing, and in a clone without that gate `sh scripts/install-hooks.sh` adds it to `.git/hooks/pre-commit`; and `.github/workflows/policy-lint.yml` runs the lint and the tests on every push and pull request.
 
 - `scripts/policy-lint.py` reads `privacy-policy.html` and fails with the line and sentence on:
   - dates: Last verified later than today (UTC); a changelog entry newer than the Effective date; an Effective date later than today unless the stamp carries `data-allow-future`; changelog dates going backwards; an entry that says it is the last change that day followed by another entry the same day;
