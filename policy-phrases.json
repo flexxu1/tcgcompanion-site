@@ -1,0 +1,14 @@
+{
+  "banned": [
+    {"id": "title-you-typed", "pattern": "title you typed", "why": "a shared page's title starts as the list's name"},
+    {"id": "seven-day-columns", "pattern": "\\b7d\\b|7-day (?:and 30-day )?(?:price )?(?:trend|column)", "why": "exports and emails carry no price trend"},
+    {"id": "friends-only-to-show-matches", "pattern": "only to show you and your friends which cards match", "why": "the service also keeps lists, activity, profile and pins for friends"}
+  ],
+  "absolute": [
+    {"id": "none-of-your-data", "pattern": "none of your data", "carveouts": ["report", "no list shared", "Contact us"], "why": "a Contact us message, a published list and Friends do send data"},
+    {"id": "nothing-else-of-yours", "pattern": "nothing else of yours", "carveouts": ["report", "no list shared", "Contact us", "Friends"], "why": "Friends copies lists to the share service"},
+    {"id": "does-not-read", "pattern": "\\bdoes not read\\b|\\bdo not read\\b", "carveouts": ["report", "Contact us", "apart from"], "why": "the developer reads reports and Contact us messages"},
+    {"id": "daily-prices-and-card-names-off", "pattern": "Daily prices and Card names off", "carveouts": ["report", "no list shared", "Contact us"], "why": "with both off, card pictures, shared lists and Friends still send data"},
+    {"id": "no-sync", "pattern": "\\bno (?:cloud )?sync\\b", "carveouts": ["Friends", "not a backup"], "why": "Friends uploads the lists you don't hide"}
+  ]
+}
