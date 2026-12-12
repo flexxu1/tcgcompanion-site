@@ -1,27 +1,59 @@
+import datetime
 import os
 import re
 import unittest
 
-from support import Case, HAVE_EXTENSION, EXTENSION
+from support import Case, HAVE_EXTENSION, EXTENSION, TODAY
+
+EFFECTIVE = "<strong>Effective date:</strong> "
+
+
+def _parse(text):
+    return datetime.datetime.strptime(text, "%d %B %Y").date()
+
+
+def _shown(day):
+    return f"{day.day} {day:%B %Y}"
+
+
+def _said(day):
+    return f"0?{day.day} {day:%B %Y}"
 
 
 class Dates(Case):
+    def effective(self):
+        found = re.search(re.escape(EFFECTIVE) + r"(\d{1,2} \w+ \d{4})", self.policy_text())
+        self.assertIsNotNone(found, "no Effective date in the policy")
+        return found.group(1), _parse(found.group(1))
+
+    def verified(self):
+        found = re.search(r"Last verified against the extension source on (\d{1,2} \w+ \d{4})", self.policy_text())
+        self.assertIsNotNone(found, "no Last verified date in the policy")
+        return _parse(found.group(1))
+
     def test_real_policy_passes(self):
         self.passes(self.lint(self.write(self.policy_text()), "--only", "dates"))
 
     def test_rc_1eeadc8b3e_last_verified_later_than_today(self):
         policy = self.write(self.policy_text())
-        self.fails(self.lint(policy, "--only", "dates", env={"POLICY_LINT_TODAY": "2026-12-11"}), r"Last verified 12 December 2026 is later than today")
-        self.passes(self.lint(policy, "--only", "dates", env={"POLICY_LINT_TODAY": "2026-12-12"}))
+        day = self.verified()
+        before = day - datetime.timedelta(days=1)
+        self.fails(self.lint(policy, "--only", "dates", env={"POLICY_LINT_TODAY": before.isoformat()}), rf"Last verified {_said(day)} is later than today")
+        self.passes(self.lint(policy, "--only", "dates", env={"POLICY_LINT_TODAY": day.isoformat()}))
 
     def test_rc_27a1e1dafa_changelog_newer_than_effective_date(self):
-        planted = self.variant("<strong>Effective date:</strong> 11 December 2026", "<strong>Effective date:</strong> 10 December 2026")
-        self.fails(self.lint(planted, "--only", "dates"), r"changelog has an entry dated 11 December 2026, but the Effective date is 10 December 2026")
+        shown, day = self.effective()
+        before = day - datetime.timedelta(days=1)
+        planted = self.variant(EFFECTIVE + shown, EFFECTIVE + _shown(before))
+        self.fails(self.lint(planted, "--only", "dates"), rf"changelog has an entry dated {_said(day)}, but the Effective date is {_said(before)}")
 
     def test_effective_date_in_the_future_needs_the_marker(self):
         text = self.policy_text()
-        future = text.replace("<strong>Effective date:</strong> 11 December 2026", "<strong>Effective date:</strong> 20 December 2026")
-        self.fails(self.lint(self.write(future), "--only", "dates"), r"Effective date 20 December 2026 is later than today")
+        shown, day = self.effective()
+        later = max(day, datetime.date.fromisoformat(TODAY)) + datetime.timedelta(days=8)
+        self.assertIn(EFFECTIVE + shown, text)
+        future = text.replace(EFFECTIVE + shown, EFFECTIVE + _shown(later))
+        self.fails(self.lint(self.write(future), "--only", "dates"), rf"Effective date {_said(later)} is later than today")
         marked = future.replace('<p class="stamp">\n          <strong>Effective date:', '<p class="stamp" data-allow-future>\n          <strong>Effective date:', 1)
         self.assertNotEqual(marked, future)
         self.passes(self.lint(self.write(marked), "--only", "dates"))
