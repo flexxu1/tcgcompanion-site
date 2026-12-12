@@ -114,7 +114,7 @@
           such as &ldquo;010/086&rdquo;), and the set code you typed
           (<code>importSetHint</code>), each only when present. A condition and a price typed after a
           card (&ldquo;LP $2.50&rdquo;) are kept as that card's condition and, for the price, as that
-          list's own price for the card (<code>listedPrices</code>), the way a list file's price is. These are identity only: an imported card carries no price until Daily prices or a visit to its TCGplayer page gives it one, like any other unpriced card. Its picture, and the pictures of the printings offered for it, load from TCGplayer's image server (see Card pictures). To tell which imported card
+          list's own price for the card (<code>listedPrices</code>), the way a list file's price is. These are identity only: an imported card carries no TCGplayer price until Daily prices or a visit to its TCGplayer page gives it one, like any other unpriced card. Pasted text that TCGPartner exported is read like that file, so its prices are kept as imported prices (<code>importedPrice</code>), as described for list files. Its picture, and the pictures of the printings offered for it, load from TCGplayer's image server (see Card pictures). To tell which imported card
           a product page is, the extension reads that page's own card number (its
           &ldquo;Card Number&rdquo; or &ldquo;#&rdquo; detail) and the game its breadcrumb names
           (such as &ldquo;Magic: The Gathering Cards&rdquo;) while you view or save the card;
@@ -241,7 +241,7 @@
         <p>
           <strong>Price lists</strong> export one list, or all your cards, as a spreadsheet (.csv)
           or a plain-text file (.txt). The spreadsheet has each card's quantity, name, set, card
-          number, printing, condition, language, price (marked when it is an estimate),
+          number, printing, condition, language, price (marked when it is an estimate or an imported price),
           TCGplayer product id and SKU id, and, only when a card has one, your asking price, a
           seller's price and an offer from an imported list, your note, whether you collected it
           (not on a selling list), and, for all your cards or Want (your starred cards), the lists it is in, then a
@@ -551,7 +551,7 @@
           <li>Organisation: list membership, whether you marked it as a card you
             <strong>collected</strong>, how many copies you own (overall, and per list where they differ), a price cap if an
             older version stored one (no longer shown or used since 0.6.0, kept as it was), when it was saved, and where from (product page or listing page, which
-            list you chose, and the price at that moment).</li>
+            list you chose, and the price at that moment), and a price read from an imported file (<code>importedPrice</code>, with the file's date when the file states one).</li>
         </ul>
         <p>
           Also stored: your list names, whether each list is a deck or a collection,
@@ -1097,6 +1097,9 @@
         </p>
         <p>
           0.8.0, 12 December 2026 (UTC), imported prices: a TCGplayer price read from a file is kept as the card's imported price (<code>importedPrice</code>), with the file's own date only when the file states one, and it is shown and exported labeled &ldquo;Imported price&rdquo;. A Seller Portal export sets the market price (<code>lastPriceSource</code> <code>seller-csv</code>) only when its date is known, and an undated one keeps its prices as imported prices. A card whose market price came from an import before this date shows that price as an imported price with no date. A selling list's shared page can show &ldquo;Imported price&rdquo; as the kind of a card's price, with the file's date when it is known, so that kind and date are sent when you publish the list or update its page. Nothing else new is sent.
+        </p>
+        <p>
+          0.8.0, 12 December 2026 (UTC), wording: the price lists, deck import, and stored card fields sections now also describe imported prices. Price lists mark an imported price, pasted text that TCGPartner exported keeps its prices as imported prices, and the stored card fields name <code>importedPrice</code>. Nothing else new is sent or stored.
         </p>
       </section>
 
