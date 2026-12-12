@@ -68,7 +68,7 @@
           address, not how the extension handles your data.
         </p>
         <p class="stamp">
-          <strong>Effective date:</strong> 11 December 2026. Applies to TCGPartner
+          <strong>Effective date:</strong> 12 December 2026. Applies to TCGPartner
           (formerly TCGCompanion) version 0.2.1 and later (first published 19 August 2026 for 0.1.0; the cart
           helper described in earlier versions was removed in 0.2.1).
           Last verified against the extension source on 12 December 2026 (UTC; version 0.8.0).
@@ -169,22 +169,27 @@
           the exact copy's SKU (the seller export's &ldquo;TCGplayer Id&rdquo;, the app
           export's &ldquo;SKU&rdquo;), that number is kept as <code>importSkuId</code> so the
           card's price list can list it again; it is dropped if you change the card's
-          condition, printing, or language. A price in the file is not
-          stored as the card's price; it is kept as that list's own price for the card
-          (<code>listedPrices</code>), never in the card's note. A printing the extension does not
+          condition, printing, or language. A TCGplayer price in the file,
+          such as the Price column of a spreadsheet TCGPartner exported, is stored as the card's
+          imported price (<code>importedPrice</code>: the price, and the file's own date only when
+          the file states one). It is shown and exported labeled &ldquo;Imported price&rdquo;, never
+          as TCGplayer's market price, and it is used only while the card has no TCGplayer price or
+          estimate. Any other price in the file, such as a seller's listed price, is kept as that
+          list's own price for the card (<code>listedPrices</code>), never in the card's note. A printing the extension does not
           track is added to the card's note, as is a language that
           would otherwise relabel a card you already saved (&ldquo;Language on imported list:
           ...&rdquo;), and the grade of a graded slab such as &ldquo;PSA 10&rdquo; (&ldquo;Grade on imported list: ...&rdquo;). The one exception is
           a TCGplayer Seller Portal pricing export: its <code>TCG Market Price</code> column is
-          TCGplayer's market price, so it becomes the market price
+          TCGplayer's market price. When the day the file was exported is known (from its
+          file name, or else the file's own modified time), that price becomes the market price
           (<code>currentMarketPrice</code>, <code>marketObservedAt</code>, and a price-history
           entry) of each saved card it matches, marked with <code>lastPriceSource</code>
-          <code>import</code> and dated when the file was exported (from its file name, or else
-          the file's own modified time). A file or pasted text with no such date never
-          replaces a price read on TCGplayer; it only prices cards that have none. Importing such
-          a file updates the prices of cards you already saved that it matches. A spreadsheet
-          TCGPartner exported holds TCGplayer's price at the time of the export in its Price column;
-          imported again, that price, too, is given only to a card that has no price at all.
+          <code>seller-csv</code> and dated when the file was exported. It never replaces a price
+          read on TCGplayer after that day. A Seller Portal export or pasted price text with no
+          known date keeps its prices as imported prices with no date. Importing such a file
+          updates the prices of cards you already saved that it matches. A card whose market price
+          came from an import before 12 December 2026 (<code>lastPriceSource</code>
+          <code>import</code>) shows that price as an imported price with no date.
           Cost columns (what someone paid) are not read. Nothing is looked up anywhere.
         </p>
         <p>
@@ -377,8 +382,9 @@
           <li><strong>What is sent</strong>: only what the list shows. For each card: its TCGplayer
             product number, name, set, condition, printing, language (when it is not English), number of
             copies, and whether it is a sealed product. For a selling list, each card's price goes too:
-            the price, which price it is (the lowest listing, TCGplayer's market price, or an estimate),
-            the day it is from, and the asking price, with the list's asking percentage. Also the list's kind, the page title (it starts
+            the price, which price it is (the lowest listing, TCGplayer's market price, an estimate, or
+            an imported price), the day it is from (for an imported price, the file's date when the
+            file states one), and the asking price, with the list's asking percentage. Also the list's kind, the page title (it starts
             as the list's name, and you can change or clear it before you publish), the expiry you
             picked, and a format number. Update page and Stop sharing also send the delete key. Your
             notes, price history, the dates you saved cards, the prices on any other kind of list, your other lists, and everything else stay on your computer. The extension checks the
@@ -1088,6 +1094,9 @@
         </p>
         <p>
           0.8.0, 11 December 2026 (UTC), share links: a selling list's page shows each card's price, which price it is (the lowest listing, TCGplayer's market price, or an estimate), the day it is from, and the asking price, with the totals. So when you publish a selling list or update its page, those figures are sent with it. Other kinds of list and Friends send no prices.
+        </p>
+        <p>
+          0.8.0, 12 December 2026 (UTC), imported prices: a TCGplayer price read from a file is kept as the card's imported price (<code>importedPrice</code>), with the file's own date only when the file states one, and it is shown and exported labeled &ldquo;Imported price&rdquo;. A Seller Portal export sets the market price (<code>lastPriceSource</code> <code>seller-csv</code>) only when its date is known, and an undated one keeps its prices as imported prices. A card whose market price came from an import before this date shows that price as an imported price with no date. A selling list's shared page can show &ldquo;Imported price&rdquo; as the kind of a card's price, with the file's date when it is known, so that kind and date are sent when you publish the list or update its page. Nothing else new is sent.
         </p>
       </section>
 
