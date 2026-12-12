@@ -1,0 +1,67 @@
+{
+ "claims": [
+  {
+   "id": "erase-deletes-local-data",
+   "pattern": "Erase everything in Options deletes (?:them|it)\\b|Erase everything[^.]*deletes every saved card",
+   "tests": [
+    "tcgplayer-companion:test/policy-claims.test.mjs::Erase everything deletes tcgc-card-size",
+    "tcgplayer-companion:test/options-storage-total.test.mjs::Storage counts the databases Erase everything deletes"
+   ]
+  },
+  {
+   "id": "erase-stops-sharing",
+   "pattern": "Erase everything[^.]*stops sharing",
+   "tests": [
+    "tcgplayer-companion:test/share-links.test.mjs::erase all data: every shared list's page is taken down first"
+   ]
+  },
+  {
+   "id": "erase-deletes-account",
+   "pattern": "Erase everything[^.]*(?:deletes the account|does the same)",
+   "tests": [
+    "tcgplayer-companion:test/social-signout-window.test.mjs::Erase everything's path"
+   ]
+  },
+  {
+   "id": "share-link-expiry",
+   "pattern": "\\blink expires\\b|Every link expires|expired page|set to expire|stays up until it expires",
+   "tests": [
+    "tcgplayer-companion:share/api/test/worker.test.mjs::a link lasts at most 30 days",
+    "tcgplayer-companion:share/api/test/worker.test.mjs::expiry: ttlDays sets expiresAt"
+   ]
+  },
+  {
+   "id": "share-page-static",
+   "pattern": "runs only one short script|asks search engines not to index|contacts no server",
+   "tests": [
+    "tcgplayer-companion:share/api/test/worker.test.mjs::exactly one copy of the date script",
+    "tcgplayer-companion:share/api/test/worker.test.mjs::HTML headers: no-store, noindex, no-referrer, nosniff"
+   ]
+  },
+  {
+   "id": "share-page-view-rate-limit",
+   "pattern": "Someone who opens a shared page sends their IP address",
+   "tests": [
+    "tcgplayer-companion:share/api/test/worker.test.mjs::rate limits: writes and views each answer 429"
+   ]
+  }
+ ],
+ "triggers": [
+  {
+   "id": "erase-everything-effect",
+   "pattern": "Erase everything\\b[^.]*\\b(?:deletes|stops sharing|does the same)"
+  },
+  {
+   "id": "share-link-expiry",
+   "pattern": "\\blink expires\\b|Every link expires|expired page|set to expire|stays up until it expires"
+  },
+  {
+   "id": "share-page-static",
+   "pattern": "runs only one short script|asks search engines not to index|contacts no server"
+  },
+  {
+   "id": "share-page-view-rate-limit",
+   "pattern": "opens a shared page sends their IP address"
+  }
+ ]
+}

@@ -1,0 +1,161 @@
+{
+ "items": [
+  {
+   "id": "display-name",
+   "keyword": "display name",
+   "required": [
+    {
+     "h2": "^Friends\\b"
+    },
+    {
+     "h2": "^International users$",
+     "paragraph": "^Friends:"
+    },
+    {
+     "h2": "^International users$",
+     "paragraph": "California and other US states"
+    },
+    {
+     "h2": "^Children$"
+    }
+   ]
+  },
+  {
+   "id": "profile-picture",
+   "keyword": "profile picture",
+   "required": [
+    {
+     "h2": "^Friends\\b"
+    },
+    {
+     "h2": "^International users$",
+     "paragraph": "^Friends:"
+    },
+    {
+     "h2": "^International users$",
+     "paragraph": "California and other US states"
+    }
+   ]
+  },
+  {
+   "id": "pinned-lists",
+   "keyword": "pinned lists",
+   "required": [
+    {
+     "h2": "^Friends\\b"
+    },
+    {
+     "h2": "^International users$",
+     "paragraph": "^Friends:"
+    },
+    {
+     "h2": "^International users$",
+     "paragraph": "California and other US states"
+    }
+   ]
+  },
+  {
+   "id": "friends-activity",
+   "keyword": "\\bactivity\\b",
+   "required": [
+    {
+     "h2": "^Friends\\b"
+    },
+    {
+     "h2": "^International users$",
+     "paragraph": "^Friends:"
+    },
+    {
+     "h2": "^International users$",
+     "paragraph": "California and other US states"
+    }
+   ]
+  },
+  {
+   "id": "account-hash",
+   "keyword": "one-way hash",
+   "required": [
+    {
+     "h2": "^Friends\\b"
+    },
+    {
+     "h2": "^International users$",
+     "paragraph": "^Friends:"
+    }
+   ]
+  },
+  {
+   "id": "rate-limit-count",
+   "keyword": "rate-limit count",
+   "required": [
+    {
+     "h2": "^Friends\\b"
+    },
+    {
+     "h2": "^International users$",
+     "paragraph": "^Friends:"
+    },
+    {
+     "h2": "^International users$",
+     "paragraph": "California and other US states"
+    },
+    {
+     "h2": "^Children$"
+    }
+   ]
+  },
+  {
+   "id": "twelve-month-deletion",
+   "keyword": "12 months",
+   "required": [
+    {
+     "h2": "^Friends\\b"
+    },
+    {
+     "h2": "^International users$",
+     "paragraph": "^Friends:"
+    },
+    {
+     "h2": "^International users$",
+     "paragraph": "California and other US states"
+    }
+   ]
+  },
+  {
+   "id": "share-service",
+   "keyword": "share service",
+   "required": [
+    {
+     "h2": "^Network activity$"
+    },
+    {
+     "h2": "^Friends\\b"
+    },
+    {
+     "h2": "^International users$",
+     "paragraph": "^Friends:"
+    },
+    {
+     "h2": "^Children$"
+    }
+   ]
+  },
+  {
+   "id": "hidden-lists",
+   "keyword": "(?:don't|do not) hide",
+   "required": [
+    {
+     "h2": "^Friends\\b"
+    },
+    {
+     "h2": "^International users$",
+     "paragraph": "^Friends:"
+    },
+    {
+     "h2": "^International users$",
+     "paragraph": "California and other US states"
+    }
+   ]
+  }
+ ]
+}
