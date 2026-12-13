@@ -1,3 +1,4 @@
+import datetime
 import os
 import re
 import shutil
@@ -10,7 +11,15 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POLICY = os.path.join(REPO, "privacy-policy.html")
 EXTENSION = os.environ.get("TCGC_EXTENSION_REPO") or os.path.expanduser("~/migration/projects/tcgplayer-companion")
 HAVE_EXTENSION = os.path.isdir(os.path.join(EXTENSION, "share", "api", "src"))
-TODAY = "2026-12-12"
+
+
+def _verified_day():
+    with open(POLICY, encoding="utf-8") as handle:
+        found = re.search(r"Last verified against the extension source on (\d{1,2} \w+ \d{4})", handle.read())
+    return datetime.datetime.strptime(found.group(1), "%d %B %Y").date().isoformat()
+
+
+TODAY = _verified_day()
 SHIPPED = ["background", "content-scripts", "dashboard", "lib", "options"]
 SERVICE_FILES = ["lib/social-config.js", "share/api/src/social.js", "share/api/src/social-store.js", "share/api/src/feed.js", "share/api/src/list.js", "background/share-transport.js", "manifest.json"]
 
