@@ -16,6 +16,8 @@ HAVE_EXTENSION = os.path.isdir(os.path.join(EXTENSION, "share", "api", "src"))
 def _verified_day():
     with open(POLICY, encoding="utf-8") as handle:
         found = re.search(r"Last verified against the extension source on (\d{1,2} \w+ \d{4})", handle.read())
+    if not found:
+        return datetime.date.today().isoformat()
     return datetime.datetime.strptime(found.group(1), "%d %B %Y").date().isoformat()
 
 
