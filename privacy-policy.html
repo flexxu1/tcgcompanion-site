@@ -54,12 +54,12 @@
         <p class="lede">
           TCGPartner is a Chrome extension that keeps your data on your computer. It has no sync or backup of your collection, and no account unless you sign in to Friends, which copies the lists you don't hide to TCGPartner's share service so your friends can see them. Everything it records stays on your machine until you delete it or
           export it yourself. TCGPartner keeps your cards and lists in your browser. To show
-          current prices, it asks TCGPartner's own price service once a day for the prices of the cards you saved, and of a card whose TCGPartner menu you open on TCGplayer. Apart from card pictures, which load from TCGplayer, that is the only thing it sends about your cards, unless you share a list (see <em>Share links</em>) or sign in to Friends (see <em>Friends</em>). This is on by default from version 0.8.0, and you can turn it off in Options at any time. When you import a list, or a photo of cards, from a card
+          current prices, it asks TCGPartner's own price service once a day for the prices of the cards you saved, and of a card whose TCGPartner menu you open on TCGplayer. Apart from card pictures, which load from TCGplayer, that is the only thing it sends about your cards, unless you share a list (see <em>Share links</em>) or sign in to Friends (see <em>Friends</em>). This is on by default from version 0.8.0, and you can turn it off in Options at any time. When you import a list, read a photo of cards, or search for a Friends profile picture from a card
           game whose cards are not built in, it also downloads that game's card list from the same
           service, sending the game's number. A typed sealed product that no card matches (a booster
           box, a bundle) downloads one more list from the same service: the sealed products' list, number 0
           (<em>Card names</em>, also on by default and turned off in
-          Options; nothing is sent before you import such a list). You can also share one list as a web page behind a private link (<em>Share links</em>): nothing is sent until you press Publish on that list, and Stop sharing deletes the page. With <em>Friends</em> you can sign in with Google, see your friends' lists, and see which cards match between your lists and theirs: nothing is sent before you sign in, your friends can see every list you don't hide and what changed in it, and signing out keeps the account until you delete it. What it sends, to whom, and what is and is not logged is described in full below.
+          Options; nothing is sent before you start such an import or search). You can also share one list as a web page behind a private link (<em>Share links</em>): nothing is sent until you press Publish on that list, and Stop sharing deletes the page. With <em>Friends</em> you can sign in with Google, see your friends' lists, and see which cards match between your lists and theirs: nothing is sent before you sign in, your friends can see every list you don't hide and what changed in it, and signing out keeps the account until you delete it. What it sends, to whom, and what is and is not logged is described in full below.
         </p>
         <p class="lede">
           TCGPartner is an independent extension and is not affiliated with, endorsed
@@ -68,10 +68,10 @@
           address, not how the extension handles your data.
         </p>
         <p class="stamp">
-          <strong>Effective date:</strong> 14 December 2026. Applies to TCGPartner
+          <strong>Effective date:</strong> 16 December 2026. Applies to TCGPartner
           (formerly TCGCompanion) version 0.2.1 and later (first published 19 August 2026 for 0.1.0; the cart
           helper described in earlier versions was removed in 0.2.1).
-          Last verified against the extension source on 14 December 2026 (UTC; version 0.8.0).
+          Last verified against the extension source on 16 December 2026 (UTC; version 0.8.0).
         </p>
       </header>
 
@@ -461,9 +461,8 @@
           English and Japanese, Yu-Gi-Oh!, One Piece, and Lorcana), which match a pasted or imported
           list on this computer. Every other card game TCGplayer sells has a list on TCGPartner's
           own price service, the same service as Daily prices. A game's list is downloaded only
-          when you import a file or paste a list that has cards the shipped lists do not match, or
-          read a photo with a card of one of the eight photo games matched against a list (see
-          <em>Reading a photo or screenshot</em>), and only once: it is kept on this computer and downloaded again only when the service has a
+          when you import a file or paste a list that has cards the shipped lists do not match, read a photo with a card of one of the eight photo games matched against a list (see
+          <em>Reading a photo or screenshot</em>), or search for a card or sealed product to use as a Friends profile picture, and only once: it is kept on this computer and downloaded again only when the service has a
           newer version of it. A list is the game's card names, set names and codes, card numbers,
           printings, and TCGplayer product numbers, compiled from TCGplayer's public catalog; no
           prices. One more list, number 0, holds the sealed products of every game (booster boxes,
@@ -474,7 +473,7 @@
         </p>
         <ul>
           <li><strong>What is sent</strong>: <code>GET /v1/cards</code> (at most about every six
-            hours, and only during such an import: which games have a list, each list's version, and
+            hours, and only during such an import, photo read, or Friends profile picture search: which games have a list, each list's version, and
             each game's set names and codes) and <code>GET /v1/cards/&lt;game&gt;/&lt;version&gt;</code>
             (a game's number, such as 79, or 0 for the sealed products' list, and the list's version;
             the index is asked first for either). Nothing about your cards, your
@@ -494,9 +493,9 @@
             stored with your other settings. A backup never turns Card names on; restoring a backup
             made with Card names off into a new install (or with Replace everything) turns it off here too.</li>
           <li><strong>When</strong>: only during an import you start (a file, a pasted list, or a
-            photo), and only when it has cards or sealed products the built-in lists do not match.
+            photo) or when you search for a card or sealed product to use as a Friends profile picture, and only when it has cards or sealed products the built-in lists do not match.
             Someone updating from an earlier
-            version sends nothing for Card names until they import such a list.</li>
+            version sends nothing for Card names until they start such an import or search.</li>
           <li><strong>To turn it off</strong>: Options, Card names. Then no card list is requested at all (not the index, not a game's list, not the sealed products' list), and the stored ones are deleted; cards from games
             without a shipped list, and typed sealed products, stay unmatched (the import says so),
             and can be matched later with Find cards.</li>
@@ -632,8 +631,8 @@
         <p>
           Permissions requested: <code>storage</code> and <code>unlimitedStorage</code> for
           your saved cards and lists, kept on this computer. The <code>alarms</code> permission
-          lets the extension run the once-a-day price update. It is used for nothing else; with
-          Daily prices off no alarm is set. (In version 0.7.0 it was an optional permission, asked
+          lets the extension run the once-a-day price update and, while you are signed in to Friends, send a changed list to TCGPartner's share service half a minute after the change. It is used for nothing else; with
+          Daily prices off and not signed in to Friends, no alarm is set. (In version 0.7.0 it was an optional permission, asked
           for only when Daily prices were turned on.) The optional <code>identity</code> permission (Friends) lets Chrome open Google's sign-in page; it is asked for when you press Sign in with Google and given back when you sign out. No other host permission is requested: the price service answers the extension's
           requests without one.
         </p>
@@ -1122,6 +1121,9 @@
         </p>
         <p>
           0.8.0, 14 December 2026 (UTC), Friends age answer: the yes-or-no age answer is now sent only with the name that makes a new account, after the year is answered. Signing in to an account that already exists, and its quiet renewal, sends no age answer, and the share service makes no account without it. Who can use it, What is sent, and The requests say so. Nothing new is sent or stored.
+        </p>
+        <p>
+          0.8.0, 16 December 2026 (UTC), wording: Site access now says that the <code>alarms</code> permission is also used while signed in to Friends to send a changed list half a minute after the change. Card names now also says <code>GET /v1/cards</code> and <code>GET /v1/cards/&lt;game&gt;/&lt;version&gt;</code> can run during non-shipped-game photo imports and Friends profile picture searches when the built-in lists do not match. Nothing new is sent or stored.
         </p>
       </section>
 
