@@ -517,7 +517,7 @@
           cards that list shows, as described above, until you stop sharing it or its link expires.
           When you sign in to Friends, the share service keeps your account (a one-way hash of your Google account number, your display name, your friends and blocks, and the lists you don't hide) until you delete it or don't sign in for 12 months, as described under <em>Friends</em>.
           Nothing is sold, rented, or shared, and no information is shared with
-          <strong>third parties</strong>, apart from a Contact us message you send, which Anthropic, PBC receives so that its Claude model can help the developer sort it and draft the reply (see <em>Contact</em>); Cloudflare runs the service as its host. Typed text reaches an outside site in two ways, each only when you choose it: a <em>Try Google</em> search (described above), which your browser sends to Google like any search you type yourself, and <em>Use Gmail</em> in Contact us, which opens Gmail's compose page with your message (see Contact). Signing in to Friends uses Google's sign-in page, so Google knows that your Google account signed in to TCGPartner (see <em>Friends</em>).
+          <strong>third parties</strong>; Cloudflare runs the service as its host. Typed text reaches an outside site in two ways, each only when you choose it: a <em>Try Google</em> search (described above), which your browser sends to Google like any search you type yourself, and <em>Use Gmail</em> in Contact us, which opens Gmail's compose page with your message (see Contact). Signing in to Friends uses Google's sign-in page, so Google knows that your Google account signed in to TCGPartner (see <em>Friends</em>).
         </p>
         <p>
           Everything described in the next section is stored by the extension
@@ -604,8 +604,8 @@
           <strong>Friends.</strong> Your sign-in state, your account's random id, your display name,
           which lists you hide from friends, a random key for each list, a hash of what was last sent, whether you turned Share my activity off, which lists there were at the last sync (so a new or deleted list is told apart from a hidden one), and the names and keys of lists your account already has on the share service that this browser doesn't have yet (so a new install never deletes them) (<code>meta_social</code>), and whether the age question was
           answered under 13 (<code>meta_social_age_block</code>); the current sign-in, for this browser
-          session only (<code>social_session</code>, in session storage, gone when Chrome closes), and while a new account's name is asked (and, in a browser that signed in before, the year), the Google sign-in token for up to 8 minutes (<code>social_pending_signin</code>, in session storage). Not in
-          backups; erasing everything in Options deletes all of it. Signing out ends the sign-in and keeps your name and choices so you can sign in again; Delete my account forgets them too.
+          session only (<code>social_session</code>, in session storage, gone when Chrome closes), and while a new account's name is asked (and, in a browser that signed in before, the year), the Google sign-in token for up to 8 minutes (<code>social_pending_signin</code>, in session storage). A backup
+          holds only which lists you hide from friends and each list's key, so a restore keeps a hidden list hidden and your friends see the same lists as before; the rest is not in backups. Erasing everything in Options deletes all of it. Signing out ends the sign-in and keeps your name and choices so you can sign in again; Delete my account forgets them too.
         </p>
         <p>
           The extension does not store your name, email address, postal address, phone number, payment details, or TCGplayer account credentials. It asks for none of them, except the email address in Contact us, which goes into the message you send, and, if you sign in to Friends, the display name you choose for your friends to see.
@@ -662,7 +662,7 @@
           for lending purposes. No human reads your data, apart from a list you publish, which the people you give its link to can see and the developer reads only to check a report about it, and, with Friends, your display name, your profile, the lists you don't hide, and what changed in them, which your friends can see: with Daily prices and Card names off, no list shared, and not signed in to Friends, nothing reaches
           the developer, and with them on the price service only answers each request
           automatically (a card-list request carries only a list's number and version): it keeps no product number, and keeps the IP address only as a daily
-          one-way hash next to that day's lookup count, deleted the next day. The share service stores a list you publish only to show its page to the people you give its link to, and a Friends account only to show you and your friends each other's lists, what changed in them, and which cards match, and the developer reads neither, apart from a shared page someone reports. The one exception is a Contact us message you choose to send, which the developer reads, with help from Anthropic's Claude, only to answer it (see <em>Contact</em>).
+          one-way hash next to that day's lookup count, deleted the next day. The share service stores a list you publish only to show its page to the people you give its link to, and a Friends account only to show you and your friends each other's lists, what changed in them, and which cards match, and the developer reads neither, apart from a shared page someone reports. The one exception is a Contact us message you choose to send, which the developer reads only to answer it.
         </p>
       </section>
 
@@ -819,7 +819,7 @@
           list; they are used only to send it,
           and nothing of it is kept beyond the minute-long rate limit described above. The
           purpose is matching the cards of the list you are importing, which you asked for; the
-          basis is the same legitimate interest, the controller and processor are the same, and you can object at any time by turning Card names off in Options. A Contact us message you send is processed by the same controller only to answer it, and Anthropic, PBC receives it in the United States so that its Claude model can help the developer sort it and draft the reply; the basis is your request, and it is kept as Contact describes.
+          basis is the same legitimate interest, the controller and processor are the same, and you can object at any time by turning Card names off in Options. A Contact us message you send is processed by the same controller only to answer it; the basis is your request, and it is kept as Contact describes.
           </p>
           <p>
           For that processing, the developer of TCGPartner, Alex Heldt, is the controller, reachable
@@ -1126,7 +1126,10 @@
           0.8.0, 16 December 2026 (UTC), wording: Site access now says that the <code>alarms</code> permission is also used while signed in to Friends to send a changed list half a minute after the change. Card names now also says <code>GET /v1/cards</code> and <code>GET /v1/cards/&lt;game&gt;/&lt;version&gt;</code> can run during non-shipped-game photo imports and Friends profile picture searches when the built-in lists do not match. Nothing new is sent or stored.
         </p>
         <p>
-          0.8.0, 20 December 2026 (UTC), support email: messages to help.tcgpartner@gmail.com (from Contact us, a report about a shared page, or your own email) are read with help from Anthropic's Claude, which sorts them and drafts replies. The developer reads every reply before sending it from the support inbox. Contact, Limited Use, What the developer collects, and International users say so, and Contact says how long a message is kept and how to have it deleted. The extension sends and stores nothing new.
+          0.8.0, 20 December 2026 (UTC), support email: messages to help.tcgpartner@gmail.com (from Contact us, a report about a shared page, or your own email) are read on the developer's own computer, where a program sorts them and drafts replies, and no other company receives them for this. The developer reads every reply before sending it from the support inbox. Contact says so, and says how long a message is kept and how to have it deleted. Earlier the same day this policy said an outside AI service sorted these messages; it is no longer used. The extension sends and stores nothing new.
+        </p>
+        <p>
+          0.8.0, 20 December 2026 (UTC), Friends and backups: a backup now holds which lists you hide from friends and each list's random key (in <code>meta_social</code>). Restoring it into a new install keeps those lists hidden when you sign in to Friends again, and your friends see the same lists as before. Nothing new is sent or stored.
         </p>
       </section>
 
@@ -1143,7 +1146,7 @@
           The Contact us form builds a message addressed to help.tcgpartner@gmail.com from what you type (your email address, the request type, and your message), plus the extension version and your browser's user-agent string, and hands it to your own email. Open email draft opens your mail app, and nothing leaves your device until you press send there. Use Gmail opens Gmail's compose page in a new tab with the message filled in, so Google receives all of it when that page opens, as with any draft you write in Gmail. The extension does not save what you typed, and the developer receives the message only if you send it, from your own address. The developer uses your email address and message only to answer you, at your request.
         </p>
         <p>
-          Every message that reaches help.tcgpartner@gmail.com, from Contact us, a report about a shared page, or an email you write yourself, is read with help from Claude, an AI model made by Anthropic, PBC. The support inbox is a Gmail account, so Google stores the messages in it. The developer uses Claude to sort each message (for example a bug, a question, or a request to delete your data) and to draft a reply. For that, Anthropic receives the message as it arrived: your email address, what you wrote, and anything else the message holds, such as the extension version and your browser's user-agent string. Anthropic handles it under its own privacy policy, at <a href="https://www.anthropic.com/legal/privacy">anthropic.com/legal/privacy</a>. Claude does not send email. The developer reads every reply before it is sent and sends it from the support inbox, so nothing is sent to you automatically.
+          Every message that reaches help.tcgpartner@gmail.com, from Contact us, a report about a shared page, or an email you write yourself, is read on the developer's own computer. The support inbox is a Gmail account, so Google stores the messages in it. A program on that computer sorts each message (for example a bug, a question, or a request to delete your data) and drafts a reply, and no other company receives the message for this. The program does not send email. The developer reads every reply before it is sent and sends it from the support inbox, so nothing is sent to you automatically.
         </p>
         <p>
           A message stays in the support inbox only as long as the conversation needs. The notes the developer keeps on a computer to sort messages (a message's text and how it was sorted) are deleted 30 days after the conversation ends. To have your message deleted, write to help.tcgpartner@gmail.com and ask, and the developer deletes it from the support inbox and from those notes.
