@@ -68,10 +68,10 @@
           address, not how the extension handles your data.
         </p>
         <p class="stamp">
-          <strong>Effective date:</strong> 20 December 2026. Applies to TCGPartner
+          <strong>Effective date:</strong> 21 December 2026. Applies to TCGPartner
           (formerly TCGCompanion) version 0.2.1 and later (first published 19 August 2026 for 0.1.0; the cart
           helper described in earlier versions was removed in 0.2.1).
-          Last verified against the extension source on 20 December 2026 (UTC; version 0.8.0).
+          Last verified against the extension source on 21 December 2026 (UTC; version 0.8.0).
         </p>
       </header>
 
@@ -184,7 +184,15 @@
           file name, or else the file's own modified time), that price becomes the market price
           (<code>currentMarketPrice</code>, <code>marketObservedAt</code>, and a price-history
           entry) of each saved card it matches, marked with <code>lastPriceSource</code>
-          <code>seller-csv</code> and dated when the file was exported. It never replaces a price
+          <code>seller-csv</code> and dated when the file was exported. Its
+          <code>TCG Low Price</code> column is the lowest listing on TCGplayer when the file was
+          exported. When it has a price, that price is kept with the market price as the card's
+          lowest listing from the file (<code>sellerLow</code>: the price, the file's date, and the
+          condition, printing, and language it is for). The card shows it as its lowest listing
+          while the market price from the same file is still the card's market price, and only
+          when it is close to that price. A later export that matches the card replaces it, or
+          deletes it when that file gives no low price. On a selling list's shared page it can be
+          the card's price, sent as a lowest listing. It never replaces a price
           read on TCGplayer after that day. A Seller Portal export or pasted price text with no
           known date keeps its prices as imported prices with no date. Importing such a file
           updates the prices of cards you already saved that it matches. A card whose market price
@@ -538,7 +546,9 @@
             timestamp, the activity that produced it, and that same condition/printing/language;
             since 29 November 2026, the lowest listing and market price a TCGplayer page you opened
             showed for each condition on it, with when it was read (<code>variantReads</code>: prices
-            and times only, at most 12 per card, no seller names);
+            and times only, at most 12 per card, no seller names); since 20 December 2026, the
+            lowest listing a Seller Portal export gave the card, with the export's date
+            (<code>sellerLow</code>);
             the condition, printing, and language the market price was read at; when a page you
             opened had no listing at the card's condition, printing, and language (which one, and
             when); and, for a card from an imported list, the price that list gave it and the
@@ -1130,6 +1140,9 @@
         </p>
         <p>
           0.8.0, 20 December 2026 (UTC), Friends and backups: a backup now holds which lists you hide from friends and each list's random key (in <code>meta_social</code>). Restoring it into a new install keeps those lists hidden when you sign in to Friends again, and your friends see the same lists as before. Nothing new is sent or stored.
+        </p>
+        <p>
+          0.8.0, 21 December 2026 (UTC), seller files: since 20 December 2026 the <code>TCG Low Price</code> column of a Seller Portal export is kept as the card's lowest listing from the file (<code>sellerLow</code>), with the file's date, and the card shows it as its lowest listing while it is close to the market price from the same file. Import from a file and What is stored locally now say so. On a selling list's shared page it can be the card's price, sent as a lowest listing, which that page already sent. Nothing else new is sent or stored.
         </p>
       </section>
 
