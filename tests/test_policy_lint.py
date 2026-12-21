@@ -129,7 +129,7 @@ class Claims(Case):
         self.passes(self.lint(self.write(self.policy_text()), "--only", "claims"))
 
     def test_a_policy_claim_with_no_registered_test_fails(self):
-        planted = self.inject("Security", "Erase everything in Options deletes the share keys too.")
+        planted = self.inject("Security", "Erase everything in Settings deletes the share keys too.")
         self.fails(self.lint(planted, "--only", "claims"), r"policy claim 'erase-everything-effect' has no entry in policy-claims.json")
 
     def test_a_registered_claim_with_no_test_id_fails(self):

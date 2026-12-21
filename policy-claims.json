@@ -2,7 +2,7 @@
  "claims": [
   {
    "id": "erase-deletes-local-data",
-   "pattern": "Erase everything in Options deletes (?:them|it)\\b|Erase everything[^.]*deletes every saved card",
+   "pattern": "Erase everything in Settings deletes (?:them|it)\\b|Erase everything[^.]*deletes every saved card",
    "tests": [
     "tcgplayer-companion:test/policy-claims.test.mjs::Erase everything deletes tcgc-card-size",
     "tcgplayer-companion:test/options-storage-total.test.mjs::Storage counts the databases Erase everything deletes"
