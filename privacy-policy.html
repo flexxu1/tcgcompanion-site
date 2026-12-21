@@ -54,12 +54,12 @@
         <p class="lede">
           TCGPartner is a Chrome extension that keeps your data on your computer. It has no sync or backup of your collection, and no account unless you sign in to Friends, which copies the lists you don't hide to TCGPartner's share service so your friends can see them. Everything it records stays on your machine until you delete it or
           export it yourself. TCGPartner keeps your cards and lists in your browser. To show
-          current prices, it asks TCGPartner's own price service once a day for the prices of the cards you saved, and of a card whose TCGPartner menu you open on TCGplayer. Apart from card pictures, which load from TCGplayer, that is the only thing it sends about your cards, unless you share a list (see <em>Share links</em>) or sign in to Friends (see <em>Friends</em>). This is on by default from version 0.8.0, and you can turn it off in Options at any time. When you import a list, read a photo of cards, or search for a Friends profile picture from a card
+          current prices, it asks TCGPartner's own price service once a day for the prices of the cards you saved, and of a card whose TCGPartner menu you open on TCGplayer. Apart from card pictures, which load from TCGplayer, that is the only thing it sends about your cards, unless you share a list (see <em>Share links</em>) or sign in to Friends (see <em>Friends</em>). This is on by default from version 0.8.0, and you can turn it off in Settings at any time. When you import a list, read a photo of cards, or search for a Friends profile picture from a card
           game whose cards are not built in, it also downloads that game's card list from the same
           service, sending the game's number. A typed sealed product that no card matches (a booster
           box, a bundle) downloads one more list from the same service: the sealed products' list, number 0
           (<em>Card names</em>, also on by default and turned off in
-          Options; nothing is sent before you start such an import or search). You can also share one list as a web page behind a private link (<em>Share links</em>): nothing is sent until you press Publish on that list, and Stop sharing deletes the page. With <em>Friends</em> you can sign in with Google, see your friends' lists, and see which cards match between your lists and theirs: nothing is sent before you sign in, your friends can see every list you don't hide and what changed in it, and signing out keeps the account until you delete it. What it sends, to whom, and what is and is not logged is described in full below.
+          Settings; nothing is sent before you start such an import or search). You can also share one list as a web page behind a private link (<em>Share links</em>): nothing is sent until you press Publish on that list, and Stop sharing deletes the page. With <em>Friends</em> you can sign in with Google, see your friends' lists, and see which cards match between your lists and theirs: nothing is sent before you sign in, your friends can see every list you don't hide and what changed in it, and signing out keeps the account until you delete it. What it sends, to whom, and what is and is not logged is described in full below.
         </p>
         <p class="lede">
           TCGPartner is an independent extension and is not affiliated with, endorsed
@@ -83,7 +83,7 @@
           described in their own section below), and Share links and Friends, sent to TCGPartner's own share service only when you publish, update, or stop sharing a list (see <em>Share links</em> below), or, once you sign in to Friends, when you use Friends and half a minute after one of your lists changes (each request is listed under <em>Friends</em> below). The first is described under <em>Card pictures</em> below: showing a card's picture (a saved card's, a printing offered after reading a photo or for a pasted or imported card name, or a Friends profile picture) loads that image from TCGplayer's image host, <code>tcgplayer-cdn.tcgplayer.com</code>. The extension sends no request to TCGplayer's web pages or APIs (<code>www.tcgplayer.com</code>); only card pictures come from TCGplayer. (The <em>Try Google</em> link below is not a request by the
           extension: it is a search your browser opens only when you click it.) The second is the
           daily price update, <em>Daily prices</em> (below): on by default from version 0.8.0 unless
-          you turn it off in Options (in version 0.7.0, off until you turned it on). It never
+          you turn it off in Settings (in version 0.7.0, off until you turned it on). It never
           contacts TCGplayer: it asks TCGPartner's own price service for the prices of the products you saved (and of a card whose TCGPartner menu you open on TCGplayer). That service and the share service are the only servers TCGPartner runs;
           nothing else of yours is sent to the developer (with Friends, the lists you don't hide are copied to the share service for your friends to see; that copy is not a backup, and the extension never reads your cards back from it, only the names and keys of your lists there, so a new install doesn't delete them), and there is no cloud sync, analytics, advertising, telemetry, or
           crash reporting. The extension's own code holds exactly two network calls
@@ -286,7 +286,7 @@
           the model runs only once per picture, the outline it finds (a few hundred bytes of
           shape, no pixels) is kept in the extension's own IndexedDB database
           (<code>tcgpartner-sealed-outlines</code>) under that picture's address. It is not in
-          backups, and Erase everything in Options deletes it.
+          backups, and Erase everything in Settings deletes it.
         </p>
       </section>
 
@@ -294,9 +294,9 @@
         <h2>Daily prices (on by default from version 0.8.0)</h2>
         <p>
           <strong>Which versions offer it:</strong> Daily prices are on by default from version
-          0.8.0. In 0.7.0 they were off until turned on, and Options showed a disclosure before
+          0.8.0. In 0.7.0 they were off until turned on, and Settings showed a disclosure before
           anything was sent; 0.6.0 and earlier do not have them: those versions cannot reach the
-          price service and none of what follows happens in them. Updating from 0.6.0 or 0.7.0 to 0.8.0 turns them on, unless you turned them on and then off again in 0.7.0: that choice is kept. Someone whose update turns them on sees one line in the dashboard the first time they open it after the update: <em>Daily prices are now on. Turn off in Options.</em> It stays until they close it. Nothing is sent before that line has been shown.
+          price service and none of what follows happens in them. Updating from 0.6.0 or 0.7.0 to 0.8.0 turns them on, unless you turned them on and then off again in 0.7.0: that choice is kept. Someone whose update turns them on sees one line in the dashboard the first time they open it after the update: <em>Daily prices are now on. You can turn them off in Settings.</em> It stays until they close it. Nothing is sent before that line has been shown.
         </p>
         <p>
           Daily prices show TCGplayer's price for each saved card in its own condition, printing,
@@ -317,7 +317,7 @@
             address, and deletes it the next day. A day's update is about 16 KB for 200 cards and
             about 115 KB for 2,000 cards. Nothing is sent to TCGplayer. No request is made until you save a card or open the menu on one; after an update from an older version, nothing is sent until the dashboard has shown its one line about the change, and the first update then asks for the cards you already saved.
           </p><p>
-            <strong>To turn it off:</strong> Options, Daily prices. That stops every one of these
+            <strong>To turn it off:</strong> Settings, Daily prices. That stops every one of these
             requests at once and deletes the stored prices. Prices are then read only from the
             TCGplayer pages you open.
         </p></blockquote>
@@ -349,10 +349,10 @@
           <li><strong>What is kept on your computer</strong>: the prices of your saved products, in
             the extension's own IndexedDB database (<code>tcgpartner-daily-prices</code>), with when
             they were looked up. They are public prices, not your data: they are not in backups,
-            and turning daily prices off (or erasing everything in Options) deletes them. Which
+            and turning daily prices off (or erasing everything in Settings) deletes them. Which
             printings each saved product has (names only, no prices) is also kept in the
             extension's local storage (<code>chrome.storage.local</code>, <code>meta_product_printings</code>), so a card's chips stay the
-            same with daily prices off; it is not in backups, and erasing everything in Options deletes it. Your
+            same with daily prices off; it is not in backups, and erasing everything in Settings deletes it. Your
             settings for the feature are stored with your other settings: whether you turned it off, whether the line about the update is still to be shown or has been closed
             (version 0.7.0 also stored when you accepted its disclosure; 0.8.0 keeps from it only that you turned the feature off again, as off, and drops the rest), and your own estimate percentages if you set any.</li>
           <li><strong>What the prices are</strong>: TCGplayer market prices, compiled once a day
@@ -422,7 +422,7 @@
           <li><strong>How long</strong>: until you press Stop sharing or the link expires, whichever
             comes first. Every link expires: you pick 1 day, 7 days, or 30 days, and the share service
             refuses anything longer. An expired page is deleted within a day. Deleting a shared list stops sharing it first; when the service cannot be reached the
-            list is not deleted, and the dashboard says why. <em>Erase everything</em> in Options stops
+            list is not deleted, and the dashboard says why. <em>Erase everything</em> in Settings stops
             sharing every list it can reach first. A page whose key is gone (erased while offline, or
             the extension uninstalled) stays up until it expires, so stop sharing before you
             uninstall.</li>
@@ -455,7 +455,7 @@
           <li><strong>The requests</strong>: <code>POST /v1/social/&lt;action&gt;</code>, where the action is signin, state, lists, shown, friend-list, activity, feed, feed-group, profile, profile-set, name, invite, invite-cancel, redeem, remove, block, unblock, signout, or delete. No cookies are sent. Sign-in adds no new action: signin goes first without a name, and goes again with the name and the same Google token only for a new account. The year you were born is never sent. Only the signin that sends the name says that the age check passed; the first signin and its quiet renewal send no age answer. The first send of your lists reads profile for the names and keys of the lists the service holds.</li>
           <li><strong>What the service keeps</strong>: for each account, a random id, the hash of the Google account number, the display name, when it was made, and when it last signed in; your friends and the people you blocked; the lists you show (up to 100 lists and 8 MiB in all) and the cards used for matching; your activity (see Activity above, with when each change was made, up to 4 MiB) and whether Share my activity is off; your profile picture (a product number and four numbers, never an image) and your pinned lists; your open invites (a one-way hash of each code); and your sign-ins (a one-way hash of each, deleted within a day after it ends). It keeps no email address and no IP address apart from the minute-long rate-limit count described under Share links, and it writes no logs.</li>
           <li><strong>Sign out</strong>: ends the sign-in in this browser only. Your account, friends, blocks, profile picture, pinned lists, and the lists your friends see stay on the share service, and signing in again with the same Google account finds them. While you are signed out, nothing is sent, and your friends keep seeing your lists as they were when you signed out, your profile as it was, and your activity until it is 30 days old. To remove them, sign in and hide them, or press Delete my account. The extension keeps your display name and which lists you hide, so the next sign-in uses them.</li>
-          <li><strong>Delete my account</strong>: deletes your account and everything that names it from the share service: your friends, blocks, lists, matching cards, activity, invites, profile picture, pinned lists, sign-ins, and when you last signed in. Your friends no longer see you. It also forgets your display name and choices in this browser. When the service can't be reached, nothing is deleted, and the dashboard says so. Erase everything in Options deletes the account first when it can reach the service; when it can't, the account stays on the server until you sign in again with the same Google account and press Delete my account, or until it is deleted for not being used. When your sign-in has ended and can't be renewed, the dialog asks you to sign in again and still shows Sign out and Delete my account. Pressing Delete my account opens Google's sign-in first, and only the Google account you signed in with can delete the account.</li>
+          <li><strong>Delete my account</strong>: deletes your account and everything that names it from the share service: your friends, blocks, lists, matching cards, activity, invites, profile picture, pinned lists, sign-ins, and when you last signed in. Your friends no longer see you. It also forgets your display name and choices in this browser. When the service can't be reached, nothing is deleted, and the dashboard says so. Erase everything in Settings deletes the account first when it can reach the service; when it can't, the account stays on the server until you sign in again with the same Google account and press Delete my account, or until it is deleted for not being used. When your sign-in has ended and can't be renewed, the dialog asks you to sign in again and still shows Sign out and Delete my account. Pressing Delete my account opens Google's sign-in first, and only the Google account you signed in with can delete the account.</li>
           <li><strong>Accounts no one uses</strong>: an account with no sign-in for 12 months is deleted, with everything that names it, by a daily job on the share service. A quiet renewal counts as a sign-in.</li>
           <li><em>Blocking</em> removes the friend and stops either of you from using the other's invites or seeing the other's lists and activity. The other person is not told.</li>
           <li>Friends is part of the free extension and is not behind any paid tier.</li>
@@ -497,14 +497,14 @@
           <li><strong>What is kept on your computer</strong>: the lists you needed and the index, in
             the extension's own IndexedDB database (<code>tcgpartner-card-lists</code>). They are
             public catalog data, not your data: they are not in backups, and turning Card names off
-            (or erasing everything in Options) deletes them. Whether you turned Card names off is
+            (or erasing everything in Settings) deletes them. Whether you turned Card names off is
             stored with your other settings. A backup never turns Card names on; restoring a backup
             made with Card names off into a new install (or with Replace everything) turns it off here too.</li>
           <li><strong>When</strong>: only during an import you start (a file, a pasted list, or a
             photo) or when you search for a card or sealed product to use as a Friends profile picture, and only when it has cards or sealed products the built-in lists do not match.
             Someone updating from an earlier
             version sends nothing for Card names until they start such an import or search.</li>
-          <li><strong>To turn it off</strong>: Options, Card names. Then no card list is requested at all (not the index, not a game's list, not the sealed products' list), and the stored ones are deleted; cards from games
+          <li><strong>To turn it off</strong>: Settings, Card names. Then no card list is requested at all (not the index, not a game's list, not the sealed products' list), and the stored ones are deleted; cards from games
             without a shipped list, and typed sealed products, stay unmatched (the import says so),
             and can be matched later with Find cards.</li>
         </ul>
@@ -581,7 +581,7 @@
           the id of the dashboard tab so it can be brought to the front rather
           than opened twice, the id of the buy list's tab so <em>Open next</em> opens the next card in that same tab, the one pending imported-card choice
           described above (that card's storage key, the name you typed, and the time), a price check you started, described above, and which cards of a buy list you
-          have opened or skipped, kept in the dashboard tab's own session storage until that tab closes, and the dashboard's Undo steps (the cards and lists an Undo would put back), so Undo still works after a reload (emptied by erasing everything in Options; all live in session storage and are gone when the browser
+          have opened or skipped, kept in the dashboard tab's own session storage until that tab closes, and the dashboard's Undo steps (the cards and lists an Undo would put back), so Undo still works after a reload (emptied by erasing everything in Settings; all live in session storage and are gone when the browser
           closes; the pending choice also clears after 30 minutes, the price check after 60). None of it describes you; it exists so the
           extension can find its own records and avoid repeating work.
         </p>
@@ -589,25 +589,25 @@
           <strong>Sealed product outlines.</strong> For a sealed product drawn by the built-in
           model (see <em>Sealed product pictures</em>), the outline it found (a few hundred bytes of shape, no pixels), keyed by the picture's address, in the extension's own IndexedDB
           database (<code>tcgpartner-sealed-outlines</code>). Not in backups; erasing everything in
-          Options deletes it.
+          Settings deletes it.
         </p>
         <p>
           <strong>Card names.</strong> The card lists downloaded for imports from games whose cards
           are not built in, the sealed products' list (number 0) when an import needed it, and the index of games (see <em>Card names</em>), in the extension's own
           IndexedDB database (<code>tcgpartner-card-lists</code>). Public catalog data, not yours;
-          not in backups; turning Card names off or erasing everything in Options deletes it.
+          not in backups; turning Card names off or erasing everything in Settings deletes it.
         </p>
         <p>
           <strong>Import columns.</strong> When you set which column is which for a spreadsheet you
           import, the extension keeps that choice so it can use it for the next file like it.
           It is kept by the file's column names, or by how many columns a file with no column names
           has (<code>meta_import_columns</code>, the last 50). It stays on this computer. It is not in
-          backups, and erasing everything in Options deletes it.
+          backups, and erasing everything in Settings deletes it.
         </p>
         <p>
           <strong>Share links.</strong> For each list you shared (see <em>Share links</em>), its link,
           the secret delete key, the page title, and when it was published, last updated, and
-          set to expire (<code>meta_shared_lists</code>). Not in backups; erasing everything in Options
+          set to expire (<code>meta_shared_lists</code>). Not in backups; erasing everything in Settings
           deletes it, after stopping sharing where the service can be reached.
         </p>
         <p>
@@ -615,7 +615,7 @@
           which lists you hide from friends, a random key for each list, a hash of what was last sent, whether you turned Share my activity off, which lists there were at the last sync (so a new or deleted list is told apart from a hidden one), and the names and keys of lists your account already has on the share service that this browser doesn't have yet (so a new install never deletes them) (<code>meta_social</code>), and whether the age question was
           answered under 13 (<code>meta_social_age_block</code>); the current sign-in, for this browser
           session only (<code>social_session</code>, in session storage, gone when Chrome closes), and while a new account's name is asked (and, in a browser that signed in before, the year), the Google sign-in token for up to 8 minutes (<code>social_pending_signin</code>, in session storage). A backup
-          holds only which lists you hide from friends and each list's key, so a restore keeps a hidden list hidden and your friends see the same lists as before; the rest is not in backups. Erasing everything in Options deletes all of it. Signing out ends the sign-in and keeps your name and choices so you can sign in again; Delete my account forgets them too.
+          holds only which lists you hide from friends and each list's key, so a restore keeps a hidden list hidden and your friends see the same lists as before; the rest is not in backups. Erasing everything in Settings deletes all of it. Signing out ends the sign-in and keeps your name and choices so you can sign in again; Delete my account forgets them too.
         </p>
         <p>
           The extension does not store your name, email address, postal address, phone number, payment details, or TCGplayer account credentials. It asks for none of them, except the email address in Contact us, which goes into the message you send, and, if you sign in to Friends, the display name you choose for your friends to see.
@@ -627,9 +627,9 @@
         <p>Host access is limited to <code>https://www.tcgplayer.com/*</code>. It is used to:</p>
         <ul>
           <li>Read visible page content to save card identity and visible pricing.</li>
-          <li>Filter visible listings by condition, and, while the junk listing filter is on (the default since 29 November 2026; Options, Dim unwanted listings), dim listings matching your junk terms.</li>
+          <li>Filter visible listings by condition, and, while the junk listing filter is on (the default since 29 November 2026; Settings, Dim unwanted listings), dim listings matching your junk terms.</li>
           <li>Evaluate visible seller text to dim (never hide) listings from sellers below the
-            thresholds you set, while seller dimming is on (the default since 29 November 2026; Options, Dim low-rated sellers). The extension never
+            thresholds you set, while seller dimming is on (the default since 29 November 2026; Settings, Dim low-rated sellers). The extension never
             operates a control on the page.</li>
           <li>Capture price samples from TCGplayer tabs that are already open, and update
             local price history for saved cards on those pages.</li>
@@ -729,7 +729,7 @@
           Turning Card names off deletes the downloaded card lists at once.
           Turning Daily prices off deletes them at once; the price service keeps only
           that day's lookup count under a one-way hash of the IP address, which deletes itself
-          the next day (it cannot be looked up by name or account, so there is nothing to request). Options also has
+          the next day (it cannot be looked up by name or account, so there is nothing to request). Settings also has
           <em>Erase everything</em>, which deletes every saved card, list, and setting on this
           computer after asking you to confirm. A shared list's page is deleted from the share
           service when you press Stop sharing or delete the list, and Erase everything stops sharing
@@ -737,7 +737,7 @@
         </p>
         <p>
           Retention is yours to set: price-history samples are bounded and pruned
-          according to the retention setting on the options page. The developer retains nothing that names you, apart from a Contact us message you send (see Contact): with Daily prices and Card names off, no list shared, and not signed in to Friends, nothing is sent to the developer but a Contact us message you choose to send; Card names keep nothing beyond
+          according to the retention setting on the Settings page. The developer retains nothing that names you, apart from a Contact us message you send (see Contact): with Daily prices and Card names off, no list shared, and not signed in to Friends, nothing is sent to the developer but a Contact us message you choose to send; Card names keep nothing beyond
           the minute-long rate limit (above); with Daily prices on the price service
           keeps only the daily lookup count under a one-way hash of the IP address, deleted the
           next day (described above); and the share service keeps a list you publish, with its page
@@ -829,7 +829,7 @@
           list; they are used only to send it,
           and nothing of it is kept beyond the minute-long rate limit described above. The
           purpose is matching the cards of the list you are importing, which you asked for; the
-          basis is the same legitimate interest, the controller and processor are the same, and you can object at any time by turning Card names off in Options. A Contact us message you send is processed by the same controller only to answer it; the basis is your request, and it is kept as Contact describes.
+          basis is the same legitimate interest, the controller and processor are the same, and you can object at any time by turning Card names off in Settings. A Contact us message you send is processed by the same controller only to answer it; the basis is your request, and it is kept as Contact describes.
           </p>
           <p>
           For that processing, the developer of TCGPartner, Alex Heldt, is the controller, reachable
@@ -837,7 +837,7 @@
           current prices for the cards you saved, which is the main thing the extension is for,
           and limiting abuse; the basis is the developer's legitimate interest in providing that function (the menu lookup is part of it: it shows a card's printings so you can save the one you mean). The menu lookup happens only when you open that menu, to answer what you asked for. Daily prices are the extension's main described function (the store listing and the dashboard say so), and an updating user is told in the extension before anything is sent. No consent is asked because the lookup is necessary for the prices the
           extension exists to show; you can object at any time by turning Daily prices off in
-          Options, which stops the processing at once, or by writing to Support. Cloudflare, Inc. runs the service as the developer's
+          Settings, which stops the processing at once, or by writing to Support. Cloudflare, Inc. runs the service as the developer's
           processor; requests may be handled in Cloudflare data centres outside your country,
           including the United States, under the safeguards of Cloudflare's data processing
           addendum: Cloudflare's certification under the EU-U.S. Data Privacy Framework, its
@@ -912,7 +912,7 @@
           0.8.0: Daily prices are on by default; the one-card lookup when you open TCGPartner's
           menu on TCGplayer was added. Price labels now read <em>TCGplayer price</em>,
           <em>Lowest listing</em>, and <em>Estimate</em>; exported price lists have fixed columns;
-          the setting that hid the controls on TCGplayer pages was removed. Users updating from an earlier version are told in the dashboard (<em>Daily prices are now on. Turn off in Options.</em>) and find this change here and in the store listing; Daily prices can be turned off in Options at any time.
+          the setting that hid the controls on TCGplayer pages was removed. Users updating from an earlier version are told in the dashboard (<em>Daily prices are now on. You can turn them off in Settings.</em>) and find this change here and in the store listing; Daily prices can be turned off in Settings at any time.
         </p>
         <p>
           0.8.0, 21 November 2026: the buy list opens each card's page filtered to its condition
@@ -976,7 +976,7 @@
           built into the extension is downloaded from TCGPartner's price service when an import
           needs it, sending the game's number and the list's version (with, as every request does,
           your IP address; see <em>Card names</em>). Nothing is sent before you import such a list,
-          and until 29 November 2026 the Import dialog said so above every import. On by default; Options turns it off and
+          and until 29 November 2026 the Import dialog said so above every import. On by default; Settings turns it off and
           deletes the downloaded lists.
         </p>
         <p>
@@ -1000,7 +1000,7 @@
         <p>
           0.8.0, 25 November 2026 (price trends): the price service keeps a daily snapshot of market
           prices (no user data) and sends each card's 7-day and 30-day price change with the daily
-          prices; the dashboard shows it beside the price, exported price lists include it, and Options
+          prices; the dashboard shows it beside the price, exported price lists include it, and Settings
           has a <em>Price trend</em> choice (7 or 30 days), stored with your other settings. Nothing new
           is sent from your computer.
         </p>
@@ -1025,7 +1025,7 @@
           turns back a choice you made. Nothing new is sent.
         </p>
         <p>
-          0.8.0, 30 November 2026 (UTC): the Options switch for game card downloads is now called
+          0.8.0, 30 November 2026 (UTC): the Settings switch for game card downloads is now called
           <em>Card names</em> (it was <em>Card lists</em>); what it does and sends is unchanged. Dim
           low-rated sellers now goes by the seller's rating alone: the sales floor that was 1,000 by
           default is 0, and one you set yourself is kept (<code>dimDefaults</code>). A page of listings
@@ -1043,7 +1043,7 @@
         <p>
           0.8.0, 3 December 2026 (UTC): restoring a backup made with Daily prices or Card names off
           into a new install (or with Replace everything) now keeps that switch off; a backup still
-          never turns either on. The Options row for Card names now says it downloads a game's card
+          never turns either on. The Settings row for Card names now says it downloads a game's card
           list. This page names the image host card pictures come from
           (<code>tcgplayer-cdn.tcgplayer.com</code>). Nothing new is sent or stored.
         </p>
@@ -1051,7 +1051,7 @@
           0.8.0, 4 December 2026 (UTC): this page says that with Daily prices and Card names off, card pictures still load from TCGplayer's image server, and that an imported card's picture loads like any other. It says that Use Gmail gives Google the message when Gmail's compose page opens, and that a Contact us message you send is the one thing the developer reads: only to answer you, kept only as long as the conversation needs, and deleted when you ask. The Import dialog no longer says that photos are read on this computer (it was taken out on 29 November 2026); they still are, and they are never uploaded. In the dashboard, the filter for cards not yet collected is named Not collected. Nothing new is sent or stored.
         </p>
         <p>
-          0.8.0, 5 December 2026 (UTC): a backup that would be over 25 MB, which Import cannot restore, keeps each card's newest saved prices instead of all of them, and its status line says so. The Storage figure in Options now counts the saved prices and card lists too. Erase everything in Options now also deletes the dashboard's display preferences (card size, and whether the quick guide was dismissed). Nothing new is sent or stored.
+          0.8.0, 5 December 2026 (UTC): a backup that would be over 25 MB, which Import cannot restore, keeps each card's newest saved prices instead of all of them, and its status line says so. The Storage figure in Settings now counts the saved prices and card lists too. Erase everything in Settings now also deletes the dashboard's display preferences (card size, and whether the quick guide was dismissed). Nothing new is sent or stored.
         </p>
         <p>
           0.8.0, 6 December 2026 (UTC): <em>Share links</em>. You can publish one list as a web page
@@ -1144,6 +1144,9 @@
         <p>
           0.8.0, 21 December 2026 (UTC), seller files: since 20 December 2026 the <code>TCG Low Price</code> column of a Seller Portal export is kept as the card's lowest listing from the file (<code>sellerLow</code>), with the file's date, and the card shows it as its lowest listing while it is close to the market price from the same file. Import from a file and What is stored locally now say so. On a selling list's shared page it can be the card's price, sent as a lowest listing, which that page already sent. Nothing else new is sent or stored.
         </p>
+        <p>
+          0.8.0, 21 December 2026 (UTC), page name: this policy now calls the extension's settings page Settings, the name the app shows. It was called Options before. What the page's switches and buttons do is unchanged, and nothing new is sent or stored.
+        </p>
       </section>
 
       <section>
@@ -1176,7 +1179,7 @@
         </p>
       </section>
 
-      <section><h2>Dashboard display preferences and controls</h2><p>The dashboard keeps <code>tcgc-card-size</code> and <code>tcgc-quick-guide-seen-v1</code> in its extension-origin <code>localStorage</code>: card size and whether the quick guide was dismissed. These display preferences are not included in backups, and Erase everything in Options deletes them. Card housekeeping may include <code>autoParkedInLikes</code>, so Undo can distinguish automatic fallback membership from an explicit star (Want). Our own star, list picker, condition and printing choices, and Collected controls appear on TCGplayer search results and product pages (always from version 0.8.0; to leave TCGplayer pages untouched, turn TCGPartner off in Chrome's extensions page). Seller storefront pages are not supported.</p></section>
+      <section><h2>Dashboard display preferences and controls</h2><p>The dashboard keeps <code>tcgc-card-size</code> and <code>tcgc-quick-guide-seen-v1</code> in its extension-origin <code>localStorage</code>: card size and whether the quick guide was dismissed. These display preferences are not included in backups, and Erase everything in Settings deletes them. Card housekeeping may include <code>autoParkedInLikes</code>, so Undo can distinguish automatic fallback membership from an explicit star (Want). Our own star, list picker, condition and printing choices, and Collected controls appear on TCGplayer search results and product pages (always from version 0.8.0; to leave TCGplayer pages untouched, turn TCGPartner off in Chrome's extensions page). Seller storefront pages are not supported.</p></section>
 
       <footer>TCGPartner keeps your cards on your computer. It does no tracking, and has no account unless you sign in to Friends.</footer>
 </main>
