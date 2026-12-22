@@ -89,8 +89,8 @@ def route_problems(policy, repo):
         return ["background/share-transport.js was not found"]
     text = section_text(policy, r"^Share links\b")
     named = set(re.findall(r"POST (/v1/shares[A-Za-z0-9/<>_&;-]*)", text.replace("&lt;", "<").replace("&gt;", ">")))
-    kinds = set(re.findall(r'kind === "(\w+)"', transport))
-    expected = {"create": "/v1/shares", "update": "/v1/shares/<id>", "delete": "/v1/shares/<id>/delete"}
+    kinds = set(re.findall(r'if \(kind === "(\w+)"', transport))
+    expected = {"create": "/v1/shares", "update": "/v1/shares/<id>", "parts": "/v1/shares/<id>/parts", "delete": "/v1/shares/<id>/delete"}
     code = {expected[k] for k in kinds if k in expected}
     out = diff(named, code, "the policy's Share links requests", "the allowlist in background/share-transport.js")
     for kind in kinds - set(expected):
