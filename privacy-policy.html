@@ -182,9 +182,10 @@
           how many copies). Only you see it: it is not in the price lists, share links, or what friends see. It is
           in your backup file. Any other price in the file, such as a seller's listed price, is kept as that
           list's own price for the card (<code>listedPrices</code>), never in the card's note. A printing the extension does not
-          track is added to the card's note, as is a language that
+          track is added to the card's note, as is a condition word the file uses that isn't one of
+          TCGplayer's (&ldquo;Condition on imported list: ...&rdquo;), a language the extension doesn't list or that
           would otherwise relabel a card you already saved (&ldquo;Language on imported list:
-          ...&rdquo;), and the grade of a graded slab such as &ldquo;PSA 10&rdquo; (&ldquo;Grade on imported list: ...&rdquo;). The grade is also kept with the card (<code>grade</code>), so graded and ungraded copies stay apart. The one exception to how these prices are kept is
+          ...&rdquo;), a mark in the file that a card is a proxy, signed, altered, a misprint, or an artist proof, and the grade of a graded slab such as &ldquo;PSA 10&rdquo; (&ldquo;Grade on imported list: ...&rdquo;). The grade is also kept with the card (<code>grade</code>), so graded and ungraded copies stay apart. The one exception to how these prices are kept is
           a TCGplayer Seller Portal pricing export: its <code>TCG Market Price</code> column is
           TCGplayer's market price. When the day the file was exported is known (from its
           file name, or else the file's own modified time), that price becomes the market price
@@ -203,7 +204,8 @@
           updates the prices of cards you already saved that it matches. A card whose market price
           came from an import before 12 December 2026 (<code>lastPriceSource</code>
           <code>import</code>) shows that price as an imported price with no date.
-          A price paid that is not in US dollars is left out. Nothing is looked up anywhere.
+          A price paid that is not in US dollars is left out. When a card you already saved has another price paid, the
+          import page asks which one to keep. Nothing is looked up anywhere.
         </p>
         <p>
           <strong>Reading a photo or screenshot.</strong> Photos are read on this computer and
@@ -1248,6 +1250,9 @@
         </p>
         <p>
           0.8.0, 22 December 2026 (UTC), a card's grade in friends activity: when a graded card is added, removed, or changed in a list friends can see, the activity now keeps its grade, as the list already does. The lists of what Undo keeps and when Friends sends now also name the choice Share my lists with friends.
+        </p>
+        <p>
+          0.8.0, 22 December 2026 (UTC), imported notes and price paid: Importing a list file now says that a card's note also keeps a condition word or language from your file that the extension doesn't use, and a mark such as signed or proxy. It also says that the import page asks which price paid to keep when a card already has another one. Everything stays on your computer. Nothing new is sent.
         </p>
       </section>
 
