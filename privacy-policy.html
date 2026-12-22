@@ -177,11 +177,14 @@
           estimate. A Collectr export's market price is kept as Collectr's value
           (<code>appValue</code>: the app's name, the price, the export's date, and the grade of a graded card).
           It is shown as Collectr's value, is never used as a price or in a total, and is not in the price
-          lists, share links, or what friends see. Any other price in the file, such as a seller's listed price, is kept as that
+          lists, share links, or what friends see. A graded card's value is kept but not shown. The price you
+          paid, when the file says it, is kept with the card (<code>paid</code>: the price for each copy, and for
+          how many copies). Only you see it: it is not in the price lists, share links, or what friends see. It is
+          in your backup file. Any other price in the file, such as a seller's listed price, is kept as that
           list's own price for the card (<code>listedPrices</code>), never in the card's note. A printing the extension does not
           track is added to the card's note, as is a language that
           would otherwise relabel a card you already saved (&ldquo;Language on imported list:
-          ...&rdquo;), and the grade of a graded slab such as &ldquo;PSA 10&rdquo; (&ldquo;Grade on imported list: ...&rdquo;). The one exception is
+          ...&rdquo;), and the grade of a graded slab such as &ldquo;PSA 10&rdquo; (&ldquo;Grade on imported list: ...&rdquo;). The grade is also kept with the card (<code>grade</code>), so graded and ungraded copies stay apart. The one exception is
           a TCGplayer Seller Portal pricing export: its <code>TCG Market Price</code> column is
           TCGplayer's market price. When the day the file was exported is known (from its
           file name, or else the file's own modified time), that price becomes the market price
@@ -568,7 +571,7 @@
           <li>Organisation: list membership, whether you marked it as a card you
             <strong>collected</strong>, how many copies you own (overall, and per list where they differ), a price cap if an
             older version stored one (no longer shown or used since 0.6.0, kept as it was), when it was saved, and where from (product page or listing page, which
-            list you chose, and the price at that moment), and a price read from an imported file (<code>importedPrice</code>, with the file's date when the file states one) or a Collectr export's own market price (<code>appValue</code>: the app's name, the price, the export's date, and the grade of a graded card).</li>
+            list you chose, and the price at that moment), and a price read from an imported file (<code>importedPrice</code>, with the file's date when the file states one) or a Collectr export's own market price (<code>appValue</code>: the app's name, the price, the export's date, and the grade of a graded card), its grade (<code>grade</code>), and the price you paid, from a file or typed by you (<code>paid</code>).</li>
         </ul>
         <p>
           Also stored: your list names, whether each list is a deck or a collection,
@@ -1212,6 +1215,9 @@
         </p>
         <p>
           0.8.0, 22 December 2026 (UTC), TCGplayer searches: this policy now also says that TCGplayer's website receives a card's name, set, and number when you open a TCGplayer search from the dashboard. What the developer collects, on the web page, now points to Limited Use for who receives what. Nothing new is sent or stored.
+        </p>
+        <p>
+          0.8.0, 22 December 2026 (UTC), price paid and graded cards: the price you paid for a card is now kept with it (<code>paid</code>: the price for each copy, and for how many copies), when an imported file says it or you type it. A graded card's grade is now kept with the card as well as in its note (<code>grade</code>), so graded and ungraded copies stay apart. A graded card shows no price, and its Collectr value is kept but not shown. Neither is in share links or what friends see. A list you export names the grade and leaves out what you paid. Both are in your backup file. Nothing new is sent.
         </p>
       </section>
 
