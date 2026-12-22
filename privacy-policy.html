@@ -595,8 +595,8 @@
           extension can find its own records and avoid repeating work.
         </p>
         <p>
-          <strong>Undo steps.</strong> The dashboard's Undo steps are what an Undo or a Redo would put back: cards, lists, the
-          settings you change, and which lists you hide from friends with each list's random key. So a card you deleted, with its notes, stays in them until its step goes. They are kept
+          <strong>Undo steps.</strong> The dashboard's Undo steps are what an Undo or a Redo would put back: cards, lists
+          and their settings, the settings a restored backup changed, and which lists you hide from friends with each list's random key. So a card you deleted, with its notes, stays in them until its step goes. They are kept
           on your computer, in the extension's own IndexedDB database (<code>tcgpartner-undo</code>), so Undo
           still works after a reload, after Chrome closes, and after an update. The extension keeps the newest 50 steps,
           each for up to 30 days, and removes the oldest sooner when they pass 200 MB together. The names and times of
@@ -1195,6 +1195,9 @@
         </p>
         <p>
           0.8.0, 22 December 2026 (UTC), shared pages: a shared list's page is now put together in the viewer's browser. The service sends the list, and the page's one script shows its cards, totals, date, and QR code. The service no longer uses a time zone estimated from the viewer's network address, so Share links and International users no longer mention it. Nothing new is sent or stored.
+        </p>
+        <p>
+          0.8.0, 22 December 2026 (UTC), Undo wording: Undo steps hold a list's own settings and the settings a restored backup changed, not every setting you change. Nothing new is stored or sent.
         </p>
       </section>
 
