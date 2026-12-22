@@ -156,9 +156,8 @@
         </p>
         <p>
           <strong>Importing a list file.</strong> Import also reads a .csv, .tsv, .xlsx or .xls (Excel),
-          .ods (OpenDocument), or .txt list and MTGO (.dek), Cockatrice (.cod), or Yu-Gi-Oh! (.ydk) deck files: a
-          TCGPartner (or, from before the rename, TCGCompanion) price list or price sheet, a TCGplayer app collection or Seller Portal export, a
-          ManaBox, Collectr, Moxfield, or Deckbox CSV, a spreadsheet, a deck file, or a plain
+          .ods (OpenDocument), or .txt list and .dek, .cod, or .ydk deck files: a TCGPartner (or, from before the rename, TCGCompanion) price list or price sheet, a TCGplayer app collection or Seller Portal export, a
+          CSV exported from another collection app, a spreadsheet, a deck file, or a plain
           card list. You can pick the file or drop it on the import panel. The file is read
           in your browser (an Excel or OpenDocument file is unpacked there too, with no library
           and no upload; a .ydk file names cards only by passcode, and their names come from a
@@ -174,9 +173,9 @@
           imported price (<code>importedPrice</code>: the price, and the file's own date only when
           the file states one). It is shown and exported labeled &ldquo;Imported price&rdquo;, never
           as TCGplayer's market price, and it is used only while the card has no TCGplayer price or
-          estimate. A Collectr export's market price is kept as Collectr's value
-          (<code>appValue</code>: the app's name, the price, the export's date, and the grade of a graded card).
-          It is shown as Collectr's value, is never used as a price or in a total, and is not in the price
+          estimate. The market price in another collection app's export is kept as the value in your file
+          (<code>appValue</code>: which app, the price, the export's date, and the grade of a graded card).
+          It is shown as Value in your file, is never used as a price or in a total, and is not in the price
           lists, share links, or what friends see. A graded card's value is kept but not shown. The price you
           paid, when the file says it, is kept with the card (<code>paid</code>: the price for each copy, and for
           how many copies). Only you see it: it is not in the price lists, share links, or what friends see. It is
@@ -568,7 +567,7 @@
           <li>Organisation: list membership, whether you marked it as a card you
             <strong>collected</strong>, how many copies you own (overall, and per list where they differ), the lists you chose Buy it anyway for (<code>buyLists</code>), a price cap if an
             older version stored one (no longer shown or used since 0.6.0, kept as it was), when it was saved, and where from (product page or listing page, which
-            list you chose, and the price at that moment), and a price read from an imported file (<code>importedPrice</code>, with the file's date when the file states one) or a Collectr export's own market price (<code>appValue</code>: the app's name, the price, the export's date, and the grade of a graded card), its grade (<code>grade</code>), and the price you paid, from a file or typed by you (<code>paid</code>).</li>
+            list you chose, and the price at that moment), and a price read from an imported file (<code>importedPrice</code>, with the file's date when the file states one) or the market price in another collection app's export (<code>appValue</code>: which app, the price, the export's date, and the grade of a graded card), its grade (<code>grade</code>), and the price you paid, from a file or typed by you (<code>paid</code>).</li>
         </ul>
         <p>
           Also stored: your list names, whether each list is a deck or a collection,
@@ -1183,7 +1182,7 @@
           0.8.0, 22 December 2026 (UTC), Undo: the dashboard's Undo steps are now kept on your computer after Chrome closes, for up to 30 days, in the extension's own database (<code>tcgpartner-undo</code>). Before, they were kept only until Chrome closed. Cards you deleted stay in those steps until the steps go. They are never sent and are not in backups, and Erase everything deletes them.
         </p>
         <p>
-          0.8.0, 22 December 2026 (UTC), larger imports: an import can now hold up to 50,000 cards. The market price in a Collectr export is now kept as Collectr's value with the export's date (<code>appValue</code>), not as a seller's price. Imports made before this keep the price as it was saved then. A backup now keeps every saved price until it would be over 50 MB, not 25 MB. For a collection with more than 11,250 different cards, Daily prices asks the price service more slowly, and first for the cards that have no price yet.
+          0.8.0, 22 December 2026 (UTC), larger imports: an import can now hold up to 50,000 cards. The market price in another collection app's export is now kept as the value in your file, with the export's date (<code>appValue</code>), not as a seller's price. Imports made before this keep the price as it was saved then. A backup now keeps every saved price until it would be over 50 MB, not 25 MB. For a collection with more than 11,250 different cards, Daily prices asks the price service more slowly, and first for the cards that have no price yet.
         </p>
         <p>
           0.8.0, 22 December 2026 (UTC), card pictures: Card pictures now says that the Tiles view asks TCGplayer's image server for each picture twice, and that the second request carries the extension's own ID. The extension already did this, and this policy left it out. Sealed product pictures now says that every outline is found by the built-in model on your computer, because the ones that shipped with the extension were removed. Share links says that a shared page asks for each picture once, without the ID. Nothing new is sent or stored.
@@ -1213,7 +1212,7 @@
           0.8.0, 22 December 2026 (UTC), Buy it anyway: when you have another copy of a card, a deck or collection leaves the card off its Buy list. If you click Buy it anyway, that choice is kept with the card on your computer. Nothing new is sent.
         </p>
         <p>
-          0.8.0, 22 December 2026 (UTC), price paid and graded cards: the price you paid for a card is now kept with it (<code>paid</code>: the price for each copy, and for how many copies), when an imported file says it or you type it. A graded card's grade is now kept with the card as well as in its note (<code>grade</code>), so graded and ungraded copies stay apart. The grade and the price paid are not in share links or in what friends see. A list you export names the grade and leaves out what you paid. Your backup file has both. A graded card shows no price, and its Collectr value is kept but not shown. Before, this policy said cost columns are not read. Nothing new is sent.
+          0.8.0, 22 December 2026 (UTC), price paid and graded cards: the price you paid for a card is now kept with it (<code>paid</code>: the price for each copy, and for how many copies), when an imported file says it or you type it. A graded card's grade is now kept with the card as well as in its note (<code>grade</code>), so graded and ungraded copies stay apart. The grade and the price paid are not in share links or in what friends see. A list you export names the grade and leaves out what you paid. Your backup file has both. A graded card shows no price, and the value in your file is kept but not shown. Before, this policy said cost columns are not read. Nothing new is sent.
         </p>
         <p>
           0.8.0, 22 December 2026 (UTC), shared pages update by themselves: until now a shared list's page changed only when you updated it yourself. Now, while a list has a link, the extension sends what changed on it about one to 5 minutes later, and checks a selling list's prices every 6 hours, so the page stays right without a click. Only lists you created a link for are sent, an update never makes a link last longer, and Stop sharing deletes the page at once. If you already had a shared page, the dashboard tells you this before its first update. A list of more than 400 cards is sent and kept in parts, so an update sends only the parts that changed. The extension also keeps the kind of each shared list, a hash of what it last sent, and whether a change is still waiting (<code>meta_shared_lists</code>). Network activity, Share links, What is stored locally, International users, the <code>alarms</code> permission, and What runs on its own say so.
@@ -1253,6 +1252,9 @@
         </p>
         <p>
           0.8.0, 22 December 2026 (UTC), imported notes and price paid: Importing a list file now says that a card's note also keeps a condition word or language from your file that the extension doesn't use, and a mark such as signed or proxy. It also says that the import page asks which price paid to keep when a card already has another one. Notes are not in share links or in what friends see. Nothing new is sent.
+        </p>
+        <p>
+          0.8.0, 22 December 2026 (UTC), names of other apps: this policy no longer names the other collection apps whose export files Import reads. Import reads the same files as before. Nothing new is sent or stored.
         </p>
       </section>
 
