@@ -533,7 +533,7 @@
           When you publish a list (<em>Share links</em>), the share service receives and keeps the
           cards that list shows, as described above, until you stop sharing it or its link expires.
           When you sign in to Friends, the share service keeps your account (a one-way hash of your Google account number, your display name, your friends and blocks, and the lists you don't hide) until you delete it or don't sign in for 12 months, as described under <em>Friends</em>.
-          The developer does not sell, rent, or share any of it, and Cloudflare runs the services as their host. What <strong>third parties</strong> receive, and why, is under <em>Limited Use</em>. Typed text reaches an outside site in two ways, each only when you choose it: a <em>Search Google</em> search (described above), which your browser sends to Google like any search you type yourself, and <em>Use Gmail</em> in Contact us, which opens Gmail's compose page with your message (see Contact). Signing in to Friends uses Google's sign-in page, so Google knows that your Google account signed in to TCGPartner (see <em>Friends</em>).
+          The developer does not sell, rent, or share any of it, and Cloudflare runs the services as their host. What <strong>third parties</strong> receive, and why, is under <em>Limited Use</em>. Typed text reaches an outside site in three ways, each only when you choose it: a <em>Search Google</em> search (described above), which your browser sends to Google like any search you type yourself, a TCGplayer search opened from the dashboard, which sends the card's name, set, and number to TCGplayer's website, and <em>Use Gmail</em> in Contact us, which opens Gmail's compose page with your message (see Contact). Signing in to Friends uses Google's sign-in page, so Google knows that your Google account signed in to TCGPartner (see <em>Friends</em>).
         </p>
         <p>
           Everything described in the next section is stored by the extension
@@ -677,7 +677,7 @@
         </p>
         <p>
           What the extension handles is never sold, and it goes to others only to provide that purpose.
-          TCGplayer's image server receives a card's product number, your IP address, your browser's standard headers, and, with some of the requests, the extension's ID, to show the card's picture (see Card pictures).
+          TCGplayer's image server receives a card's product number, your IP address, your browser's standard headers, and, with some of the requests, the extension's ID, to show the card's picture (see Card pictures). TCGplayer's website receives a card's name, with its set and number when it has them, when you open a TCGplayer search from the dashboard, and it sees any card page you open, like any link you click.
           Cloudflare, Inc. hosts the price service and the share service, acting only as the developer's service provider.
           Google receives your sign-in when you sign in to Friends, a message you send with Contact us (Use Gmail opens it in Gmail, and the support inbox is a Gmail one), and the search when you press Search Google.
           Anyone with its link can see a list you publish, and the friends you invite can see what Friends shares with them (see Friends).
@@ -1209,6 +1209,9 @@
         </p>
         <p>
           0.8.0, 22 December 2026 (UTC), button name: this policy now calls the Google search button by the name the dashboard shows, Search Google. It was called Try Google. Nothing new is sent or stored.
+        </p>
+        <p>
+          0.8.0, 22 December 2026 (UTC), TCGplayer searches: this policy now also says that TCGplayer's website receives a card's name, set, and number when you open a TCGplayer search from the dashboard. What the developer collects, on the web page, now points to Limited Use for who receives what. Nothing new is sent or stored.
         </p>
       </section>
 
