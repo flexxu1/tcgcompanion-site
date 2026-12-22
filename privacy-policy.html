@@ -584,7 +584,7 @@
           so that this page names everything it stores: the
           storage key it filed each card under and which identifier that key
           came from; a version marker on each card recording which release read
-          its page; the date of your last backup export and of your first file or
+          its page; the date of your last backup, whether it was a file you saved or one you restored, and the date of your first file or
           photo import, so it can remind you when a backup is due; whether the message after your first saved card has been shown (<code>meta_first_save_told</code>); a one-time repair report noting when the startup
           consistency pass last ran and which of your own card records it
           corrected; per-list target values written by versions before budgets
@@ -638,7 +638,7 @@
           holds only which lists you hide from friends and each list's key, so a restore keeps a hidden list hidden and your friends see the same lists as before; the rest is not in backups. Erasing everything in Settings deletes all of it. Signing out ends the sign-in and keeps your name and choices so you can sign in again; Delete my account forgets them too.
         </p>
         <p>
-          The extension does not store your name, email address, postal address, phone number, payment details, or TCGplayer account credentials. It asks for none of them, except the email address in Contact us, which goes into the message you send, and, if you sign in to Friends, the display name you choose for your friends to see.
+          The extension does not store your name, email address, postal address, phone number, payment details, or TCGplayer account credentials. It asks for none of them. If you sign in to Friends, it asks for a display name for your friends to see.
         </p>
       </section>
 
@@ -772,9 +772,9 @@
           to recover data you delete.
         </p>
         <p>
-          Export writes a JSON backup to a location you choose; import reads a file you
-          choose and merges it without deleting existing records. Into a profile that already has
-          cards it also offers Replace everything, behind its own confirmation: your saved data
+          Back up, on the dashboard and in Settings, saves a JSON file to a location you choose; Restore in Settings, and Import, read a file you
+          choose and merge it without deleting existing records. Into a profile that already has
+          cards they also offer Replace everything, which says what is replaced before you confirm: your saved data
           becomes the backup's, and Undo puts back what was there. When you already have saved
           cards, import keeps your current settings; into a new install it restores the
           backup's settings, and the status line says which. A backup never turns Daily prices or
@@ -1224,6 +1224,9 @@
         </p>
         <p>
           0.8.0, 22 December 2026 (UTC), first steps and Contact us: the Contact us form no longer asks for your email address, because the message comes from your own email. The extension now stores whether it has shown the one message that follows your first saved card on TCGplayer (<code>meta_first_save_told</code>), so it shows it once. Nothing new is sent.
+        </p>
+        <p>
+          0.8.0, 22 December 2026 (UTC), Settings: you can now back up and restore in Settings, and Erase everything offers a backup first. The date of the last backup now comes with whether it was saved or restored (<code>lastExportKind</code>). The section on what is stored locally no longer says that Contact us asks for your email address. The settings for how often a price is saved, how many are kept for a card, the type a new list starts as, and the starting order no longer have rows in Settings. A choice you made there is kept. Nothing new is sent.
         </p>
       </section>
 
