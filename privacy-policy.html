@@ -188,11 +188,10 @@
           <code>TCG Low Price</code> column is the lowest listing on TCGplayer when the file was
           exported. When it has a price, that price is kept with the market price as the card's
           lowest listing from the file (<code>sellerLow</code>: the price, the file's date, and the
-          condition, printing, and language it is for). The card shows it as its lowest listing
-          while the market price from the same file is still the card's market price, and only
+          condition, printing, and language it is for). The card shows it as a second number
+          beside the market price, <em>Lowest listing in your pricing file</em>, while the market price from the same file is still the card's market price, and only
           when it is close to that price. A later export that matches the card replaces it, or
-          deletes it when that file gives no low price. On a selling list's shared page it can be
-          the card's price, sent as a lowest listing. It never replaces a price
+          deletes it when that file gives no low price. It is not sent with a shared page. It never replaces a price
           read on TCGplayer after that day. A Seller Portal export or pasted price text with no
           known date keeps its prices as imported prices with no date. Importing such a file
           updates the prices of cards you already saved that it matches. A card whose market price
@@ -355,9 +354,9 @@
             same with daily prices off; it is not in backups, and erasing everything in Settings deletes it. Your
             settings for the feature are stored with your other settings: whether you turned it off, whether the line about the update is still to be shown or has been closed
             (version 0.7.0 also stored when you accepted its disclosure; 0.8.0 keeps from it only that you turned the feature off again, as off, and drops the rest), and your own estimate percentages if you set any.</li>
-          <li><strong>What the prices are</strong>: TCGplayer market prices, compiled once a day
-            by TCGPartner's price service from public price data, shown as <em>TCGplayer
-            price</em>. This product uses TCGplayer data but is not endorsed or certified by
+          <li><strong>What the prices are</strong>: TCGplayer's market price and lowest sale of the last 3 months for
+            each condition and printing, compiled once a day by TCGPartner's price service from public
+            price data, shown as <em>Market price</em> and <em>Lowest sale, 3 months</em>. This product uses TCGplayer data but is not endorsed or certified by
             TCGplayer. Where TCGplayer has no market price for a card's own condition, TCGPartner can
             show an <strong>Estimate</strong> (the Near Mint price times a percentage you can
             change), always labelled (a total that includes one is shown with &ldquo;&asymp;&rdquo;), and marked as an estimate in
@@ -390,8 +389,8 @@
           <li><strong>What is sent</strong>: only what the list shows. For each card: its TCGplayer
             product number, name, set, condition, printing, language (when it is not English), number of
             copies, and whether it is a sealed product. For a selling list, each card's price goes too:
-            the price, which price it is (the lowest listing, TCGplayer's market price, an estimate, or
-            an imported price), the day it is from (for an imported price, the file's date when the
+            the price, which price it is (the lowest listing, the last sale, TCGplayer's market price, an estimate, or
+            an imported price), TCGplayer's market price beside a lowest listing or a last sale, the day it is from (for an imported price, the file's date when the
             file states one), and the asking price, with the list's asking percentage. Also the list's kind, the page title (it starts
             as the list's name, and you can change or clear it before you publish), the expiry you
             picked, and a format number. Update page and Stop sharing also send the delete key. Your
@@ -546,7 +545,7 @@
             timestamp, the activity that produced it, and that same condition/printing/language;
             since 29 November 2026, the lowest listing and market price a TCGplayer page you opened
             showed for each condition on it, with when it was read (<code>variantReads</code>: prices
-            and times only, at most 12 per card, no seller names); since 20 December 2026, the
+            and times only, at most 12 per card, no seller names); since 22 December 2026, the most recent sale there when the page lists no copy; since 20 December 2026, the
             lowest listing a Seller Portal export gave the card, with the export's date
             (<code>sellerLow</code>);
             the condition, printing, and language the market price was read at; when a page you
@@ -698,7 +697,7 @@
           from a page you were looking at: nothing else runs on a schedule, nothing opens or
           reloads a page, and nothing is fetched from TCGplayer. A shared list's page changes only when you press Update page. With Daily prices off, a price in
           TCGPartner is only as fresh as your last visit to that card’s page. Every price says what
-          it is (<em>TCGplayer price</em>, <em>Lowest listing</em>, or <em>Estimate</em>) and how
+          it is (<em>Market price</em>, <em>Lowest listing</em>, <em>Last sale</em>, or <em>Estimate</em>) and how
           old it is once it is more than 3 days old.
         </p>
         <p>
@@ -1155,6 +1154,9 @@
         </p>
         <p>
           0.8.0, 22 December 2026 (UTC), Friends timing: cards you add or change soon after a send now go to the share service together, up to 15 minutes after that send, instead of after every change. Anything you remove, delete, or hide is still sent within about half a minute. Network activity, When it sends, Site access, and What runs on its own say so. Nothing new is sent or stored.
+        </p>
+        <p>
+          0.8.0, 22 December 2026 (UTC), which price a card shows: a card's price is the one on the TCGplayer page you opened in the last 24 hours (its lowest listing, or its most recent sale when the page lists no copy in that condition and printing), and TCGplayer's market price at any other time. So the most recent sale on a page you open is now kept with that card (<code>variantReads</code>), like the lowest listing already was. The lowest sale of the last 3 months, from Daily prices, shows as a second number. From 20 to 22 December 2026 it was labeled a lowest listing by mistake. A selling list's shared page can now say that a price is a last sale, and it shows TCGplayer's market price beside a lowest listing or a last sale, so when you publish the list or update its page, that kind and that market price are sent too. Share links, Daily prices, What is stored locally, and What runs on its own say so. Nothing else new is sent or stored.
         </p>
       </section>
 
