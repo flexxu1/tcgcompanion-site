@@ -583,7 +583,7 @@
           photo import, so it can remind you when a backup is due; whether the message after your first saved card has been shown (<code>meta_first_save_told</code>); a one-time repair report noting when the startup
           consistency pass last ran and which of your own card records it
           corrected; per-list target values written by versions before budgets
-          existed, kept read-only; your place in each Buy list (<code>meta_buy_runs</code>: the cards in it, their TCGplayer page addresses, which ones you opened, and the one you were at), kept for up to 30 days, until you start over, or until you reach the end, and never in backups; and, for the current browser session only,
+          existed, kept read-only; your place in each Buy list (<code>meta_buy_runs</code>: the cards in it, their TCGplayer page addresses, which ones you opened, and the one you were at), kept for up to 30 days, until you start over, or until you go back from its last card with every card opened, and never in backups; and, for the current browser session only,
           the id of the dashboard tab so it can be brought to the front rather
           than opened twice, the id of the buy list's tab so <em>Open next</em> opens the next card in that same tab, the one pending imported-card choice
           described above (that card's storage key, the name you typed, and the time), a price check you started, described above, and which list each TCGplayer tab opened from a Buy list is for (<code>meta_buy_tabs</code>) (emptied by erasing everything in Settings; all live in session storage and are gone when the browser
@@ -756,8 +756,8 @@
           every list it can reach first (see <em>Share links</em>). Delete my account in the Friends dialog deletes your Friends account and everything that names it from the share service (Sign out keeps it, so you can sign in again); Erase everything does the same first when it can reach the service, and an account with no sign-in for 12 months is deleted (see <em>Friends</em>).
         </p>
         <p>
-          Retention is yours to set: price-history samples are bounded and pruned
-          according to the retention setting on the Settings page. The developer retains nothing that names you, apart from a Contact us message you send (see Contact): with Daily prices and Card names off, no list shared, and not signed in to Friends, nothing is sent to the developer but a Contact us message you choose to send; Card names keep nothing beyond
+          The extension keeps up to 180 saved prices for a card and removes the oldest
+          first. If you set your own number in an earlier version, it is kept, and you can still change it in Settings. The developer retains nothing that names you, apart from a Contact us message you send (see Contact): with Daily prices and Card names off, no list shared, and not signed in to Friends, nothing is sent to the developer but a Contact us message you choose to send; Card names keep nothing beyond
           the minute-long rate limit (above); with Daily prices on the price service
           keeps only the daily lookup count under a one-way hash of the IP address, deleted the
           next day (described above); and the share service keeps a list you publish, with its page
@@ -1222,13 +1222,16 @@
           0.8.0, 22 December 2026 (UTC), first steps and Contact us: the Contact us form no longer asks for your email address, because the message comes from your own email. The extension now stores whether it has shown the one message that follows your first saved card on TCGplayer (<code>meta_first_save_told</code>), so it shows it once. Nothing new is sent.
         </p>
         <p>
-          0.8.0, 22 December 2026 (UTC), Settings: you can now back up and restore in Settings, and Erase everything offers a backup first. The date of the last backup now comes with whether it was saved or restored (<code>lastExportKind</code>). The section on what is stored locally no longer says that Contact us asks for your email address. The settings for how often a price is saved, how many are kept for a card, the type a new list starts as, and the starting order no longer have rows in Settings. A choice you made there is kept. Nothing new is sent.
+          0.8.0, 22 December 2026 (UTC), Settings: you can now back up and restore in Settings, and Erase everything offers a backup first. The date of the last backup now comes with whether it was saved or restored (<code>lastExportKind</code>). The section on what is stored locally no longer says that Contact us asks for your email address. The settings for how often a price is saved and how many are kept for a card show in Settings only if you changed one of them before. The type a new list starts as and the starting order no longer have rows there. A choice you made is kept. Nothing new is sent.
         </p>
         <p>
           0.8.0, 22 December 2026 (UTC), Next card bar: when you open a card from a Buy list, a bar on its TCGplayer page says how many to buy and has a link to the next card. Your place in each Buy list is now kept on your computer for up to 30 days, not only until the dashboard tab closes. The bar doesn't read your cart, and nothing new is sent.
         </p>
         <p>
           0.8.0, 22 December 2026 (UTC), price lists and graded cards: both price list files now say a graded card's grade, so it doesn't read like an ungraded one. Nothing new is stored or sent.
+        </p>
+        <p>
+          0.8.0, 22 December 2026 (UTC), when a Buy list place goes: this policy now says that closing the Next card bar keeps your place, and that going back from the last card, with every card opened, removes it. Nothing new is stored or sent.
         </p>
       </section>
 
