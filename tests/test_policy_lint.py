@@ -79,11 +79,11 @@ class Phrases(Case):
         self.passes(self.lint(fixed, "--only", "phrases"))
 
     def test_rc_91354db961_title_you_typed(self):
-        planted = self.inject("Share links (off until you publish a list)", "The page title is the title you typed.")
+        planted = self.inject("Share links (off until you create a link)", "The page title is the title you typed.")
         self.fails(self.lint(planted, "--only", "phrases"), r"stale phrase 'title-you-typed'")
 
     def test_seven_day_columns(self):
-        planted = self.inject("Share links (off until you publish a list)", "Exported lists keep the 7d % column.")
+        planted = self.inject("Share links (off until you create a link)", "Exported lists keep the 7d % column.")
         self.fails(self.lint(planted, "--only", "phrases"), r"stale phrase 'seven-day-columns'")
 
     def test_only_to_show_matches(self):
