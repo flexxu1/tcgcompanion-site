@@ -266,25 +266,36 @@
           your own browser session. The extension never fetches TCGplayer pages by itself.
         </p>
         <p>
-          <strong>Card pictures.</strong> When the dashboard shows a card's picture, your
-          browser loads that image from the address stored with the card, on TCGplayer's own image servers (<code>tcgplayer-cdn.tcgplayer.com</code>). It is the request the site itself makes when you browse.
-          The address holds the card's TCGplayer product number, so that server sees which pictures
-          were shown, with your IP address and your browser's standard headers. The
-          printings offered after reading a photo, or for a pasted or imported card named without
-          its set (a name with several printings is asked: &ldquo;Which printing is this?&rdquo;), load
-          their pictures like this too, from the
-          product id in the built-in catalog, as soon as the choices are shown, as on any TCGplayer page. A Friends profile picture loads from there too: its address is built from the product number the person chose (yours, or a friend's as the share service sends it), and the crop is applied in your browser. Nothing but the image address is sent. That is
-          the only host ever loaded from;
-          a backup naming any other host renders &ldquo;No image&rdquo; instead.
+          <strong>Card pictures.</strong> When the dashboard shows a card's picture, your browser loads it from TCGplayer's
+          image server (<code>tcgplayer-cdn.tcgplayer.com</code>). In the Tiles view, it asks for each picture twice. The
+          first request shows the picture. The second lets the extension read the picture on your computer, to
+          trim a card's light edge or to cut a sealed product out of its backdrop. For a sealed product, the
+          second request is for a larger copy.
         </p>
         <p>
-          <strong>Sealed product pictures.</strong> A box, pack, or tin is cut out of its
-          picture's backdrop on your computer: by an outline shipped with the extension for that
-          product, or else by a small built-in model (TensorFlow.js, loaded from the extension's
-          own files) run on the picture the dashboard already shows. Nothing is sent for this. So
-          the model runs only once per picture, the outline it finds (a few hundred bytes of
-          shape, no pixels) is kept in the extension's own IndexedDB database
-          (<code>tcgpartner-sealed-outlines</code>) under that picture's address. It is not in
+          Both requests carry the card's TCGplayer product number (it is part of the picture's address), your
+          IP address, and your browser's standard headers. Chrome also adds the extension's own ID to the second
+          request, as its origin. TCGplayer's server can see which pictures you looked at and when, and the ID
+          tells it that you use TCGPartner.
+        </p>
+        <p>
+          In other places, a picture is asked for once: the Rows view, the buy list, the printings offered after
+          reading a photo or for a pasted or imported card named without its set (&ldquo;Which printing is this?&rdquo;), and
+          Friends. There, the second request, with the extension's ID, is made only for a picture shaped like
+          TCGplayer's &ldquo;Image Coming Soon&rdquo; one and, outside the Rows view, for a sealed product. The address of a
+          printing's picture is built from the product number in the built-in catalog. The address of a Friends
+          profile picture is built from the product number the person chose, and the crop is applied in your browser.
+        </p>
+        <p>
+          The extension loads pictures from no other server. A backup that names another one shows &ldquo;No image&rdquo;
+          instead.
+        </p>
+        <p>
+          <strong>Sealed product pictures.</strong> A box, pack, or tin is cut out of its picture's backdrop on your computer
+          by a small built-in model (TensorFlow.js, loaded from the extension's own files). The model reads the
+          larger copy described under Card pictures. The result is not sent anywhere. So the model runs only once
+          per picture, the outline it finds (a few hundred bytes of shape, no pixels) is kept in the extension's
+          own IndexedDB database (<code>tcgpartner-sealed-outlines</code>) under that picture's address. It is not in
           backups, and Erase everything in Settings deletes it.
         </p>
       </section>
@@ -405,8 +416,8 @@
             (<code>meta_shared_lists</code>, below), is never shown, and is the only way to update or
             delete the page. The page asks search engines not to index it, sends no referrer, runs only
             one short script, which shows the page's date in the viewer's own time zone and contacts no
-            server, and loads card pictures from TCGplayer's image server
-            (<code>tcgplayer-cdn.tcgplayer.com</code>), as the extension does. Before that script
+            server, and loads each card picture once from TCGplayer's image server
+            (<code>tcgplayer-cdn.tcgplayer.com</code>), without the extension's ID. Before that script
             runs, the service writes the date in the time zone Cloudflare estimates from the viewer's
             network address; the estimate is used for that one page and is not stored. Anyone you
             give the link to, and anyone they pass it on to, can open the page.</li>
@@ -1157,6 +1168,9 @@
         </p>
         <p>
           0.8.0, 22 December 2026 (UTC), which price a card shows: a card's price is the one on the TCGplayer page you opened in the last 24 hours (its lowest listing, or its most recent sale when the page lists no copy in that condition and printing), and TCGplayer's market price at any other time (an estimate when there is no market price for its condition). So the most recent sale on a page you open is now kept with that card (<code>variantReads</code>), like the lowest listing already was. The lowest sale of the last 3 months, from Daily prices, shows as a second number. From 20 to 22 December 2026 it was labeled a lowest listing by mistake. A selling list's shared page can now say that a price is a last sale, and it shows TCGplayer's market price beside a lowest listing or a last sale, so when you publish the list or update its page, that kind and that market price are sent too. The lowest listing from a pricing file (<code>sellerLow</code>) is now a second number too, and it is no longer sent with a shared page. Share links, Daily prices, What is stored locally, and What runs on its own say so. Nothing else new is sent or stored.
+        </p>
+        <p>
+          0.8.0, 22 December 2026 (UTC), card pictures: Card pictures now says that the Tiles view asks TCGplayer's image server for each picture twice, and that the second request carries the extension's own ID. The extension already did this, and this policy left it out. Sealed product pictures now says that every outline is found by the built-in model on your computer, because the ones that shipped with the extension were removed. Share links says that a shared page asks for each picture once, without the ID. Nothing new is sent or stored.
         </p>
       </section>
 
