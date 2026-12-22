@@ -694,7 +694,7 @@
         </p>
         <h2>What runs on its own</h2>
         <p>
-          The daily price update is the one thing that runs on a timer; it asks TCGPartner's price service, never a TCGplayer page. While you are signed in to Friends, a change to one of your lists is also sent to TCGPartner's share service half a minute later, and, when a send fails, again about half an hour later, or after midnight UTC when a daily limit was reached, so your friends see it (see Friends); signed out, nothing is. Apart from it, every price the extension holds was read
+          Two things run on a timer: the daily price update and, while you are signed in to Friends, sending your changed lists. The daily price update asks TCGPartner's price service, never a TCGplayer page. While you are signed in to Friends, a change to one of your lists is also sent to TCGPartner's share service half a minute later, and, when a send fails, again about half an hour later, or after midnight UTC when a daily limit was reached, so your friends see it (see Friends); signed out, nothing is. Apart from the daily price update, every price the extension holds was read
           from a page you were looking at: nothing else runs on a schedule, nothing opens or
           reloads a page, and nothing is fetched from TCGplayer. A shared list's page changes only when you press Update page. With Daily prices off, a price in
           TCGPartner is only as fresh as your last visit to that card’s page. Every price says what
@@ -741,7 +741,7 @@
           the minute-long rate limit (above); with Daily prices on the price service
           keeps only the daily lookup count under a one-way hash of the IP address, deleted the
           next day (described above); and the share service keeps a list you publish, with its page
-          title, until you stop sharing it or its link expires (see <em>Share links</em>); and, if you sign in to Friends, your account until you delete it, or 12 months after its last sign-in (see <em>Friends</em>). There is no account to close unless you signed in to Friends, and no deletion request to submit apart from one for a Contact us message you sent (see Contact) or for the Friends account of a child under 13 (see Children). There is also no way for the developer
+          title, until you stop sharing it or its link expires (see <em>Share links</em>); and, if you sign in to Friends, your account until you delete it, or 12 months after its last sign-in, and for a day after you delete it a count of its changes under a one-way hash (see <em>Friends</em>). There is no account to close unless you signed in to Friends, and no deletion request to submit apart from one for a Contact us message you sent (see Contact) or for the Friends account of a child under 13 (see Children). There is also no way for the developer
           to recover data you delete.
         </p>
         <p>
