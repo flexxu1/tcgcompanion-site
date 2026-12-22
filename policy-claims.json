@@ -32,9 +32,9 @@
   },
   {
    "id": "share-page-static",
-   "pattern": "runs only one short script|asks search engines not to index|contacts no server",
+   "pattern": "runs one script\\b|asks search engines not to index|contacts no server",
    "tests": [
-    "tcgplayer-companion:share/api/test/worker.test.mjs::exactly one copy of the date script",
+    "tcgplayer-companion:share/api/test/worker.test.mjs::exactly one copy of the page script",
     "tcgplayer-companion:share/api/test/worker.test.mjs::HTML headers: no-store, noindex, no-referrer, nosniff"
    ]
   },
@@ -57,7 +57,7 @@
   },
   {
    "id": "share-page-static",
-   "pattern": "runs only one short script|asks search engines not to index|contacts no server"
+   "pattern": "runs one script\\b|asks search engines not to index|contacts no server"
   },
   {
    "id": "share-page-view-rate-limit",
