@@ -174,7 +174,10 @@
           imported price (<code>importedPrice</code>: the price, and the file's own date only when
           the file states one). It is shown and exported labeled &ldquo;Imported price&rdquo;, never
           as TCGplayer's market price, and it is used only while the card has no TCGplayer price or
-          estimate. Any other price in the file, such as a seller's listed price, is kept as that
+          estimate. A Collectr export's market price is kept as Collectr's value
+          (<code>appValue</code>: the app's name, the price, the export's date, and the grade of a graded card).
+          It is shown as Collectr's value, is never used as a price or in a total, and is not in the price
+          lists, share links, or what friends see. Any other price in the file, such as a seller's listed price, is kept as that
           list's own price for the card (<code>listedPrices</code>), never in the card's note. A printing the extension does not
           track is added to the card's note, as is a language that
           would otherwise relabel a card you already saved (&ldquo;Language on imported list:
@@ -560,7 +563,7 @@
           <li>Organisation: list membership, whether you marked it as a card you
             <strong>collected</strong>, how many copies you own (overall, and per list where they differ), a price cap if an
             older version stored one (no longer shown or used since 0.6.0, kept as it was), when it was saved, and where from (product page or listing page, which
-            list you chose, and the price at that moment), and a price read from an imported file (<code>importedPrice</code>, with the file's date when the file states one).</li>
+            list you chose, and the price at that moment), and a price read from an imported file (<code>importedPrice</code>, with the file's date when the file states one) or a Collectr export's own market price (<code>appValue</code>: the app's name, the price, the export's date, and the grade of a graded card).</li>
         </ul>
         <p>
           Also stored: your list names, whether each list is a deck or a collection,
@@ -581,9 +584,18 @@
           the id of the dashboard tab so it can be brought to the front rather
           than opened twice, the id of the buy list's tab so <em>Open next</em> opens the next card in that same tab, the one pending imported-card choice
           described above (that card's storage key, the name you typed, and the time), a price check you started, described above, and which cards of a buy list you
-          have opened or skipped, kept in the dashboard tab's own session storage until that tab closes, and the dashboard's Undo steps (the cards and lists an Undo would put back), so Undo still works after a reload (emptied by erasing everything in Settings; all live in session storage and are gone when the browser
+          have opened or skipped, kept in the dashboard tab's own session storage until that tab closes (emptied by erasing everything in Settings; all live in session storage and are gone when the browser
           closes; the pending choice also clears after 30 minutes, the price check after 60). None of it describes you; it exists so the
           extension can find its own records and avoid repeating work.
+        </p>
+        <p>
+          <strong>Undo steps.</strong> The dashboard's Undo steps are the cards and lists an Undo or a Redo
+          would put back, so a card you deleted, with its notes, stays in them until its step goes. They are kept
+          on your computer, in the extension's own IndexedDB database (<code>tcgpartner-undo</code>), so Undo
+          still works after a reload, after Chrome closes, and after an update. The extension keeps the newest 50 steps,
+          each for up to 30 days, and removes the oldest sooner when they pass 200 MB together. The names and times of
+          the steps are also in session storage. They are never sent and are not in backups. Erasing everything in
+          Settings deletes them, and Delete my account in Friends removes your Friends details from them.
         </p>
         <p>
           <strong>Sealed product outlines.</strong> For a sealed product drawn by the built-in
@@ -753,7 +765,7 @@
           backup's settings, and the status line says which. A backup never turns Daily prices or
           Card names on; one made with either of them off turns it off when its settings are
           restored. An exported backup
-          contains everything described above, including your notes and the stored URLs, so treat the file the way you would treat the collection itself. A backup that would be over 25 MB keeps each card's newest saved prices instead of all of them, so Import can restore it, and its status line says so.
+          contains everything described above, including your notes and the stored URLs, so treat the file the way you would treat the collection itself. A backup that would be over 50 MB keeps each card's newest saved prices instead of all of them, so Import can restore it, and its status line says so.
           It does not hold the prices Daily prices downloaded, the downloaded card lists, or the
           dashboard's display preferences (card size, the intro): prices load again from the price
           service when you are online (with Daily prices on), a card list downloads again on the next
@@ -1155,6 +1167,12 @@
         </p>
         <p>
           0.8.0, 22 December 2026 (UTC), Friends timing: cards you add or change soon after a send now go to the share service together, up to 15 minutes after that send, instead of after every change. Anything you remove, delete, or hide is still sent within about half a minute. Network activity, When it sends, Site access, and What runs on its own say so. Nothing new is sent or stored.
+        </p>
+        <p>
+          0.8.0, 22 December 2026 (UTC), Undo: the dashboard's Undo steps are now kept on your computer after Chrome closes, for up to 30 days, in the extension's own database (<code>tcgpartner-undo</code>). Before, they were kept only until Chrome closed. Cards you deleted stay in those steps until the steps go. They are never sent and are not in backups, and Erase everything deletes them.
+        </p>
+        <p>
+          0.8.0, 22 December 2026 (UTC), larger imports: an import can now hold up to 50,000 cards. The market price in a Collectr export is now kept as Collectr's value with the export's date (<code>appValue</code>), not as a seller's price. Imports made before this keep the price as it was saved then. A backup now keeps every saved price until it would be over 50 MB, not 25 MB. For a collection with more than 11,250 different cards, Daily prices asks the price service more slowly, and first for the cards that have no price yet.
         </p>
       </section>
 
