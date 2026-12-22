@@ -80,7 +80,7 @@
         <p>
           The extension makes four kinds of network request of its own: card pictures, Daily
           prices, Card names (the last two to TCGPartner's own price service; Card names are
-          described in their own section below), and Share links and Friends, sent to TCGPartner's own share service only when you publish, update, or stop sharing a list (see <em>Share links</em> below), or, once you sign in to Friends, when you use Friends and half a minute to 15 minutes after one of your lists changes, and, when a send fails, again about half an hour later, or after midnight UTC when a daily limit was reached (each request is listed under <em>Friends</em> below). The first is described under <em>Card pictures</em> below: showing a card's picture (a saved card's, a printing offered after reading a photo or for a pasted or imported card name, or a Friends profile picture) loads that image from TCGplayer's image host, <code>tcgplayer-cdn.tcgplayer.com</code>. The extension sends no request to TCGplayer's web pages or APIs (<code>www.tcgplayer.com</code>); only card pictures come from TCGplayer. (The <em>Try Google</em> link below is not a request by the
+          described in their own section below), and Share links and Friends, sent to TCGPartner's own share service only when you publish, update, or stop sharing a list (see <em>Share links</em> below), or, once you sign in to Friends, when you use Friends and half a minute to 15 minutes after one of your lists changes, and, when a send fails, again about half an hour later, or after midnight UTC when a daily limit was reached (each request is listed under <em>Friends</em> below). The first is described under <em>Card pictures</em> below: showing a card's picture (a saved card's, a printing offered after reading a photo or for a pasted or imported card name, or a Friends profile picture) loads that image from TCGplayer's image host, <code>tcgplayer-cdn.tcgplayer.com</code>. The extension sends no request to TCGplayer's web pages or APIs (<code>www.tcgplayer.com</code>); only card pictures come from TCGplayer. (The <em>Search Google</em> link below is not a request by the
           extension: it is a search your browser opens only when you click it.) The second is the
           daily price update, <em>Daily prices</em> (below): on by default from version 0.8.0 unless
           you turn it off in Settings (in version 0.7.0, off until you turned it on). It never
@@ -126,7 +126,7 @@
           shape on first run.
         </p>
         <p>
-          <strong>&ldquo;Didn't find a match? Try Google.&rdquo;</strong> TCGplayer's search
+          <strong>Search Google.</strong> TCGplayer's search
           needs the name spelled exactly, so an imported card that it misses gets a second
           link, on the dashboard and on a TCGplayer search page opened to resolve that card.
           <strong>Only if you click it</strong>, your browser opens a Google search in a new
@@ -533,14 +533,13 @@
           When you publish a list (<em>Share links</em>), the share service receives and keeps the
           cards that list shows, as described above, until you stop sharing it or its link expires.
           When you sign in to Friends, the share service keeps your account (a one-way hash of your Google account number, your display name, your friends and blocks, and the lists you don't hide) until you delete it or don't sign in for 12 months, as described under <em>Friends</em>.
-          Nothing is sold, rented, or shared, and no information is shared with
-          <strong>third parties</strong>; Cloudflare runs the service as its host. Typed text reaches an outside site in two ways, each only when you choose it: a <em>Try Google</em> search (described above), which your browser sends to Google like any search you type yourself, and <em>Use Gmail</em> in Contact us, which opens Gmail's compose page with your message (see Contact). Signing in to Friends uses Google's sign-in page, so Google knows that your Google account signed in to TCGPartner (see <em>Friends</em>).
+          The developer does not sell, rent, or share any of it, and Cloudflare runs the services as their host. What <strong>third parties</strong> receive, and why, is under <em>Limited Use</em>. Typed text reaches an outside site in two ways, each only when you choose it: a <em>Search Google</em> search (described above), which your browser sends to Google like any search you type yourself, and <em>Use Gmail</em> in Contact us, which opens Gmail's compose page with your message (see Contact). Signing in to Friends uses Google's sign-in page, so Google knows that your Google account signed in to TCGPartner (see <em>Friends</em>).
         </p>
         <p>
           Everything described in the next section is stored by the extension
           <strong>on your own computer</strong>, where only you can reach it. It is
           disclosed here because an extension must explain how it handles data even
-          when that data never leaves the device.
+          when that data is kept on the device.
         </p>
       </section>
 
@@ -677,8 +676,14 @@
           lists to files on your computer, sharing a list you choose as a page you publish, and showing you and the friends you invite which cards match between your shared lists.
         </p>
         <p>
-          The extension never transfers it to third parties, other than to Cloudflare, Inc. acting only
-          as the developer's service provider that hosts the price service and the share service. With Daily prices on (the
+          What the extension handles is never sold, and it goes to others only to provide that purpose.
+          TCGplayer's image server receives a card's product number, your IP address, your browser's standard headers, and, with some of the requests, the extension's ID, to show the card's picture (see Card pictures).
+          Cloudflare, Inc. hosts the price service and the share service, acting only as the developer's service provider.
+          Google receives your sign-in when you sign in to Friends, a message you send with Contact us (Use Gmail opens it in Gmail, and the support inbox is a Gmail one), and the search when you press Search Google.
+          Anyone with its link can see a list you publish, and the friends you invite can see what Friends shares with them (see Friends).
+        </p>
+        <p>
+          With Daily prices on (the
           default), TCGPartner's own price service receives the TCGplayer product numbers of your saved
           cards (and of a card whose TCGPartner menu you open) with your IP address, only to answer with their prices, and keeps neither, apart from a daily lookup
           count under a one-way hash of the IP address, deleted the next day (described above; no account,
@@ -1198,6 +1203,12 @@
         </p>
         <p>
           0.8.0, 22 December 2026 (UTC), Undo wording: Undo steps hold a list's own settings and the settings a restored backup changed, not every setting you change. Nothing new is stored or sent.
+        </p>
+        <p>
+          0.8.0, 22 December 2026 (UTC), who receives data: the Limited Use section now names each company and person that receives something, and why. It said that nothing went to a third party other than Cloudflare, which left out TCGplayer's image server, which shows the card pictures, and Google. Other sections already described both. Nothing new is sent or stored.
+        </p>
+        <p>
+          0.8.0, 22 December 2026 (UTC), button name: this policy now calls the Google search button by the name the dashboard shows, Search Google. It was called Try Google. Nothing new is sent or stored.
         </p>
       </section>
 
