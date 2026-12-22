@@ -80,7 +80,7 @@
         <p>
           The extension makes four kinds of network request of its own: card pictures, Daily
           prices, Card names (the last two to TCGPartner's own price service; Card names are
-          described in their own section below), and Share links and Friends, sent to TCGPartner's own share service only when you publish, update, or stop sharing a list (see <em>Share links</em> below), or, once you sign in to Friends, when you use Friends and half a minute after one of your lists changes (each request is listed under <em>Friends</em> below). The first is described under <em>Card pictures</em> below: showing a card's picture (a saved card's, a printing offered after reading a photo or for a pasted or imported card name, or a Friends profile picture) loads that image from TCGplayer's image host, <code>tcgplayer-cdn.tcgplayer.com</code>. The extension sends no request to TCGplayer's web pages or APIs (<code>www.tcgplayer.com</code>); only card pictures come from TCGplayer. (The <em>Try Google</em> link below is not a request by the
+          described in their own section below), and Share links and Friends, sent to TCGPartner's own share service only when you publish, update, or stop sharing a list (see <em>Share links</em> below), or, once you sign in to Friends, when you use Friends and half a minute after one of your lists changes, and, when a send fails, again about half an hour later, or after midnight UTC when a daily limit was reached (each request is listed under <em>Friends</em> below). The first is described under <em>Card pictures</em> below: showing a card's picture (a saved card's, a printing offered after reading a photo or for a pasted or imported card name, or a Friends profile picture) loads that image from TCGplayer's image host, <code>tcgplayer-cdn.tcgplayer.com</code>. The extension sends no request to TCGplayer's web pages or APIs (<code>www.tcgplayer.com</code>); only card pictures come from TCGplayer. (The <em>Try Google</em> link below is not a request by the
           extension: it is a search your browser opens only when you click it.) The second is the
           daily price update, <em>Daily prices</em> (below): on by default from version 0.8.0 unless
           you turn it off in Settings (in version 0.7.0, off until you turned it on). It never
@@ -641,7 +641,7 @@
         <p>
           Permissions requested: <code>storage</code> and <code>unlimitedStorage</code> for
           your saved cards and lists, kept on this computer. The <code>alarms</code> permission
-          lets the extension run the once-a-day price update and, while you are signed in to Friends, send a changed list to TCGPartner's share service half a minute after the change. It is used for nothing else; with
+          lets the extension run the once-a-day price update and, while you are signed in to Friends, send a changed list to TCGPartner's share service half a minute after the change, and, when a send fails, again about half an hour later, or after midnight UTC when a daily limit was reached. It is used for nothing else; with
           Daily prices off and not signed in to Friends, no alarm is set. (In version 0.7.0 it was an optional permission, asked
           for only when Daily prices were turned on.) The optional <code>identity</code> permission (Friends) lets Chrome open Google's sign-in page; it is asked for when you press Sign in with Google and given back when you sign out. No other host permission is requested: the price service answers the extension's
           requests without one.
@@ -694,7 +694,7 @@
         </p>
         <h2>What runs on its own</h2>
         <p>
-          The daily price update is the one thing that runs on a timer; it asks TCGPartner's price service, never a TCGplayer page. While you are signed in to Friends, a change to one of your lists is also sent to TCGPartner's share service half a minute later, so your friends see it (see Friends); signed out, nothing is. Apart from it, every price the extension holds was read
+          The daily price update is the one thing that runs on a timer; it asks TCGPartner's price service, never a TCGplayer page. While you are signed in to Friends, a change to one of your lists is also sent to TCGPartner's share service half a minute later, and, when a send fails, again about half an hour later, or after midnight UTC when a daily limit was reached, so your friends see it (see Friends); signed out, nothing is. Apart from it, every price the extension holds was read
           from a page you were looking at: nothing else runs on a schedule, nothing opens or
           reloads a page, and nothing is fetched from TCGplayer. A shared list's page changes only when you press Update page. With Daily prices off, a price in
           TCGPartner is only as fresh as your last visit to that card’s page. Every price says what
@@ -861,7 +861,7 @@
           <em>Friends</em>: when you sign in, the share service (same controller, same processor) keeps a one-way hash of your
           Google account number, the display name you chose, your profile picture (a product number and four crop numbers) and pinned lists if you set them, your friends and blocks, the lists you don't hide, the cards used for matching, your activity (unless you turn Share my activity off), and when you last signed in, to show the friends you invite your profile, your lists, what changed in them, and which cards match. The basis is your request: you sign in after the dialog shows every list with its switch, on, and says that friends see each list that's on. Lists are shown by default because showing your lists to the friends you invite is what Friends is for, and the same goes for what changed in them (Share my activity), which you can turn off; nothing is sent before you sign in, and you can hide any list at any time. Before an account is made, the share service checks the Google sign-in token only to tell whether an account exists, on the same basis (you press Sign in with Google), and keeps nothing from it. Each Friends request also carries your IP address, used only for the same
           minute-long rate-limit count under a daily one-way hash, and each sign-in is kept as a one-way hash, deleted within a
-          day after its hour ends. You can withdraw it at any time: hide a list, which deletes it and its activity from the service at the next sync, turn Share my activity off, which deletes your activity at once, or press Delete my account, which deletes all of it, except that the day's count stays until the next day under a one-way hash. Sign out only ends the sign-in in that browser. An account with no sign-in for 12 months is deleted. The service also counts how much each account changes in a day. The basis for that count is the developer's legitimate interest in keeping the service working for everyone, and it is kept as What the service keeps describes.
+          day after its hour ends. You can withdraw it at any time: hide a list, which deletes it and its activity from the service at the next sync, turn Share my activity off, which deletes your activity at once, or press Delete my account, which deletes all of it, except that the day's count stays until the next day under a one-way hash. Sign out only ends the sign-in in that browser. An account with no sign-in for 12 months is deleted. The service also counts how much each account changes in a day. The basis for that count is the developer's legitimate interest in keeping the service working for everyone, and it is kept as What the service keeps describes. You can object at any time by pressing Delete my account, which ends the count (its last number is deleted the next day), or by writing to Support.
           </p>
           <p>
           For readers in California and other US states with consumer privacy
@@ -869,7 +869,7 @@
           not use it for targeted advertising or profiling, and holds no personal information about you beyond a Contact us message you send and, with Daily prices on, the day's lookup count under
           a one-way hash of the IP address, which is deleted the next day, and, for any request to the
           price service, a rate-limit count under such a hash that lasts about a minute, and, for a list you publish, that list and
-          its page title until you stop sharing it or its link expires, and, if you sign in to Friends, your account (display name, profile picture and pinned lists, friends, and the lists you don't hide) until you delete it, or 12 months after its last sign-in, its activity for 30 days, and a count of its changes that day, which stays until the next day under a one-way hash after you delete the account. Nothing is sold or shared, so there
+          its page title until you stop sharing it or its link expires, and, if you sign in to Friends, your account (display name, profile picture and pinned lists, friends, and the lists you don't hide) until you delete it, or 12 months after its last sign-in, its activity for 30 days, and a count of its changes on the last day it changed anything, with that date, which a later day's count replaces and which, after you delete the account, stays until the next day under a one-way hash. Nothing is sold or shared, so there
           is nothing to opt out of; turning Daily prices off stops the price requests, and turning
           Card names off stops the card-list requests.
           </p>
@@ -1149,6 +1149,9 @@
         </p>
         <p>
           0.8.0, 22 December 2026 (UTC), Friends daily limit: for each account the share service now keeps one number and its date, how much the account changed that day, so that one account can't use up the service for everyone. A new day's number replaces it. After Delete my account the number stays until the next day under a one-way hash that changes daily, and then it is deleted. After a very large number of changes in one day, new cards wait until midnight UTC, and hiding and deleting still work. The time of the last sign-in is now updated once a day. A send that fails is tried again later. What the service keeps, When it sends, Delete my account, and the sections on your rights and on children say so. No new detail about your cards is sent or stored.
+        </p>
+        <p>
+          0.8.0, 22 December 2026 (UTC), wording: Network activity, Site access, and What runs on its own now also say when a Friends send that failed is tried again. The section on your rights says how to object to the daily count, and the summary for US states says the count is from the last day the account changed anything. Nothing new is sent or stored.
         </p>
       </section>
 
