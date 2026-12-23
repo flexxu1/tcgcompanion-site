@@ -114,7 +114,7 @@
           such as &ldquo;010/086&rdquo;), and the set code you typed
           (<code>importSetHint</code>), each only when present. A condition and a price typed after a
           card (&ldquo;LP $2.50&rdquo;) are kept as that card's condition and, for the price, as that
-          list's own price for the card (<code>listedPrices</code>), the way a list file's price is. These are identity only: an imported card carries no TCGplayer price until Daily prices or a visit to its TCGplayer page gives it one, like any other unpriced card. Pasted text that TCGPartner exported is read like that file, so its prices are kept as imported prices (<code>importedPrice</code>), as described for list files. Its picture, and the pictures of the printings offered for it, load from TCGplayer's image server (see Card pictures). To tell which imported card
+          list's own price for the card (<code>listedPrices</code>), the way a list file's price is. These are identity only: an imported card carries no TCGplayer price until Daily prices or a visit to its TCGplayer page gives it one, like any other unpriced card. Pasted text that TCGPartner exported is read like that file, so its prices are kept as imported prices (<code>importedPrice</code>), as described for list files. You can also copy the text of your own collection page on another site and paste it into Import. That text is read in your browser. The card names, sets, numbers, conditions, printings, grades, and quantities in it are kept, and its prices and the rest of the page's text are not. TCGPartner never opens or reads that site. An imported card's picture, and the pictures of the printings offered for it, load from TCGplayer's image server (see Card pictures). To tell which imported card
           a product page is, the extension reads that page's own card number (its
           &ldquo;Card Number&rdquo; or &ldquo;#&rdquo; detail) and the game its breadcrumb names
           (such as &ldquo;Magic: The Gathering Cards&rdquo;) while you view or save the card;
@@ -1267,6 +1267,9 @@
         </p>
         <p>
           0.8.0, 23 December 2026 (UTC), what an import keeps: a price paid of $0 is now kept, and the day a file says a card was added is kept as the day the card was saved. Purchase dates, folder names, and tags are not imported, and the import page says so. A file's promo or textless mark is used to pick the version, or kept in the card's note when no version fits. When you close the line that offers cards for review, that choice is kept in your settings (<code>wornReviewClosed</code>). Nothing new is sent.
+        </p>
+        <p>
+          0.8.0, 23 December 2026 (UTC), pasted collection pages: Import now also reads the text of a collection page that you copy yourself on another site and paste. It is read in your browser, and only what the cards need is kept. Moving the same list again compares it with your saved cards on your computer, so no card is added twice. Nothing new is sent.
         </p>
       </section>
 
