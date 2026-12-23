@@ -54,7 +54,7 @@
         <p class="lede">
           TCGPartner is a Chrome extension that keeps your data on your computer. It has no sync or backup of your collection, and no account unless you sign in to Friends, which copies the lists you don't hide to TCGPartner's share service so your friends can see them. Everything it records stays on your machine until you delete it or
           export it yourself. TCGPartner keeps your cards and lists in your browser. To show
-          current prices, it asks TCGPartner's own price service once a day for the prices of the cards you saved, and of a card whose TCGPartner menu you open on TCGplayer. Apart from card pictures, which load from TCGplayer, that is the only thing it sends about your cards, unless you share a list (see <em>Share links</em>) or sign in to Friends (see <em>Friends</em>). This is on by default from version 0.8.0, and you can turn it off in Settings at any time. When you import a list, read a photo of cards, or search for a Friends profile picture from a card
+          current prices, it asks TCGPartner's own price service once a day for the prices of the cards you saved, and of a card whose TCGPartner menu you open on TCGplayer. Card pictures load from the sources named under <em>Card pictures</em>. Apart from those, that is the only thing it sends about your cards, unless you share a list (see <em>Share links</em>) or sign in to Friends (see <em>Friends</em>). This is on by default from version 0.8.0, and you can turn it off in Settings at any time. When you import a list, read a photo of cards, or search for a Friends profile picture from a card
           game whose cards are not built in, it also downloads that game's card list from the same
           service, sending the game's number. A typed sealed product that no card matches (a booster
           box, a bundle) downloads one more list from the same service: the sealed products' list, number 0
@@ -80,7 +80,7 @@
         <p>
           The extension makes four kinds of network request of its own: card pictures, Daily
           prices, Card names (the last two to TCGPartner's own price service; Card names are
-          described in their own section below), and Share links and Friends, sent to TCGPartner's own share service only when you create a link for a list, when a list that has a link changes, or its prices do, and when you change its page or stop sharing it (see <em>Share links</em> below), or, once you sign in to Friends, when you use Friends and half a minute to 15 minutes after one of your lists changes, and, when a send fails, again about half an hour later, or after midnight UTC when a daily limit was reached (each request is listed under <em>Friends</em> below). The first is described under <em>Card pictures</em> below: showing a card's picture (a saved card's, a printing offered after reading a photo or for a pasted or imported card name, or a Friends profile picture) loads that image from TCGplayer's image host, <code>tcgplayer-cdn.tcgplayer.com</code>. The extension sends no request to TCGplayer's web pages or APIs (<code>www.tcgplayer.com</code>); only card pictures come from TCGplayer. (The <em>Search Google</em> link below is not a request by the
+          described in their own section below), and Share links and Friends, sent to TCGPartner's own share service only when you create a link for a list, when a list that has a link changes, or its prices do, and when you change its page or stop sharing it (see <em>Share links</em> below), or, once you sign in to Friends, when you use Friends and half a minute to 15 minutes after one of your lists changes, and, when a send fails, again about half an hour later, or after midnight UTC when a daily limit was reached (each request is listed under <em>Friends</em> below). The first is described under <em>Card pictures</em> below: showing a card's picture (a saved card's, a printing offered after reading a photo or for a pasted or imported card name, or a Friends profile picture) loads that image from Scryfall, TCGdex, Lorcast, or Legend Story Studios. The extension sends no request to TCGplayer, not for pictures either. (The <em>Search Google</em> link below is not a request by the
           extension: it is a search your browser opens only when you click it.) The second is the
           daily price update, <em>Daily prices</em> (below): on by default from version 0.8.0 unless
           you turn it off in Settings (in version 0.7.0, off until you turned it on). It never
@@ -93,7 +93,7 @@
           <code>background/share-transport.js</code>, used only by Share links and Friends and able to make only
           the four requests described under <em>Share links</em> and the requests described under <em>Friends</em>; signing in to Friends also has Chrome open Google's sign-in page, from one line in <code>background/social-service.js</code> (<code>chrome.identity.launchWebAuthFlow</code>); there is no
           <code>XMLHttpRequest</code>, <code>WebSocket</code>,
-          <code>EventSource</code>, or <code>sendBeacon</code> call anywhere in the extension's own code.
+          <code>EventSource</code>, or <code>sendBeacon</code> call anywhere in the extension's own code. One more <code>fetch</code>, in <code>lib/card-pictures.js</code>, reads a file inside the extension (the list of which picture belongs to which card) and contacts no server.
           The one other piece of code that has a file loader is the photo reader's built-in ONNX Runtime
           (see <em>Reading a photo or screenshot</em>), which uses it only to read its own files
           from the extension. The extension's content security policy
@@ -114,7 +114,7 @@
           such as &ldquo;010/086&rdquo;), and the set code you typed
           (<code>importSetHint</code>), each only when present. A condition and a price typed after a
           card (&ldquo;LP $2.50&rdquo;) are kept as that card's condition and, for the price, as that
-          list's own price for the card (<code>listedPrices</code>), the way a list file's price is. These are identity only: an imported card carries no TCGplayer price until Daily prices or a visit to its TCGplayer page gives it one, like any other unpriced card. Pasted text that TCGPartner exported is read like that file, so its prices are kept as imported prices (<code>importedPrice</code>), as described for list files. You can also copy the text of your own collection page on another site and paste it into Import. That text is read in your browser. The card names, sets, numbers, conditions, printings, grades, and quantities in it are kept, and its prices and the rest of the page's text are not. TCGPartner never opens or reads that site. An imported card's picture, and the pictures of the printings offered for it, load from TCGplayer's image server (see Card pictures). To tell which imported card
+          list's own price for the card (<code>listedPrices</code>), the way a list file's price is. These are identity only: an imported card carries no TCGplayer price until Daily prices or a visit to its TCGplayer page gives it one, like any other unpriced card. Pasted text that TCGPartner exported is read like that file, so its prices are kept as imported prices (<code>importedPrice</code>), as described for list files. You can also copy the text of your own collection page on another site and paste it into Import. That text is read in your browser. The card names, sets, numbers, conditions, printings, grades, and quantities in it are kept, and its prices and the rest of the page's text are not. TCGPartner never opens or reads that site. An imported card's picture, and the pictures of the printings offered for it, load as <em>Card pictures</em> says. To tell which imported card
           a product page is, the extension reads that page's own card number (its
           &ldquo;Card Number&rdquo; or &ldquo;#&rdquo; detail) and the game its breadcrumb names
           (such as &ldquo;Magic: The Gathering Cards&rdquo;) while you view or save the card;
@@ -245,9 +245,7 @@
           Flesh and Blood characters, cards, logos, and art are property of Legend Story Studios.
           &copy; Legend Story Studios. When the photo
           does not show which printing a card is, the most likely printings are shown for you to
-          pick from, each with its picture, set, number, and name. Those choice pictures are
-          loaded from TCGplayer's image server (see <em>Card
-          pictures</em>), so that server sees which printings' pictures were shown; the photo
+          pick from, each with its picture, set, number, and name. Those choice pictures are loaded as <em>Card pictures</em> says, so the source sees which printings' pictures were shown; the photo
           itself never leaves your computer, and neither does the text read from it. The picture, and small pictures of any card it could
           not read, are shown to you while you check the result and are then forgotten: they
           are not saved, and only the card lines you add are stored, exactly like typed ones.
@@ -273,37 +271,24 @@
           your own browser session. The extension never fetches TCGplayer pages by itself.
         </p>
         <p>
-          <strong>Card pictures.</strong> When the dashboard shows a card's picture, your browser loads it from TCGplayer's
-          image server (<code>tcgplayer-cdn.tcgplayer.com</code>). In the Tiles view, it asks for each picture twice. The
-          first request shows the picture. The second lets the extension read the picture on your computer, to
-          trim a card's light edge or to cut a sealed product out of its backdrop. For a sealed product, the
-          second request is for a larger copy.
+          <strong>Card pictures.</strong> Card pictures come from four sources that publish them for others to show: Scryfall
+          (<code>cards.scryfall.io</code>) for Magic: The Gathering, TCGdex (<code>assets.tcgdex.net</code>) for Pokemon, Lorcast (<code>cards.lorcast.io</code>) for Disney Lorcana, and
+          Legend Story Studios (<code>legendstory-production-s3-public.s3.amazonaws.com</code>) for Flesh and Blood. No
+          picture comes from TCGplayer.
         </p>
         <p>
-          Both requests carry the card's TCGplayer product number (it is part of the picture's address), your
-          IP address, and your browser's standard headers. Chrome also adds the extension's own ID to the second
-          request, as its origin. TCGplayer's server can see which pictures you looked at and when, and the ID
-          tells it that you use TCGPartner.
+          When the dashboard shows a card of one of these games, your browser loads its picture from that source.
+          This goes for a saved card, a printing offered after reading a photo or for a pasted or imported card
+          named without its set (&ldquo;Which printing is this?&rdquo;), and a card in Friends. The source gets the address
+          of the picture, which names the card, your IP address, and your browser's standard headers, so it can
+          see which pictures were shown and when. The request has no TCGplayer product number, nothing about your
+          lists, and not the extension's ID.
         </p>
         <p>
-          In other places, a picture is asked for once: the Rows view, the buy list, the printings offered after
-          reading a photo or for a pasted or imported card named without its set (&ldquo;Which printing is this?&rdquo;), and
-          Friends. There, the second request, with the extension's ID, is made only for a picture shaped like
-          TCGplayer's &ldquo;Image Coming Soon&rdquo; one and, outside the Rows view, for a sealed product. The address of a
-          printing's picture is built from the product number in the built-in catalog. The address of a Friends
-          profile picture is built from the product number the person chose, and the crop is applied in your browser.
-        </p>
-        <p>
-          The extension loads pictures from no other server. A backup that names another one shows &ldquo;No image&rdquo;
-          instead.
-        </p>
-        <p>
-          <strong>Sealed product pictures.</strong> A box, pack, or tin is cut out of its picture's backdrop on your computer
-          by a small built-in model (TensorFlow.js, loaded from the extension's own files). The model reads the
-          larger copy described under Card pictures. The result is not sent anywhere. So the model runs only once
-          per picture, the outline it finds (a few hundred bytes of shape, no pixels) is kept in the extension's
-          own IndexedDB database (<code>tcgpartner-sealed-outlines</code>) under that picture's address. It is not in
-          backups, and Erase everything in Settings deletes it.
+          Which picture belongs to which card is looked up in a list inside the extension, and nothing is sent for
+          that. A card or sealed product with no picture in the list shows its name in a plain space, and no
+          request is made for it. When the picture shows another version of the card, a line under the card says so.
+          A backup or a friend's list can't make your browser load a picture from anywhere else.
         </p>
       </section>
 
@@ -402,8 +387,7 @@
           <li><strong>Where it goes</strong>: TCGPartner's own share service
             (<code>https://tcgpartner-share.tcgpartner.workers.dev</code>, on Cloudflare Workers, run by
             Cloudflare, Inc.; the copy is kept in Cloudflare's D1 database).</li>
-          <li><strong>What is sent</strong>: only what the list shows. For each card: its TCGplayer
-            product number, name, set, condition (or its grade when it is graded, or Proxy), printing, language (when it is not English), number of
+          <li><strong>What is sent</strong>: only what the list shows. For each card: its TCGplayer product number, a short code for its picture, name, set, condition (or its grade when it is graded, or Proxy), printing, language (when it is not English), number of
             copies, and whether it is a sealed product. For a selling list, each card's price goes too:
             the price, which price it is (the lowest listing, the last sale, TCGplayer's market price, an estimate, or
             an imported price), TCGplayer's market price beside a lowest listing or a last sale, the day the card's price is from (for an imported price, the file's date when the
@@ -419,8 +403,7 @@
             (<code>meta_shared_lists</code>, below), is never shown, and is the only way to update or
             delete the page. The page asks search engines not to index it, sends no referrer, runs one script
             that contacts no server (it shows the list, the page's date in the viewer's own time zone, and
-            the QR code), and loads each card picture once from TCGplayer's image server
-            (<code>tcgplayer-cdn.tcgplayer.com</code>), without the extension's ID. Anyone you give the link to, and anyone they pass it on to, can open the page.</li>
+            the QR code), and loads card pictures from the sources named under <em>Card pictures</em>, which see the viewer's IP address and which pictures were shown. Anyone you give the link to, and anyone they pass it on to, can open the page.</li>
           <li><strong>What the service keeps</strong>: the shared list as sent, a one-way hash of the
             delete key, and when the page was published, last updated, and set to expire. It keeps
             nothing about you or your browser: no account or device, and no IP address apart from the minute-long rate-limit count below, and it writes no
@@ -457,8 +440,8 @@
           <li><strong>Signing in</strong>: Chrome opens Google's sign-in page (<code>accounts.google.com</code>). This uses the optional <code>identity</code> permission, which the dashboard asks for when you press Sign in with Google and gives back when you sign out. TCGPartner asks Google only for a sign-in token that holds your Google account number (scope <code>openid</code>): not your email address, name, or picture. The share service checks the token with Google's public keys and keeps only a one-way hash of the account number made with a secret, so the same Google account finds the same TCGPartner account. Google runs the sign-in page under its own privacy policy, so Google knows that your Google account signed in to TCGPartner, as with any app that offers Sign in with Google, and may list TCGPartner among the apps connected to your Google account.</li>
           <li><strong>Where it goes</strong>: TCGPartner's own share service (<code>https://tcgpartner-share.tcgpartner.workers.dev</code>, the same service and Cloudflare D1 database as Share links).</li>
           <li><strong>Your friends see all your lists unless you hide them</strong>: every list you have (Want and your own lists) is visible to all your friends by default. The Friends dialog says so before you sign in, and each list has a switch there (on means friends can see it), and Share or export has the same switch for a list while you are signed in. A hidden list never leaves your computer, and hiding a list you showed before deletes the server's copy at the next sync. Hiding a pinned list also unpins it. <strong>Share my lists with friends</strong>, the switch above the list switches on the sign-in screen and in Friends under Privacy, turns them all off at once, and it is on until you turn it off. While it is off no list and no matching card is sent, a list you make then is not shared either, friends see no list, match, or card count from you, and you see no matches. Turning it off deletes the server's copy of your lists, their matching cards, their pins, and their activity right away, or at your next sign-in when you are signed out, without recording them as deleted. Each list's own switch is remembered for when you turn it on again. The choice is kept in this browser and in your backup file, and restoring a backup never turns sharing on when the browser or the file had it off. If the server holds lists from another copy of TCGPartner, the dashboard names them and asks before it removes them, because this copy can't show them again. An empty list, or one with more than 5000 cards, is not shown.</li>
-          <li><strong>What is sent</strong>: the display name you choose (3 to 24 letters or numbers; your friends see it) and, for each list you don't hide, the list's name and type, and each card's name, set, TCGplayer product number, condition (or its grade when it is graded, or Proxy), printing, language (when it isn't English), and number of copies: the same fields as a shared page, without prices (see <em>Share links</em>). For trade matching, the same lists' product numbers, conditions, and copies are also sent on their own, without graded cards and proxies. So is one number: how many cards are in the lists friends can see, counting a card that is in two of them once, so that their totals match yours. It is not sent while the service holds lists from another copy of TCGPartner. Notes, prices, dates, and everything else stay on your computer. If you choose a profile picture, the TCGplayer product number of that card or sealed product and the four numbers of the square you chose of its picture are sent (no image is uploaded), and so are the lists you pin (up to 6 of the lists you don't hide) and their order. With the lists go your Share my activity choice and, for a list that appears or goes, whether it is new, emptied, or deleted, so a hidden list makes no activity. Two codes go with them. When you sign in, the extension sends the sign-in token from Google, which the service checks and doesn't keep, and, only when a new account is made, a yes that the age check passed in this browser, never the year. That yes goes with the name, after the year is answered. Signing in to an account that already exists sends no age answer. The service then gives this browser a random session code for 1 hour, and every Friends request carries it so the service knows the request is yours. The extension checks every request against these fields before it is sent (<code>background/share-transport.js</code>), and the service refuses any other field.</li>
-          <li><strong>What your friends see</strong>: your display name, your profile (the month your account was made, how many lists and cards they can see, your pinned lists first, and your profile picture: the square you chose of that product's picture, which their browser loads from TCGplayer like any card picture, or else your initials), the lists you don't hide (read-only, with the fields above, and when each was last updated), what changed in them (see Activity below), and the cards that match: a card on one of your lists that is on a friend's Want list, and a card on your Want list that a friend has, with its product number, condition, and number of copies. In a friend's list, your browser marks the cards you have collected and the cards in your Want list by comparing TCGplayer product numbers. That happens on your computer and nothing about it is sent. No one sees your email address. There are no messages, no search, and no list of users: a friend is added only with an invite, a code you send yourself that works once and expires after 7 days.</li>
+          <li><strong>What is sent</strong>: the display name you choose (3 to 24 letters or numbers; your friends see it) and, for each list you don't hide, the list's name and type, and each card's name, set, TCGplayer product number, condition (or its grade when it is graded, or Proxy), printing, language (when it isn't English), and number of copies: the same fields as a shared page, without prices (see <em>Share links</em>). For trade matching, the same lists' product numbers, conditions, and copies are also sent on their own, without graded cards and proxies. So is one number: how many cards are in the lists friends can see, counting a card that is in two of them once, so that their totals match yours. It is not sent while the service holds lists from another copy of TCGPartner. Notes, prices, dates, and everything else stay on your computer. If you choose a profile picture, the TCGplayer product number of that card or sealed product and the four numbers that say which part of its picture shows (always the whole picture now) are sent (no image is uploaded), and so are the lists you pin (up to 6 of the lists you don't hide) and their order. With the lists go your Share my activity choice and, for a list that appears or goes, whether it is new, emptied, or deleted, so a hidden list makes no activity. Two codes go with them. When you sign in, the extension sends the sign-in token from Google, which the service checks and doesn't keep, and, only when a new account is made, a yes that the age check passed in this browser, never the year. That yes goes with the name, after the year is answered. Signing in to an account that already exists sends no age answer. The service then gives this browser a random session code for 1 hour, and every Friends request carries it so the service knows the request is yours. The extension checks every request against these fields before it is sent (<code>background/share-transport.js</code>), and the service refuses any other field.</li>
+          <li><strong>What your friends see</strong>: your display name, your profile (the month your account was made, how many lists and cards they can see, your pinned lists first, and your profile picture: that card's picture, which their browser loads as <em>Card pictures</em> says, or else your initials), the lists you don't hide (read-only, with the fields above, and when each was last updated), what changed in them (see Activity below), and the cards that match: a card on one of your lists that is on a friend's Want list, and a card on your Want list that a friend has, with its product number, condition, and number of copies. In a friend's list, your browser marks the cards you have collected and the cards in your Want list by comparing TCGplayer product numbers. That happens on your computer and nothing about it is sent. No one sees your email address. There are no messages, no search, and no list of users: a friend is added only with an invite, a code you send yourself that works once and expires after 7 days.</li>
           <li><strong>Activity (Share my activity, on by default)</strong>: when a list your friends can see changes, the share service compares it with the copy it held and records what changed: a list made, renamed, or deleted, and each card added, removed, or changed in copies, condition (or grade, or Proxy), printing, or language, with the same card fields as above (at most 100 cards per list in an hour, then only how many more). Your friends see it in the Friends dialog, one line per person per hour, and can open it to each list and card. A hidden list makes no activity, and hiding a list deletes its activity at the next sync. A friend you remove or block no longer sees your activity. Share my activity is on the sign-in screen and in Friends under Privacy. Turning it off deletes your activity from the share service at once, and nothing is recorded until you turn it on again. Activity is deleted after 30 days, and with your account.</li>
           <li><strong>When it sends</strong>: while you are signed in, when you sign in, open the Friends dialog, hide or show a list, make or use an invite, remove, block, or unblock a friend, open a friend's list, a profile, or your friends' activity, change your profile picture or pinned lists, turn Share my lists with friends or Share my activity on or off, sign out, or delete your account, and half a minute to 15 minutes after a list changes (a card saved, edited, or removed, or a list made, renamed, or deleted). Only the lists that changed are sent again. Anything you remove, delete, or hide is sent within about half a minute. When you only add or change cards soon after a send, they wait and go together, up to 15 minutes after that send, or as soon as you open Friends. When a send fails, the extension tries again in about half an hour, or after midnight UTC when a daily limit was reached. A sign-in lasts 1 hour; when it ends, Chrome renews it with Google without opening a window, if you are still signed in to Google in Chrome. When that fails, nothing more is sent until you open Friends and sign in again.</li>
           <li><strong>The requests</strong>: <code>POST /v1/social/&lt;action&gt;</code>, where the action is signin, state, lists, shown, friend-list, activity, feed, feed-group, profile, profile-set, name, invite, invite-cancel, redeem, remove, block, unblock, signout, or delete. No cookies are sent. Sign-in adds no new action: signin goes first without a name, and goes again with the name and the same Google token only for a new account. The year you were born is never sent. Only the signin that sends the name says that the age check passed; the first signin and its quiet renewal send no age answer. The first send of your lists reads profile for the names and keys of the lists the service holds.</li>
@@ -522,7 +505,7 @@
       <section>
         <h2>What the developer collects</h2>
         <p>
-          With Daily prices and Card names off, no list shared, and not signed in to Friends, the developer collects nothing: it does not receive, transmit, sell, rent, or share any user data, apart from a Contact us message you choose to send. Card pictures still load from TCGplayer's image server (see <em>Card pictures</em>). With <em>Daily prices</em> on (the default from version 0.8.0), TCGPartner's price
+          With Daily prices and Card names off, no list shared, and not signed in to Friends, the developer collects nothing: it does not receive, transmit, sell, rent, or share any user data, apart from a Contact us message you choose to send. Card pictures still load from their sources (see <em>Card pictures</em>). With <em>Daily prices</em> on (the default from version 0.8.0), TCGPartner's price
           service receives the TCGplayer product numbers of your saved cards (and of a card whose
           TCGPartner menu you open) with your IP address,
           uses them only to answer each request, and keeps neither, apart from the daily lookup
@@ -560,8 +543,7 @@
             opened had no listing at the card's condition, printing, and language (which one, and
             when); and, for a card from an imported list, the price that list gave it and the
             list's date for it.</li>
-          <li><strong>URLs</strong>: the TCGplayer product or listing address the card came
-            from, and the card image address. Query strings and fragments are stripped
+          <li><strong>URLs</strong>: the TCGplayer product or listing address the card came from. (Older versions also kept the address of TCGplayer's picture. It is not used any more and goes the next time the card is saved.) Query strings and fragments are stripped
             from the saved-origin URL before storing.</li>
           <li><strong>Your own notes</strong>: free text you type on a card is kept as written.</li>
           <li>Organisation: list membership, whether you marked it as a card you
@@ -599,12 +581,6 @@
           each for up to 30 days, and removes the oldest sooner when they pass 200 MB together. The names and times of
           the steps are also in session storage. They are never sent and are not in backups. Erasing everything in
           Settings deletes them, and Delete my account in Friends removes the hidden lists and list keys from them.
-        </p>
-        <p>
-          <strong>Sealed product outlines.</strong> For a sealed product drawn by the built-in
-          model (see <em>Sealed product pictures</em>), the outline it found (a few hundred bytes of shape, no pixels), keyed by the picture's address, in the extension's own IndexedDB
-          database (<code>tcgpartner-sealed-outlines</code>). Not in backups; erasing everything in
-          Settings deletes it.
         </p>
         <p>
           <strong>Card names.</strong> The card lists downloaded for imports from games whose cards
@@ -672,7 +648,7 @@
         </p>
         <p>
           What the extension handles is never sold, and it goes to others only to provide that purpose.
-          TCGplayer's image server receives a card's product number, your IP address, your browser's standard headers, and, with some of the requests, the extension's ID, to show the card's picture (see Card pictures). TCGplayer's website receives a card's name, with its set and number when it has them, when you open a TCGplayer search from the dashboard, and it sees any card page you open, like any link you click.
+          Scryfall, TCGdex, Lorcast, and Legend Story Studios receive the address of a card's picture, your IP address, and your browser's standard headers, to show the picture (see Card pictures). Legend Story Studios keeps its pictures with Amazon Web Services. TCGplayer's website receives a card's name, with its set and number when it has them, when you open a TCGplayer search from the dashboard, and it sees any card page you open, like any link you click.
           Cloudflare, Inc. hosts the price service and the share service, acting only as the developer's service provider.
           Google receives your sign-in when you sign in to Friends, a message you send with Contact us (Use Gmail opens it in Gmail, and the support inbox is a Gmail one), and the search when you press Search Google.
           Anyone with its link can see a list you publish, and the friends you invite can see what Friends shares with them (see Friends).
@@ -796,7 +772,7 @@
         <h2>Security</h2>
         <p>
           Your data is protected by Chrome's own extension storage isolation and by the
-          security of your computer and browser profile. With Daily prices and Card names off, no list shared, and not signed in to Friends, nothing of yours is sent to the developer but a Contact us message you choose to send; card pictures still load from TCGplayer's image server over HTTPS. With
+          security of your computer and browser profile. With Daily prices and Card names off, no list shared, and not signed in to Friends, nothing of yours is sent to the developer but a Contact us message you choose to send; card pictures still load from their sources over HTTPS. With
           <em>Daily prices</em> or <em>Card names</em> on (the defaults), the requests go over HTTPS, carry no cookie or credential, and
           only product numbers (Daily prices) or a list's number and version (Card names); the answers are read as data only (never run as code), and a
           redirected request is refused. The price service keeps no account and no record of which
@@ -835,7 +811,7 @@
           <h2>International users</h2>
           <p>
           The extension is available wherever the Chrome Web Store is. Wherever
-          you are, the position is the same: with Daily prices and Card names off, no list shared, and not signed in to Friends, the developer receives no personal data from you unless you send a Contact us message. A list you publish reaches the share service with your IP address, which is not stored (see <em>Share links</em>). Signing in to Friends makes an account on the share service (see <em>Friends</em>). Card pictures still load from TCGplayer's image server, which sees your IP address (see Card pictures). With
+          you are, the position is the same: with Daily prices and Card names off, no list shared, and not signed in to Friends, the developer receives no personal data from you unless you send a Contact us message. A list you publish reaches the share service with your IP address, which is not stored (see <em>Share links</em>). Signing in to Friends makes an account on the share service (see <em>Friends</em>). Card pictures still load from their sources, which see your IP address (see <em>Card pictures</em>). With
           <em>Daily prices</em> on (the default), TCGPartner's price service (hosted by Cloudflare, Inc.)
           receives with each request your IP address, which the GDPR and the UK GDPR treat
           as personal data, and the TCGplayer product numbers of your saved cards (or of the one
@@ -1270,6 +1246,9 @@
         </p>
         <p>
           0.8.0, 23 December 2026 (UTC), pasted collection pages: Import now also reads the text of a collection page that you copy yourself on another site and paste. It is read in your browser, and only what the cards need is kept. Moving the same list again compares it with your saved cards on your computer, to find the ones you already have. Nothing new is sent.
+        </p>
+        <p>
+          0.8.0, 23 December 2026 (UTC), card pictures: card pictures no longer come from TCGplayer. They now come from Scryfall (Magic: The Gathering), TCGdex (Pokemon), Lorcast (Disney Lorcana), and Legend Story Studios (Flesh and Blood), which get the picture's address, your IP address, and your browser's standard headers, but not the extension's ID. Other cards and sealed products show their name in a plain space. The extension no longer trims or cuts out pictures, so the outlines it kept for that (<code>tcgpartner-sealed-outlines</code>) are deleted. A Friends profile picture is now the whole card instead of a square of it. A list you share now also sends a short code for each card's picture. Network activity, Limited Use, Photos, Share links, Friends, What is stored locally, and International users say so.
         </p>
       </section>
 
