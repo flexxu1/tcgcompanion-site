@@ -87,12 +87,22 @@ def route_problems(policy, repo):
     transport = read(repo, "background/share-transport.js")
     if transport is None:
         return ["background/share-transport.js was not found"]
+    vendor_code = re.search(r"export function allowedVendorBody.*?\n}\n", transport, re.S)
+    if vendor_code:
+        transport_shares = transport.replace(vendor_code.group(0), "")
+        actions = re.search(r"vendors\(\?:.*?\(((?:[a-z]+\|)+[a-z]+)\)", transport)
+        served = {"/v1/vendors"} | {f"/v1/vendors/<id>/{a}" for a in (actions.group(1).split("|") if actions else [])}
+        vendor_text = section_text(policy, r"^Vendor pages\b").replace("&lt;", "<").replace("&gt;", ">")
+        told = set(re.findall(r"POST (/v1/vendors(?:/<id>/[a-z]+)?)", vendor_text))
+    else:
+        transport_shares, served, told = transport, set(), set()
     text = section_text(policy, r"^Share links\b")
     named = set(re.findall(r"POST (/v1/shares[A-Za-z0-9/<>_&;-]*)", text.replace("&lt;", "<").replace("&gt;", ">")))
-    kinds = set(re.findall(r'if \(kind === "(\w+)"', transport))
+    kinds = set(re.findall(r'if \(kind === "(\w+)"', transport_shares))
     expected = {"create": "/v1/shares", "update": "/v1/shares/<id>", "parts": "/v1/shares/<id>/parts", "delete": "/v1/shares/<id>/delete"}
     code = {expected[k] for k in kinds if k in expected}
     out = diff(named, code, "the policy's Share links requests", "the allowlist in background/share-transport.js")
+    out += diff(told, served, "the policy's Vendor pages requests", "the allowlist in background/share-transport.js")
     for kind in kinds - set(expected):
         out.append(f"background/share-transport.js allows a '{kind}' share request that this script does not know how to compare")
     return out
