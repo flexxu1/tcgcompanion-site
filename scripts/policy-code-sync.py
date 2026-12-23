@@ -75,10 +75,14 @@ def action_problems(policy, repo):
     named = {a.strip() for a in m.group(1).replace(" or ", ",").split(",") if a.strip()}
     out += diff(named, actions, "the policy's Friends action list", "SOCIAL_ACTIONS in lib/social-config.js")
     transport = object_keys(client, "BODY_KEYS")
-    if transport is not None:
+    if transport is None:
+        out.append("lib/social-config.js: BODY_KEYS was not found, so the policy can't be compared with it")
+    else:
         out += diff(named, transport, "the policy's Friends action list", "the transport allowlist BODY_KEYS in lib/social-config.js")
     served = array_literal(server, "SOCIAL_ACTIONS")
-    if served is not None:
+    if served is None:
+        out.append("share/api/src/social.js: SOCIAL_ACTIONS was not found, so the policy can't be compared with it")
+    else:
         out += diff(named, served, "the policy's Friends action list", "SOCIAL_ACTIONS in share/api/src/social.js")
     return out
 
@@ -88,21 +92,25 @@ def route_problems(policy, repo):
     if transport is None:
         return ["background/share-transport.js was not found"]
     vendor_code = re.search(r"export function allowedVendorBody.*?\n}\n", transport, re.S)
-    if vendor_code:
-        transport_shares = transport.replace(vendor_code.group(0), "")
-        actions = re.search(r"vendors\(\?:.*?\(((?:[a-z]+\|)+[a-z]+)\)", transport)
-        served = {"/v1/vendors"} | {f"/v1/vendors/<id>/{a}" for a in (actions.group(1).split("|") if actions else [])}
-        vendor_text = section_text(policy, r"^Vendor pages\b").replace("&lt;", "<").replace("&gt;", ">")
-        told = set(re.findall(r"POST (/v1/vendors(?:/<id>/[a-z]+)?)", vendor_text))
-    else:
-        transport_shares, served, told = transport, set(), set()
+    actions = re.search(r"vendors\(\?:.*?\(((?:[a-z]+\|)+[a-z]+)\)", transport)
+    gone = []
+    if not vendor_code:
+        gone.append("background/share-transport.js: allowedVendorBody was not found, so the policy's Vendor pages can't be compared with it")
+    if not actions:
+        gone.append("background/share-transport.js: the /v1/vendors request pattern was not found, so the policy's Vendor pages can't be compared with it")
+    transport_shares = transport.replace(vendor_code.group(0), "") if vendor_code else transport
+    served = {"/v1/vendors"} | {f"/v1/vendors/<id>/{a}" for a in (actions.group(1).split("|") if actions else [])}
+    vendor_text = section_text(policy, r"^Vendor pages\b").replace("&lt;", "<").replace("&gt;", ">")
+    told = set(re.findall(r"POST (/v1/vendors(?:/<id>/[a-z]+)?)", vendor_text))
     text = section_text(policy, r"^Share links\b")
     named = set(re.findall(r"POST (/v1/shares[A-Za-z0-9/<>_&;-]*)", text.replace("&lt;", "<").replace("&gt;", ">")))
     kinds = set(re.findall(r'if \(kind === "(\w+)"', transport_shares))
     expected = {"create": "/v1/shares", "update": "/v1/shares/<id>", "parts": "/v1/shares/<id>/parts", "delete": "/v1/shares/<id>/delete"}
     code = {expected[k] for k in kinds if k in expected}
     out = diff(named, code, "the policy's Share links requests", "the allowlist in background/share-transport.js")
-    out += diff(told, served, "the policy's Vendor pages requests", "the allowlist in background/share-transport.js")
+    out += gone or diff(told, served, "the policy's Vendor pages requests", "the allowlist in background/share-transport.js")
+    if not kinds:
+        out.append("background/share-transport.js: no share request kind was found, so the policy's Share links can't be compared with it")
     for kind in kinds - set(expected):
         out.append(f"background/share-transport.js allows a '{kind}' share request that this script does not know how to compare")
     return out
@@ -118,6 +126,8 @@ def meta_key_problems(policy, repo):
                 if name.endswith((".js", ".mjs")):
                     with open(os.path.join(dirpath, name), encoding="utf-8", errors="replace") as handle:
                         code |= set(re.findall(r"""["'`](meta_[a-z0-9_]+)["'`]""", handle.read()))
+    if not code:
+        return ["no meta_ storage key was found in the shipped code, so the policy can't be compared with it"]
     named = set(re.findall(r"\bmeta_[a-z0-9_]+", " ".join(b.text for b in policy.live_blocks())))
     return diff(named, code, "the policy", "the shipped code")
 
@@ -126,9 +136,11 @@ def host_problems(policy, repo):
     manifest = read(repo, "manifest.json")
     if manifest is None:
         return ["manifest.json was not found"]
-    csp = json.loads(manifest)["content_security_policy"]["extension_pages"]
+    csp = json.loads(manifest).get("content_security_policy", {}).get("extension_pages", "")
     m = re.search(r"connect-src ([^;]*)", csp)
-    code = set(re.findall(r"https://[a-z0-9.-]+", m.group(1))) if m else set()
+    if not m:
+        return ["manifest.json has no connect-src, so the policy's hosts can't be compared with it"]
+    code = set(re.findall(r"https://[a-z0-9.-]+", m.group(1)))
     named = set(re.findall(r"https://[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev", " ".join(b.text for b in policy.live_blocks())))
     return diff(named, code, "the policy", "the manifest connect-src")
 

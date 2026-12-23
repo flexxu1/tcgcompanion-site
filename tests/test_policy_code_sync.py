@@ -1,5 +1,6 @@
 import json
 import os
+import shutil
 import unittest
 
 from support import Case, HAVE_EXTENSION, EXTENSION
@@ -73,6 +74,26 @@ class CodeSync(Case):
         repo = self.extension_copy()
         self.edit_extension(repo, "lib/social-config.js", 'export const SOCIAL_KEY = "meta_social";', 'export const SOCIAL_KEY = "meta_social";\nexport const OTHER = "meta_list_goals_v2";')
         self.fails(self.sync_with(self.write(self.policy_text()), repo, "--only", "meta-keys"), r"meta_list_goals_v2")
+
+    def test_code_to_compare_with_that_is_gone_fails(self):
+        gone = [
+            ("background/share-transport.js", "export function allowedVendorBody", "export function vendorBodyOk", "routes", r"allowedVendorBody was not found"),
+            ("background/share-transport.js", "(update|parts|sold|private|delete)", "([a-z]+)", "routes", r"/v1/vendors request pattern was not found"),
+            ("lib/social-config.js", "const BODY_KEYS", "const SHAPES", "actions", r"BODY_KEYS was not found"),
+            ("share/api/src/social.js", "SOCIAL_ACTIONS = Object.freeze([", "SOCIAL_ACTIONS = list([", "actions", r"share/api/src/social.js: SOCIAL_ACTIONS was not found"),
+            ("manifest.json", "connect-src", "font-src", "hosts", r"no connect-src"),
+        ]
+        for rel, old, new, only, message in gone:
+            with self.subTest(rel=rel, only=only, message=message):
+                repo = self.extension_copy()
+                self.edit_extension(repo, rel, old, new)
+                self.fails(self.sync_with(self.write(self.policy_text()), repo, "--only", only), message)
+
+    def test_no_shipped_code_fails(self):
+        repo = self.extension_copy()
+        for directory in ("background", "content-scripts", "dashboard", "lib", "options"):
+            shutil.rmtree(os.path.join(repo, directory))
+        self.fails(self.sync_with(self.write(self.policy_text()), repo, "--only", "meta-keys"), r"no meta_ storage key was found")
 
 
 class Absent(Case):
