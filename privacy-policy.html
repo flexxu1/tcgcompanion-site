@@ -640,8 +640,8 @@
         <ul>
           <li>Read visible page content to save card identity and visible pricing.</li>
           <li>Filter visible listings by condition, and, while the junk listing filter is on (the default since 29 November 2026; Settings, Dim unwanted listings), dim listings matching your junk terms.</li>
-          <li>Evaluate visible seller text to dim (never hide) listings from sellers below the
-            thresholds you set, while seller dimming is on (the default since 29 November 2026; Settings, Dim low-rated sellers). The extension never
+          <li>Evaluate visible seller text to dim (never hide) listings from low-rated sellers, and to leave
+            them out of a card's lowest price, by the limits you set (both on by default; Settings, Low-rated sellers). The extension never
             operates a control on the page.</li>
           <li>Capture price samples from TCGplayer tabs that are already open, and update
             local price history for saved cards on those pages.</li>
@@ -1240,6 +1240,9 @@
         </p>
         <p>
           0.8.0, 22 December 2026 (UTC), Keep adding: while you keep adding cards to one list on TCGplayer, the extension keeps that list's name and an id for the Undo of each card you added, for that tab only. It is on your computer, never in backups, and goes when you click Done or close the tab. Nothing new is sent.
+        </p>
+        <p>
+          0.8.0, 22 December 2026 (UTC), low-rated sellers: one set of limits in Settings now decides which sellers' listings are dimmed and which ones can't set a card's lowest price. The extension reads the same visible seller text as before. Nothing new is stored or sent.
         </p>
         <p>
           0.8.0, 22 December 2026 (UTC), wording: the Friends section now says that Share my lists with friends and Share my activity are in Friends under Privacy. Two sentences that stood twice on the web page now stand once. Nothing new is stored or sent.
