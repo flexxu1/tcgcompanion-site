@@ -26,10 +26,6 @@
    "reason": "Known on 2026-12-12: the policy describes this storage in words without naming the key; the extension repo's policy-claims baseline carries the same gap. Name the key in the policy there, resync, then delete this entry."
   },
   {
-   "problem": "meta-keys: the shipped code has meta_match_queue, which the policy does not name",
-   "reason": "Known on 2026-12-12: the policy describes this storage in words without naming the key; the extension repo's policy-claims baseline carries the same gap. Name the key in the policy there, resync, then delete this entry."
-  },
-  {
    "problem": "meta-keys: the shipped code has meta_pending_import, which the policy does not name",
    "reason": "Known on 2026-12-12: the policy describes this storage in words without naming the key; the extension repo's policy-claims baseline carries the same gap. Name the key in the policy there, resync, then delete this entry."
   },

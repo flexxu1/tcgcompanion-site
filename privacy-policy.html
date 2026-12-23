@@ -569,7 +569,7 @@
           existed, kept read-only; your place in each Buy list (<code>meta_buy_runs</code>: the cards in it, their TCGplayer page addresses, which ones you opened, and the one you were at), kept for up to 30 days, or until you start over, and never in backups; the names of the last 6 lists you added a card to (<code>meta_recent_lists</code>), so the list menu can show them first (never in backups); and, for the current browser session only,
           the id of the dashboard tab so it can be brought to the front rather
           than opened twice, the id of the buy list's tab so <em>Open next</em> opens the next card in that same tab, the one pending imported-card choice
-          described above (that card's storage key, the name you typed, and the time), a price check you started, described above, which list each TCGplayer tab opened from a Buy list is for (<code>meta_buy_tabs</code>), and, for a tab where you keep adding cards to one list, that list's name and an id for the Undo of each card you added (<code>meta_adding</code>, until you click Done or close the tab) (emptied by erasing everything in Settings; all live in session storage and are gone when the browser
+          described above (that card's storage key, the name you typed, and the time), a price check you started, described above, which list each TCGplayer tab opened from a Buy list is for (<code>meta_buy_tabs</code>), while you find imported cards on TCGplayer, which cards are left, their list, and which ones you looked at (<code>meta_match_queue</code>, for up to 2 hours), and, for a tab where you keep adding cards to one list, that list's name and an id for the Undo of each card you added (<code>meta_adding</code>, until you click Done or close the tab) (emptied by erasing everything in Settings; all live in session storage and are gone when the browser
           closes; the pending choice also clears after 30 minutes, the price check after 60). None of it describes you; it exists so the
           extension can find its own records and avoid repeating work.
         </p>
@@ -1252,6 +1252,9 @@
         </p>
         <p>
           0.8.0, 23 December 2026 (UTC), wording: the Friends section now says that the lists friends see are sent without the picture code a shared page has. Nothing new is sent or stored.
+        </p>
+        <p>
+          0.8.0, 23 December 2026 (UTC), finding imported cards: this policy now names the short record that lets the bar on TCGplayer show the next card to find, and the extension also keeps which of them you looked at, so Skip goes through them once. Both are gone when the browser closes. Nothing new is sent.
         </p>
       </section>
 
