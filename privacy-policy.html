@@ -248,7 +248,7 @@
           pick from, each with its picture, set, number, and name. Those choice pictures are loaded as <em>Card pictures</em> says, so the source sees which printings' pictures were shown; the photo
           itself never leaves your computer, and neither does the text read from it. The picture, and small pictures of any card it could
           not read, are shown to you while you check the result and are then forgotten: they
-          are not saved, and only the card lines you add are stored, exactly like typed ones, and, if you leave that choice on, the cut-outs of cards without a picture (see <em>Your own photos</em>).
+          are not saved, and only the card lines you add are stored, exactly like typed ones, and the cut-outs of cards that have no other picture (see <em>Your own photos</em>).
         </p>
         <p>
           <strong>Price lists</strong> export one list, or all your cards, as a spreadsheet (.csv)
@@ -294,8 +294,8 @@
           <strong>Your own photos.</strong> You can add your own photo to a card or a sealed product. It is made smaller, which also
           removes the place, time, and camera a photo file can hold, and saved in this browser, in the extension's own
           IndexedDB database (<code>tcgpartner-photos</code>). It is never sent anywhere: not to TCGPartner, a shared page, a friend,
-          or a list file. When you add cards from a photo, Import can keep the cut-out of each card that has no picture as
-          its photo; you can turn that off before you import. Your photos are in your backup file. Remove photo takes a
+          or a list file. When you add cards from a photo, a card that has no other picture keeps its cut-out from that photo, on your
+          computer. Your photos are in your backup file. Remove photo takes a
           photo off its card, and it is deleted from your computer 30 days after the last card stopped using it, so Undo can put
           it back. Erase everything in Settings deletes them.
         </p>
@@ -1263,7 +1263,7 @@
           0.8.0, 23 December 2026 (UTC), wording: the Friends section now says that the lists friends see are sent without the picture code a shared page has. Nothing new is sent or stored.
         </p>
         <p>
-          0.8.0, 23 December 2026 (UTC), more card pictures and your own photos: Japanese Pokemon cards now show pictures from TCGdex too. Photos of Pokemon booster packs now come from CardDex (<code>images.carddex.dev</code>), which gets the picture's address, your IP address, and your browser's standard headers, as the other sources do. A box, pack, or deck can now show a pack or a card that goes with it, and a line under it says so. You can add your own photo to a card or sealed product, and Import can keep the cut-out of a card from your photo when that card has no picture (<code>photo</code> on the card, and the database <code>tcgpartner-photos</code>). Your photos stay in this browser and in your backup file, and are never sent. Network activity, Limited Use, Card pictures, Your own photos, Photos, Backups, and What is stored locally say so.
+          0.8.0, 23 December 2026 (UTC), more card pictures and your own photos: Japanese Pokemon cards now show pictures from TCGdex too. Photos of Pokemon booster packs now come from CardDex (<code>images.carddex.dev</code>), which gets the picture's address, your IP address, and your browser's standard headers, as the other sources do. A box, pack, or deck can now show a pack or a card that goes with it, and a line under it says so. You can add your own photo to a card or sealed product, and a card added from a photo keeps its cut-out when it has no other picture (<code>photo</code> on the card, and the database <code>tcgpartner-photos</code>). Your photos stay in this browser and in your backup file, and are never sent. Network activity, Limited Use, Card pictures, Your own photos, Photos, Backups, and What is stored locally say so.
         </p>
       </section>
 
