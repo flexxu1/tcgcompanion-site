@@ -10,10 +10,6 @@
    "reason": "Known on 2026-12-12: the policy describes this storage in words without naming the key; the extension repo's policy-claims baseline carries the same gap. Name the key in the policy there, resync, then delete this entry."
   },
   {
-   "problem": "meta-keys: the shipped code has meta_library_folded, which the policy does not name",
-   "reason": "Known on 2026-12-12: the policy describes this storage in words without naming the key; the extension repo's policy-claims baseline carries the same gap. Name the key in the policy there, resync, then delete this entry."
-  },
-  {
    "problem": "meta-keys: the shipped code has meta_list_budgets, which the policy does not name",
    "reason": "Known on 2026-12-12: the policy describes this storage in words without naming the key; the extension repo's policy-claims baseline carries the same gap. Name the key in the policy there, resync, then delete this entry."
   },
@@ -30,19 +26,11 @@
    "reason": "Known on 2026-12-12: the policy describes this storage in words without naming the key; the extension repo's policy-claims baseline carries the same gap. Name the key in the policy there, resync, then delete this entry."
   },
   {
-   "problem": "meta-keys: the shipped code has meta_photo_pick, which the policy does not name",
-   "reason": "Known on 2026-12-12: the policy describes this storage in words without naming the key; the extension repo's policy-claims baseline carries the same gap. Name the key in the policy there, resync, then delete this entry."
-  },
-  {
    "problem": "meta-keys: the shipped code has meta_poll_state, which the policy does not name",
    "reason": "Known on 2026-12-12: the policy describes this storage in words without naming the key; the extension repo's policy-claims baseline carries the same gap. Name the key in the policy there, resync, then delete this entry."
   },
   {
    "problem": "meta-keys: the shipped code has meta_price_check, which the policy does not name",
-   "reason": "Known on 2026-12-12: the policy describes this storage in words without naming the key; the extension repo's policy-claims baseline carries the same gap. Name the key in the policy there, resync, then delete this entry."
-  },
-  {
-   "problem": "meta-keys: the shipped code has meta_start_here_closed, which the policy does not name",
    "reason": "Known on 2026-12-12: the policy describes this storage in words without naming the key; the extension repo's policy-claims baseline carries the same gap. Name the key in the policy there, resync, then delete this entry."
   },
   {
