@@ -80,7 +80,7 @@
         <p>
           The extension makes four kinds of network request of its own: card pictures, Daily
           prices, Card names (the last two to TCGPartner's own price service; Card names are
-          described in their own section below), and Share links and Friends, sent to TCGPartner's own share service only when you create a link for a list, when a list that has a link changes, or its prices do, and when you change its page or stop sharing it (see <em>Share links</em> below), or, once you sign in to Friends, when you use Friends and half a minute to 15 minutes after one of your lists changes, and, when a send fails, again about half an hour later, or after midnight UTC when a daily limit was reached (each request is listed under <em>Friends</em> below). The first is described under <em>Card pictures</em> below: showing a card's picture (a saved card's, a printing offered after reading a photo or for a pasted or imported card name, or a Friends profile picture) loads that image from Scryfall, TCGdex, Lorcast, or Legend Story Studios. The extension sends no request to TCGplayer, not for pictures either. (The <em>Search Google</em> link below is not a request by the
+          described in their own section below), and Share links and Friends, sent to TCGPartner's own share service only when you create a link for a list, when a list that has a link changes, or its prices do, and when you change its page or stop sharing it (see <em>Share links</em> below), or, once you sign in to Friends, when you use Friends and half a minute to 15 minutes after one of your lists changes, and, when a send fails, again about half an hour later, or after midnight UTC when a daily limit was reached (each request is listed under <em>Friends</em> below). The first is described under <em>Card pictures</em> below: showing a card's picture (a saved card's, a printing offered after reading a photo or for a pasted or imported card name, or a Friends profile picture) loads that image from Scryfall, TCGdex, CardDex, Lorcast, Legend Story Studios, Grand Archive, hololive, Boss Stage, Gate Ruler, or Gaichu. The extension sends no request to TCGplayer, not for pictures either. (The <em>Search Google</em> link below is not a request by the
           extension: it is a search your browser opens only when you click it.) The second is the
           daily price update, <em>Daily prices</em> (below): on by default from version 0.8.0 unless
           you turn it off in Settings (in version 0.7.0, off until you turned it on). It never
@@ -218,7 +218,7 @@
           card's name is checked against the same built-in card-name list the .ydk import uses,
           and every card's text against a built-in copy of TCGplayer's card catalog for its game
           (Pokemon, Magic: The Gathering, Yu-Gi-Oh!, Disney Lorcana, and One Piece; nothing is looked
-          up online). A card of Flesh and Blood, hololive OFFICIAL CARD GAME, Digimon, Star Wars:
+          up online). A card of Flesh and Blood, hololive, Digimon, Star Wars:
           Unlimited, Dragon Ball Super: Fusion World, Union Arena, Weiss Schwarz, or Riftbound is
           matched, by its printed card code and name, against that game's card list (see <em>Card
           names</em>): with Card names on, the list is downloaded once from TCGPartner's price
@@ -247,8 +247,8 @@
           does not show which printing a card is, the most likely printings are shown for you to
           pick from, each with its picture, set, number, and name. Those choice pictures are loaded as <em>Card pictures</em> says, so the source sees which printings' pictures were shown; the photo
           itself never leaves your computer, and neither does the text read from it. The picture, and small pictures of any card it could
-          not read, are shown to you while you check the result and are then forgotten: they
-          are not saved, and only the card lines you add are stored, exactly like typed ones.
+          not read, are shown to you while you check the result and are then forgotten. What is saved is
+          the card lines you add, exactly like typed ones, and the cut-out of an added card that has no other picture (see <em>Your own photos</em>).
         </p>
         <p>
           <strong>Price lists</strong> export one list, or all your cards, as a spreadsheet (.csv)
@@ -271,24 +271,33 @@
           your own browser session. The extension never fetches TCGplayer pages by itself.
         </p>
         <p>
-          <strong>Card pictures.</strong> Card pictures come from four sources that publish them for others to show: Scryfall
-          (<code>cards.scryfall.io</code>) for Magic: The Gathering, TCGdex (<code>assets.tcgdex.net</code>) for Pokemon, Lorcast (<code>cards.lorcast.io</code>) for Disney Lorcana, and
-          Legend Story Studios (<code>legendstory-production-s3-public.s3.amazonaws.com</code>) for Flesh and Blood. No
+          <strong>Card pictures.</strong> Card pictures come from ten sources: Scryfall
+          (<code>cards.scryfall.io</code>) for Magic: The Gathering, TCGdex (<code>assets.tcgdex.net</code>) for Pokemon (a Japanese card with no picture of its own shows the English card), CardDex (<code>images.carddex.dev</code>) for photos of Pokemon booster packs, Lorcast (<code>cards.lorcast.io</code>) for Disney Lorcana,
+          Legend Story Studios (<code>legendstory-production-s3-public.s3.amazonaws.com</code>) for Flesh and Blood, the games' own sites for Grand Archive (<code>api.gatcg.com</code>), hololive (<code>en.hololive-official-cardgame.com</code>), and Gate Ruler (<code>gateruler-official.com</code>), Boss Stage (<code>bossstage.com</code>) for UniVersus, and Gaichu (<code>gaichu.b-cdn.net</code>) for MetaZoo. No
           picture comes from TCGplayer.
         </p>
         <p>
-          When the dashboard shows a card of one of these games, your browser loads its picture from that source.
+          When the dashboard shows a card or sealed product of one of these games, your browser loads its picture from that source.
           This goes for a saved card, a printing offered after reading a photo or for a pasted or imported card
           named without its set (&ldquo;Which printing is this?&rdquo;), and a card in Friends. The source gets the address
           of the picture, which names the card, your IP address, and your browser's standard headers, so it can
-          see which pictures were shown and when. The request has no TCGplayer product number, nothing about your
+          see which pictures were shown and when. While the page stays open, a picture that couldn't load is asked for again now and then. The request has no TCGplayer product number, nothing about your
           lists, and not the extension's ID.
         </p>
         <p>
           Which picture belongs to which card is looked up in a list inside the extension, and nothing is sent for
           that. A card or sealed product with no picture in the list shows its name in a plain space, and no
-          request is made for it. When the picture shows another version of the card, a line under the card says so.
+          request is made for it. When the picture shows another version of the card, or a pack or a card that goes with a sealed product, a line under it says so.
           A backup or a friend's list can't make your browser load a picture from anywhere else.
+        </p>
+        <p>
+          <strong>Your own photos.</strong> You can add your own photo to a card or a sealed product. It is made smaller, which also
+          removes the place, time, and camera a photo file can hold, and saved in this browser, in the extension's own
+          IndexedDB database (<code>tcgpartner-photos</code>). It is never sent anywhere: not to TCGPartner, a shared page, a friend,
+          or a list file. When you add cards from a photo, a card that has no other picture keeps its cut-out from that photo, on your
+          computer. Your photos are in your backup file. Remove photo takes a
+          photo off its card, and it is deleted from your computer 30 days after the last card stopped using it, so Undo can put
+          it back. Erase everything in Settings deletes them.
         </p>
       </section>
 
@@ -549,7 +558,7 @@
           <li>Organisation: list membership, whether you marked it as a card you
             <strong>collected</strong>, how many copies you own (overall, and per list where they differ), the lists you chose Buy it anyway for (<code>buyLists</code>), a price cap if an
             older version stored one (no longer shown or used since 0.6.0, kept as it was), when it was saved, and where from (product page or listing page, which
-            list you chose, and the price at that moment), and a price read from an imported file (<code>importedPrice</code>, with the file's date when the file states one) or the market price in another collection app's export (<code>appValue</code>: which app, the price, the export's date, and the grade of a graded card), its grade (<code>grade</code>), and the price you paid, from a file or typed by you (<code>paid</code>).</li>
+            list you chose, and the price at that moment), and a price read from an imported file (<code>importedPrice</code>, with the file's date when the file states one) or the market price in another collection app's export (<code>appValue</code>: which app, the price, the export's date, and the grade of a graded card), its grade (<code>grade</code>), the price you paid, from a file or typed by you (<code>paid</code>), and which of your own photos it shows (<code>photo</code>; see <em>Your own photos</em>).</li>
         </ul>
         <p>
           Also stored: your list names, whether each list is a deck or a collection,
@@ -648,7 +657,7 @@
         </p>
         <p>
           What the extension handles is never sold, and it goes to others only to provide that purpose.
-          Scryfall, TCGdex, Lorcast, and Legend Story Studios receive the address of a card's picture, your IP address, and your browser's standard headers, to show the picture (see Card pictures). Legend Story Studios keeps its pictures with Amazon Web Services. TCGplayer's website receives a card's name, with its set and number when it has them, when you open a TCGplayer search from the dashboard, and it sees any card page you open, like any link you click.
+          Scryfall, TCGdex, CardDex, Lorcast, Legend Story Studios, Grand Archive, hololive, Boss Stage, Gate Ruler, and Gaichu receive the address of a card's picture, your IP address, and your browser's standard headers, to show the picture (see Card pictures). Legend Story Studios keeps its pictures with Amazon Web Services. TCGplayer's website receives a card's name, with its set and number when it has them, when you open a TCGplayer search from the dashboard, and it sees any card page you open, like any link you click.
           Cloudflare, Inc. hosts the price service and the share service, acting only as the developer's service provider.
           Google receives your sign-in when you sign in to Friends, a message you send with Contact us (Use Gmail opens it in Gmail, and the support inbox is a Gmail one), and the search when you press Search Google.
           Anyone with its link can see a list you publish, and the friends you invite can see what Friends shares with them (see Friends).
@@ -748,7 +757,7 @@
           backup's settings, and the status line says which. A backup never turns Daily prices or
           Card names on; one made with either of them off turns it off when its settings are
           restored. An exported backup
-          contains everything described above, including your notes and the stored URLs, so treat the file the way you would treat the collection itself. A backup that would be over 50 MB keeps each card's newest saved prices instead of all of them, so Import can restore it, and its status line says so.
+          contains everything described above, including your notes and the stored URLs, so treat the file the way you would treat the collection itself. A backup that would be over 50 MB keeps each card's newest saved prices instead of all of them, so Import can restore it, and its status line says so. Your own photos are in it too, up to about 150 MB of them, the newest first, and its status line says how many didn't fit.
           It does not hold the Undo steps, the prices Daily prices downloaded, the downloaded card lists, or the
           dashboard's display preferences (card size, the intro): prices load again from the price
           service when you are online (with Daily prices on), a card list downloads again on the next
@@ -1255,6 +1264,9 @@
         </p>
         <p>
           0.8.0, 23 December 2026 (UTC), finding imported cards: this policy now names the short record that lets the bar on TCGplayer show the next card to find, and the extension also keeps which of them you looked at, so Skip goes through them once. Both are gone when the browser closes. Nothing new is sent.
+        </p>
+        <p>
+          0.8.0, 23 December 2026 (UTC), more card pictures and your own photos: Japanese Pokemon cards now show pictures from TCGdex too, and an English card's picture where TCGdex has none of the Japanese one. Pictures of Grand Archive, hololive, UniVersus, Gate Ruler, and MetaZoo cards now come from Grand Archive, hololive, Boss Stage, Gate Ruler, and Gaichu (<code>api.gatcg.com</code>, <code>en.hololive-official-cardgame.com</code>, <code>bossstage.com</code>, <code>gateruler-official.com</code>, and <code>gaichu.b-cdn.net</code>). Photos of Pokemon booster packs now come from CardDex (<code>images.carddex.dev</code>). Each of these sites gets the picture's address, your IP address, and your browser's standard headers, as the other sources do. A box, pack, or deck can now show a pack or a card that goes with it, and a line under it says so. You can add your own photo to a card or sealed product, and a card added from a photo keeps its cut-out when it has no other picture (<code>photo</code> on the card, and the database <code>tcgpartner-photos</code>). Your photos stay in this browser and in your backup file, and are never sent. Network activity, Limited Use, Card pictures, Your own photos, Photos, Backups, and What is stored locally say so.
         </p>
       </section>
 
