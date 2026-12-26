@@ -21,7 +21,7 @@ class CodeSync(Case):
     def test_rc_27a2f60e1a_allowlist_has_an_action_the_policy_does_not_list(self):
         repo = self.extension_copy()
         self.edit_extension(repo, "lib/social-config.js", '"signout", "delete"])', '"signout", "delete", "nudge"])')
-        self.edit_extension(repo, "lib/social-config.js", "invite: [\"session\"],", "nudge: [\"session\"], invite: [\"session\"],")
+        self.edit_extension(repo, "lib/social-config.js", "invite: [\"ask\", \"session\"],", "nudge: [\"session\"], invite: [\"ask\", \"session\"],")
         code, output = self.sync_with(self.write(self.policy_text()), repo, "--only", "actions")
         self.fails((code, output), r"SOCIAL_ACTIONS in lib/social-config.js has nudge, which the policy's Friends action list does not name")
         self.assertIn("BODY_KEYS in lib/social-config.js has nudge", output)
