@@ -247,8 +247,10 @@
           Runtime, from the extension's own files) also turns the card in your photo into a short
           list of numbers, compared on your computer with lists made in advance from the same
           databases' images (about 32 bytes each, no images); the model runs only when you give it
-          a photo, nothing is sent for it, and nothing from it is stored. TCGPartner is not affiliated with or endorsed by
-          those databases or the games' publishers. TCGPartner is unofficial Fan Content
+          a photo, nothing is sent for it, and nothing from it is stored.
+          For a Pokemon card the reader isn't sure of or has no such numbers for, and for a card whose game it can't tell, a second image model in the extension's files looks at the card too. It is CardCorpus' card model, built with Meta's DINOv3. It compares the card with numbers CardCorpus made from its own collection of Pokemon card pictures (32 bytes for each picture, no images), and the extension also holds the names of cards in that collection that TCGplayer doesn't list. This also happens on your computer: nothing is sent to CardCorpus, Meta, or anyone else for it, and nothing from it is stored.
+          TCGPartner is not affiliated with or endorsed by
+          those databases, CardCorpus, Meta, or the games' publishers. TCGPartner is unofficial Fan Content
           permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of
           the materials used are property of Wizards of the Coast. &copy;Wizards of the Coast
           LLC. TCGPartner is in no way affiliated with Legend Story Studios. Legend Story
@@ -1386,6 +1388,9 @@
         </p>
         <p>
           0.8.0, 26 December 2026 (UTC), wording: in the summary, what friends see of your activity now comes right after the lists they see, before the sentence about people who ask to be your friend, so it can't be read as if they saw it too. Nothing new is sent or stored.
+        </p>
+        <p>
+          0.8.0, 26 December 2026 (UTC), a second look at Pokemon cards in photos: for a Pokemon card the photo reader isn't sure of or has no picture numbers for, and for a card whose game it can't tell, a second image model, made by CardCorpus and built with Meta's DINOv3, compares the card with numbers made from CardCorpus' card pictures. The model and the numbers are in the extension's files and run on your computer. Nothing new is sent or stored.
         </p>
       </section>
 
