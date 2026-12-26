@@ -58,7 +58,7 @@
         <ul>
           <li><strong>Where your cards are:</strong> TCGPartner keeps your cards, lists, notes, and photos in Chrome on your computer. It doesn't sync them, and photos are never uploaded.</li>
           <li><strong>What it sends for prices and pictures:</strong> Nothing until you click Turn on prices. After that, it sends the TCGplayer product numbers of the cards you save, import, or look up to TCGPartner's price service, and asks again once a day for your saved cards. When the built-in lists do not match a card you import, photograph, or search for, it downloads a list of card names from the same service. Card pictures load from TCGplayer's image server. You can turn all three off in Settings, or only <em>Daily prices</em> or <em>Card names</em>.</li>
-          <li><strong>What it sends when you choose:</strong> A list you share or put on a vendor page goes to TCGPartner's share service, with its prices if it is a selling list or you choose to show them, and again when it changes, until you stop. Anyone with its link or QR code can open that page. If you sign in to Friends with Google, your friends see your display name, your profile, and all your lists, unless you hide a list. If you turn on Share my activity, they also see what changed in those lists. A message you write in Contact us goes to the developer when you send it.</li>
+          <li><strong>What it sends when you choose:</strong> A list you share or put on a vendor page goes to TCGPartner's share service, with its prices if it is a selling list or you choose to show them, and again when it changes, until you stop. Anyone with its link or QR code can open that page. If you sign in to Friends with Google, your friends see your display name, your profile, and all your lists, unless you hide a list. If you turn on Share my activity, they also see what changed in those lists. A person who uses your invite asks to be your friend, and TCGPartner's share service keeps that request for up to 30 days. A message you write in Contact us goes to the developer when you send it.</li>
           <li><strong>Your IP address:</strong> These services and TCGplayer's image server receive it with each request, as every website does. TCGPartner's services keep it only as a one-way hash, until the next day at most, to limit abuse.</li>
           <li><strong>What doesn't happen:</strong> Your data is not sold or used for ads, and TCGPartner has no analytics or tracking.</li>
           <li><strong>How to delete it:</strong> Stop sharing deletes a shared page, Take the page down deletes a vendor page, and Delete my account deletes your Friends account. Do that before you uninstall, because uninstalling deletes only what is on your computer.</li>
@@ -775,7 +775,7 @@
           cards, import keeps your current settings and adds the backup's asking price and offer for a list that has none; into a new install it restores the
           backup's settings, and the status line says which. A backup doesn't hold your answers to the two boxes that <em>What you agree to first</em> describes, so a new computer asks you itself. A backup never turns Daily prices or Card names on; one made with either of them off turns it off when its settings are
           restored. An exported backup
-          holds your cards with their notes and stored addresses, your lists, your settings, which lists you hide from friends, whether Share my lists with friends is off, a random key for each list, your sales, and how many sold copies you took off a list, so treat the file the way you would treat the collection itself. A backup that would be over 50 MB keeps each card's newest saved prices instead of all of them, so Import can restore it, and its status line says so. Your own photos are in it too, up to about 150 MB of them, the newest first, and its status line says how many didn't fit.
+          holds your cards with their notes and stored addresses, your lists, your settings, which lists you hide from friends, whether Share my lists with friends is off, a random key for each list, your sales (<code>meta_sales</code>), and how many sold copies you took off a list, so treat the file the way you would treat the collection itself. A backup that would be over 50 MB keeps each card's newest saved prices instead of all of them, so Import can restore it, and its status line says so. Your own photos are in it too, up to about 150 MB of them, the newest first, and its status line says how many didn't fit.
           It does not hold your shared links, your vendor pages, the Undo steps, the prices Daily prices downloaded, the downloaded card lists, or the
           dashboard's display preference (card size): prices load again from the price
           service when you are online (with Daily prices on), a card list downloads again the next time an import, a photo, or a card search needs it (with Card names on), and the card size is set again on the new
@@ -1380,6 +1380,12 @@
         </p>
         <p>
           0.8.0, 26 December 2026 (UTC), wording: the summary of what is sent when now also names the look for waiting friend requests when you open TCGPartner or come back to its tab. The Friends section already described it. Nothing new is sent or stored.
+        </p>
+        <p>
+          0.8.0, 26 December 2026 (UTC), wording: the summary now says how long a request to be friends is kept on the service, up to 30 days, and Backups names the record your sales are kept under. Your sales and the Friends section already said both. Nothing new is sent or stored.
+        </p>
+        <p>
+          0.8.0, 26 December 2026 (UTC), wording: in the summary, what friends see of your activity now comes right after the lists they see, before the sentence about people who ask to be your friend, so it can't be read as if they saw it too. Nothing new is sent or stored.
         </p>
       </section>
 
