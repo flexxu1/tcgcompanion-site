@@ -158,7 +158,7 @@ def limit_problems(policy, repo):
     shown = const_number(store, "MAX_SHOWN_BYTES")
     checks.append(("shown bytes", m and int(m.group(2)) * 1024 * 1024, [("MAX_SHOWN_BYTES in share/api/src/social-store.js", shown)]))
     m = re.search(r"more than (\d+) cards", friends)
-    checks.append(("cards per list", m and int(m.group(1)), [("MAX_SIDE_CARDS in lib/social-config.js", const_number(social_config, "MAX_SIDE_CARDS")), ("MAX_CARDS in share/api/src/list.js", const_number(worker_list, "MAX_CARDS"))]))
+    checks.append(("cards per list", m and int(m.group(1)), [("MAX_SIDE_CARDS in lib/match-buckets.js", const_number(read(repo, "lib/match-buckets.js"), "MAX_SIDE_CARDS")), ("MAX_CARDS in share/api/src/list.js", const_number(worker_list, "MAX_CARDS"))]))
     m = re.search(r"up to (\d+) MiB\)", friends)
     checks.append(("activity bytes", m and int(m.group(1)) * 1024 * 1024, [("MAX_FEED_BYTES in share/api/src/feed.js", const_number(feed, "MAX_FEED_BYTES"))]))
     m = re.search(r"at most (\d+) cards per list in an hour", friends)
