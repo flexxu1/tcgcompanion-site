@@ -80,10 +80,10 @@
           address, not how the extension handles your data.
         </p>
         <p class="stamp">
-          <strong>Effective date:</strong> 26 December 2026. Applies to TCGPartner
+          <strong>Effective date:</strong> 27 December 2026. Applies to TCGPartner
           (formerly TCGCompanion) version 0.2.1 and later (first published 19 August 2026 for 0.1.0; the cart
           helper described in earlier versions was removed in 0.2.1).
-          Last verified against the extension source on 26 December 2026 (UTC; version 0.8.0).
+          Last verified against the extension source on 27 December 2026 (UTC; version 0.8.0).
         </p>
       </header>
 
@@ -369,7 +369,7 @@
             (including the extension's own ID, sent by Chrome as the request's origin). The product
             numbers are used only to answer that request: they are not written to any log,
             database, or analytics, and the service's request logging is switched off. To stop abuse
-            it counts how many product numbers were looked up from each IP address each day; the IP
+            it counts how many product numbers were looked up from each IP address each day, and a request for fewer than 8 product numbers counts as 8; the IP
             address is kept only as a one-way hash that changes every day, next to that count, and the count is deleted the next day. Cloudflare, which runs the service, handles each
             connection as any web host does, under its own privacy policy.</li>
           <li><strong>What is kept on your computer</strong>: the prices of your saved products, and, until the next daily update of your saved cards, of a card you looked up through the menu and of the printings an import or Friends asked about, in the extension's own IndexedDB database (<code>tcgpartner-daily-prices</code>), with when
@@ -1391,6 +1391,9 @@
         </p>
         <p>
           0.8.0, 26 December 2026 (UTC), a second look at Pokemon cards in photos: for a Pokemon card the photo reader isn't sure of or has no picture numbers for, and for a card whose game it can't tell, a second image model, made by CardCorpus and built with Meta's DINOv3, compares the card with numbers made from CardCorpus' card pictures. The model and the numbers are in the extension's files and run on your computer. Nothing new is sent or stored.
+        </p>
+        <p>
+          0.8.0, 27 December 2026 (UTC), wording: Daily prices now says that a price request for fewer than 8 product numbers counts as 8 in the daily count for an IP address. Nothing new is sent or stored.
         </p>
       </section>
 
