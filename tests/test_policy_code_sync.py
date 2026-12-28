@@ -70,6 +70,11 @@ class CodeSync(Case):
         config = self.config_copy(**{"policy-code-sync-baseline.json": extra})
         self.fails(self.sync(self.write(self.policy_text()), "--config-dir", config, "--only", "meta-keys"), r"baseline entry no longer fires.*meta_gone_key")
 
+    def test_numbered_meta_keys_are_compared_by_their_beginning(self):
+        repo = self.extension_copy()
+        self.edit_extension(repo, "lib/social-config.js", 'export const SOCIAL_KEY = "meta_social";', 'export const SOCIAL_KEY = "meta_social";\nexport const NOTE = (n) => `meta_note_${n}`;')
+        self.fails(self.sync_with(self.write(self.policy_text()), repo, "--only", "meta-keys"), r"the shipped code has meta_note_, which the policy does not name")
+
     def test_a_new_meta_key_gap_is_not_hidden_by_the_baseline(self):
         repo = self.extension_copy()
         self.edit_extension(repo, "lib/social-config.js", 'export const SOCIAL_KEY = "meta_social";', 'export const SOCIAL_KEY = "meta_social";\nexport const OTHER = "meta_list_goals_v2";')
