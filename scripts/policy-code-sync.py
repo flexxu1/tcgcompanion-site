@@ -125,7 +125,7 @@ def meta_key_problems(policy, repo):
             for name in filenames:
                 if name.endswith((".js", ".mjs")):
                     with open(os.path.join(dirpath, name), encoding="utf-8", errors="replace") as handle:
-                        code |= set(re.findall(r"""["'`](meta_[a-z0-9_]+)["'`]""", handle.read()))
+                        code |= set(re.findall(r"""["'`](meta_[a-z0-9_]+)(?:["'`]|\$\{)""", handle.read()))
     if not code:
         return ["no meta_ storage key was found in the shipped code, so the policy can't be compared with it"]
     named = set(re.findall(r"\bmeta_[a-z0-9_]+", " ".join(b.text for b in policy.live_blocks())))
