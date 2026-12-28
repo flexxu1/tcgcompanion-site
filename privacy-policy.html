@@ -326,7 +326,7 @@
           Before the extension sends, loads, or reads anything of the following, it asks you, and only your click starts it. You can answer Not now to either box and still use the program: you can add cards by typing, from a file, or from a photo, sort them in lists, and back them up. The extension asks again only when it wants to use data in a new way, or when you ask for something that needs the answer: Turn on prices shows the first box, and Browse TCGplayer on the first page, or finding an imported card on TCGplayer, shows the second.
         </p>
         <ul>
-          <li><em>Daily prices, card names, and pictures</em>, asked on your cards page. Turn on prices agrees to three things: that TCGplayer product numbers go to TCGPartner's price service, and lists of card names are downloaded from it (<em>Daily prices</em> and <em>Card names</em> below), that card pictures load from TCGplayer's image server (<em>Card pictures</em> below), and that the extension reads the TCGplayer pages you open.</li>
+          <li><em>Daily prices, card names, and pictures</em>, asked on your cards page. Turn on prices agrees to three things: that TCGplayer product numbers go to TCGPartner's price service, and lists of card names are downloaded from it (<em>Daily prices</em> and <em>Card names</em> below), that card pictures load from TCGplayer's image server (<em>Card pictures</em> below), and that the extension reads the TCGplayer pages you open. If you clicked Not now on TCGplayer before, or turned TCGPartner on TCGplayer off in Settings, the pages stay off: Turn on prices then agrees only to the first two, and its box says so.</li>
           <li><em>TCGPartner on TCGplayer</em>, asked on TCGplayer when you haven't agreed to the reading yet. Show the stars agrees only to that: the extension reads the TCGplayer pages you open to add its buttons and to save the cards you choose. What it reads stays on your computer.</li>
         </ul>
         <p>
@@ -1416,6 +1416,9 @@
         </p>
         <p>
           0.8.0, 28 December 2026 (UTC), signing in and sold prices: this policy now says that signing in to Friends, and its quiet renewal, starts with one more request, <code>signin-code</code>, which asks the share service for a one-time code. It also names the sold price, its date, and the number of sales where it lists what is kept with a graded card and the columns of a price list.
+        </p>
+        <p>
+          0.8.0, 28 December 2026 (UTC), an earlier Not now stays: if you clicked Not now on TCGplayer, or turned TCGPartner on TCGplayer off in Settings, Turn on prices no longer turns the reading of TCGplayer pages on. Only that switch, or Show the stars on TCGplayer, does. What you agree to first says so.
         </p>
       </section>
 
