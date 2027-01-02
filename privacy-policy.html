@@ -80,10 +80,10 @@
           address, not how the extension handles your data.
         </p>
         <p class="stamp">
-          <strong>Effective date:</strong> 1 January 2027. Applies to TCGPartner
+          <strong>Effective date:</strong> 2 January 2027. Applies to TCGPartner
           (formerly TCGCompanion) version 0.2.1 and later (first published 19 August 2026 for 0.1.0; the cart
           helper described in earlier versions was removed in 0.2.1).
-          Last verified against the extension source on 1 January 2027 (UTC; version 0.8.0).
+          Last verified against the extension source on 2 January 2027 (UTC; version 0.8.0).
         </p>
       </header>
 
@@ -412,13 +412,13 @@
           anyone with its link can open. Sharing is off for every list until you choose it: in the dashboard, click Share or export, pick the list, and click Create link. Nothing about the list is sent before that.
         </p>
         <ul>
-          <li><strong>Updates by itself</strong>: while a list has a link, its page follows the list. When something the page shows changes, the extension sends the change about a minute later, together with your other changes, and at most once every 5 minutes for each list, while Chrome is open. A change that was waiting when you closed Chrome goes out when Chrome starts again. The prices on a page that shows them are also checked every 6 hours and after the daily price update. When a send fails, it is tried again about 10 minutes later, about a minute later when too many were sent at once, or after midnight UTC when a daily limit was reached (one browser sends at most 100 of these updates a day for all its shared lists). A card you take off the list, sell, or change to another condition doesn't wait for the 5 minutes or for this limit: its change goes out about a minute later. While a long list is being sent for the first time, the next try comes after a minute, then less and less often, up to every 30 minutes. A page the service refuses is tried again at the next check. An update never makes a link last longer. Only lists you created a link for are sent. If a shared collection or deck becomes a selling list, its page stays as it was, with prices only if you had them on, and shows asking prices only after you click Show prices. Stop sharing ends the updates and deletes the page at once. A page made before 22 December 2026 (UTC) starts to update by itself only after the dashboard has told you so.</li>
+          <li><strong>Updates by itself</strong>: while a list has a link, its page follows the list. When something the page shows changes, the extension sends the change about a minute later, together with your other changes, and at most once every 5 minutes for each list, while Chrome is open. A change that was waiting when you closed Chrome goes out when Chrome starts again. The prices on a page that shows them are also checked every 6 hours and after the daily price update. When a send fails, it is tried again about 10 minutes later, about a minute later when too many were sent at once, or after midnight UTC when a daily limit was reached (one browser sends at most 100 of these updates a day for all its shared lists). A card you take off the list, sell, or change to another condition doesn't wait for the 5 minutes or for this limit: its change goes out about a minute later. While a long list is being sent for the first time, the next try comes after a minute, then less and less often, up to every 30 minutes. A page the service refuses is tried again at the next check. An update never makes a link last longer. Only lists you created a link for are sent. If a shared collection or deck becomes a selling list, its page stays a collection's or deck's page, with prices only if you had them on. It becomes a selling list's page, with asking prices, only after you click Show prices. Stop sharing ends the updates and deletes the page at once. A page made before 22 December 2026 (UTC) starts to update by itself only after the dashboard has told you so.</li>
           <li><strong>Where it goes</strong>: TCGPartner's own share service
             (<code>https://tcgpartner-share.tcgpartner.workers.dev</code>, on Cloudflare Workers, run by
             Cloudflare, Inc.; the copy is kept in Cloudflare's D1 database).</li>
           <li><strong>What is sent</strong>: only what the list shows. For each card: its TCGplayer product number, name, set, condition (or its grade when it is graded, or Proxy), printing, language (when it is not English), number of
             copies, and whether it is a sealed product. A graded card's price can be its middle or last sold price, sent with the number of sales and the last sale date: always on a selling list's page, and on a collection's, a deck's, or your Want list's page only while you have <em>Show prices and the total on the page</em> turned on. Your private price and any sale you typed stay on this device. For a selling list, each card's price goes too:
-            the price, which price it is (the lowest listing, the last sale, TCGplayer's market price, an estimate, or
+            the price, which price it is (the lowest listing, the last sale, TCGplayer's market price, a graded card's middle or last sold price, an estimate, or
             an imported price), TCGplayer's market price beside a lowest listing or a last sale, the day the card's price is from (for an imported price, the file's date when the
             file states one), and the asking price, with the list's asking percentage. For a collection, a deck, or your Want list, prices are sent only while you have <em>Show prices and the total on the page</em> turned on for that page. It is off until you turn it on. Then each card's price, which price it is, and its day are sent too, without an asking price, and, for a collection or a deck, how many copies you still have to buy, so the page can give the total of what you own on its own, and which cards' printing isn't chosen yet. Turning it off takes them off the page. A Selling list's page is also told which cards' printing isn't chosen yet, so it can tell a buyer to ask. Also the list's kind, the page title (it starts
             as the list's name, and you can change or clear it), the expiry you picked, and a format number. A list of more than 200 cards goes in parts, and an update sends only the parts that changed. Every request after the first also sends the delete key. Your
@@ -1440,6 +1440,9 @@
         </p>
         <p>
           0.8.0, 1 January 2027 (UTC), graded cards. Daily prices can include a price, a sale count, and a last sale date for a grade. A selling list's page can show these, and the page of another list only with Show prices and the total on the page turned on. Check sold includes a printing such as 1st Edition and a language other than English in the search when you click it.
+        </p>
+        <p>
+          0.8.0, 2 January 2027 (UTC), shared pages, wording: this policy now says that the page of a collection or deck that becomes a selling list counts as a selling list's page only after you click Show prices, and it names a graded card's price among the prices a selling list sends. Nothing else changed.
         </p>
       </section>
 
